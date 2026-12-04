@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#1b1733"/><stop offset=".55" stop-color="#141327"/><stop offset="1" stop-color="#0b1330"/>
+</linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".55">
+<stop offset="0" stop-color="#b48dff" stop-opacity=".55"/><stop offset="1" stop-color="#b48dff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f8d98d"/><stop offset="1" stop-color="#d8b0ff"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="238" r="200" fill="url(#glow)"/>
+<circle cx="256" cy="246" r="150" fill="none" stroke="#c8a7ff" stroke-opacity=".28" stroke-width="2"/>
+<circle cx="256" cy="246" r="118" fill="none" stroke="#c8a7ff" stroke-opacity=".16" stroke-width="2"/>
+<path d="M256 96c14 74 46 106 120 120-74 14-106 46-120 120-14-74-46-106-120-120 74-14 106-46 120-120z" fill="url(#star)"/>
+<path d="M348 350c5 26 16 37 42 42-26 5-37 16-42 42-5-26-16-37-42-42 26-5 37-16 42-42z" fill="#e9d4ff" opacity=".75"/>
+<circle cx="150" cy="150" r="7" fill="#fff" opacity=".8"/>
+<circle cx="384" cy="170" r="5" fill="#ffd9a0" opacity=".8"/>
+<circle cx="128" cy="330" r="5" fill="#a8e3da" opacity=".7"/>
+</svg>
