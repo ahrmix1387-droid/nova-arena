@@ -12,6 +12,9 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="screen-orientation" content="any">
+<meta name="x5-orientation" content="auto">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#070914"><style id="boothelp">
 #boot-note{display:grid;place-items:center;min-height:100svh;min-height:100vh;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px))}
 .bn-card{width:min(560px,100%);padding:26px 22px;border:1px solid #c8a7ff3d;border-radius:22px;background:linear-gradient(150deg,#1d1a30,#121421);color:#f7f5ff;font-family:Tahoma,"Segoe UI",Arial,system-ui,sans-serif;line-height:1.95;box-shadow:0 18px 44px #02040d66}
@@ -1439,6 +1442,8 @@ body.on-journey .app-shell{padding:0!important;max-width:none!important}
 .j-orient-card span{font-size:38px;color:#c5a2ff;animation:rot 2.4s ease-in-out infinite}
 .j-orient-card b{font-size:15px;color:#fff}
 .j-orient-card p{margin:0;font-size:12px;line-height:1.8;color:#a9a3c0}
+.j-orient-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:2px}
+.j-orient-hint{font-size:10.5px!important;color:#8d87a6!important;max-width:34ch}
 @keyframes rot{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 @media(max-height:420px){.jv-n em{display:none}.jlog{display:none}}
 
@@ -1909,7 +1914,7 @@ function journeyPage(){
       <div class="j-glow" aria-hidden="true"></div>
       <div class="j-hud" id="j-hud"></div>
       <div class="j-ui" id="j-ui" aria-live="polite"></div>
-      <div class="j-orient" id="j-orient" aria-hidden="true"><div class="j-orient-card"><span>⟳</span><b>گوشی را افقی بگیر</b><p>سفرِ ماه‌وخورشید برای صفحهٔ افقی ساخته شده تا میدان بزرگ و پر از جزئیات باشد.</p><button class="btn btn-primary btn-small" data-action="j-force">همین‌طور ادامه بده</button></div></div>
+      <div class="j-orient" id="j-orient" aria-hidden="true"><div class="j-orient-card"><span>⟳</span><b>گوشی را افقی بگیر</b><p>سفرِ ماه‌وخورشید برای صفحهٔ افقی ساخته شده تا میدان بزرگ و پر از جزئیات باشد.</p><div class="j-orient-actions"><button class="btn btn-primary btn-small" data-action="j-landscape">افقی‌اش کن</button><button class="btn btn-quiet btn-small" data-action="j-force">همین‌طور ادامه بده</button></div><p class="j-orient-hint">اگر گوشی نمی‌چرخد، «افقی‌اش کن» را بزن؛ اگر باز هم نشد، «همین‌طور ادامه بده» بازی را در قاب افقی نشان می‌دهد.</p></div></div>
     </div></main>`}
 function shell(content){return `<a class="skip-link" href="#main-content">رفتن به محتوای صفحه</a><div class="app-shell">${header()}${warningHTML()}${content}<footer class="safe-footer"><span>یک میدان، دو قهرمان، بیست بازی و یک سفرِ داستانی · نسخهٔ ۴٫۳</span><b>LOCAL SCORES · NO SERVER · NO SYNC</b><small class="app-version" id="app-version">v4.3 · 2026-12</small></footer></div>${installBanner()}${mobileNav()}${modalHTML()}${guideHTML()}`}
 function renderCore(){clearInterval(clockTimer);document.body.classList.toggle('modal-open',!!modal);let content=page==='journey'?journeyPage():page==='home'?homePage():page==='games'?gamesPage():page==='scores'?scoresPage():page==='settings'?settingsPage():page==='game'?gamePage(gameId):page==='stage'?(gameId?stageGamePage(gameId):stagePathPage()):homePage();root.innerHTML=shell(content);if(isOpen('mathbot'))startClock();if(modal){const d=$('.modal-card');if(d)d.querySelector('[data-action="close-modal"]')?.focus({preventScroll:true})}}
@@ -2514,6 +2519,9 @@ root.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-action]'
 
 const route=parseRoute();if(route){page=route.page;runMode=route.page==='stage'?'stage':'duel';gameId=route.id||null}else try{history.replaceState(null,'','#home')}catch(_){}
 
+/* اجازهٔ چرخش: اگر نسخهٔ نصب‌شده قبلاً قفلِ جهت داشت، آزادش کن */
+try{if(typeof screen!=='undefined'&&screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_){}
+try{document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('j-world')){try{screen.orientation.unlock&&screen.orientation.unlock()}catch(_){}}})}catch(_){}
 if(typeof window!=='undefined'){window.__NOVA_HOOK__={
   avatar:()=>(data.avatars||[])[data.myPlayer],
   novaForm:()=>data.botLevel||'competitive',
@@ -4944,6 +4952,7 @@ render();
     if (name === 'potion') return heroAction('potion');
     if (name === 'talk') { if (B && !B.busy && !B.over && !B.talked && !B.talkOpen) { B.talkOpen = true; paint(); } return; }
     if (name === 'say') { doTalk(ds && ds.k); return; }
+    if (name === 'landscape') { forceLandscape(); return; }
     if (name === 'force') {
       const w = document.getElementById('j-world');
       if (w) { w.classList.add('is-squish'); w.classList.remove('is-portrait'); }
@@ -5001,10 +5010,16 @@ render();
 
   /* ---------- نصب در صفحه ---------- */
   let orientWatch = 0;
+  function onFsChange() {
+    if (!mounted) return;
+    if (document.fullscreenElement) tryLandscapeLock();
+    setTimeout(() => { if (mounted) { orientCheck(); resizeCanvas(); paint(); } }, 240);
+  }
   function unmount() {
     window.removeEventListener('resize', onResize);
     window.removeEventListener('orientationchange', onResize);
     try { if (window.screen && screen.orientation && screen.orientation.removeEventListener) screen.orientation.removeEventListener('change', onResize); } catch (_) {}
+    try { document.removeEventListener('fullscreenchange', onFsChange); } catch (_) {}
     try { if (window.visualViewport && visualViewport.removeEventListener) visualViewport.removeEventListener('resize', onResize); } catch (_) {}
     clearInterval(orientWatch); orientWatch = 0;
     try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
@@ -5027,6 +5042,37 @@ render();
     layoutPos();
     if (g) g.imageSmoothingEnabled = false;
   }
+  function tryLandscapeLock() {
+    // روی اندروید/کروم: اگر مرورگر اجازه بدهد، خودش صفحه را افقی می‌کند
+    let tried = false;
+    try {
+      if (typeof screen !== 'undefined' && screen.orientation && screen.orientation.lock) {
+        tried = true;
+        const pr = screen.orientation.lock('landscape');
+        if (pr && pr.catch) pr.catch(() => {});
+      }
+    } catch (_) {}
+    return tried;
+  }
+  function forceLandscape() {
+    // ۱) تمام‌صفحه (قفلِ جهت فقط در تمام‌صفحه معتبر است) ۲) قفلِ افقی ۳) بازبینی
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        const pr = document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+        if (pr && pr.catch) pr.catch(() => {});
+      }
+    } catch (_) {}
+    [200, 600, 1200].forEach((ms) => setTimeout(() => { if (mounted) tryLandscapeLock(); }, ms));
+    setTimeout(() => {
+      if (!mounted) return;
+      orientCheck(); resizeCanvas(); paint();
+      if (isPortraitNow()) {
+        const hint = document.querySelector('.j-orient-hint');
+        if (hint) hint.textContent = 'این مرورگر چرخش را قفل کرده است. «همین‌طور ادامه بده» را بزن تا بازی در قاب افقی باز شود — یا اپ را یک‌بار ببند و دوباره باز کن.';
+      }
+    }, 1500);
+  }
+
   function isPortraitNow() {
     // ۱) matchMedia دقیق‌ترین منبع روی گوشی است (بلافاصله با چرخش عوض می‌شود)
     try {
@@ -5085,7 +5131,7 @@ render();
     // نگهبان دوره‌ای: اگر مرورگر رویداد چرخش را نداد، خودمان تشخیص می‌دهیم
     clearInterval(orientWatch);
     orientWatch = setInterval(() => { if (mounted) orientCheck(); }, 700);
-    try { if (screen.orientation && screen.orientation.lock && document.fullscreenElement) screen.orientation.lock('landscape').catch(() => {}); } catch (_) {}
+    document.addEventListener('fullscreenchange', onFsChange);
     mounted = true; tPrev = 0;
     try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) { const pr = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (pr && pr.catch) pr.catch(() => {}); } } catch (_) {}
     if (view === 'battle' && !B) { view = 'map'; }
