@@ -1,5 +1,5 @@
 /* سرویس‌ورکر نسخهٔ ۳٫۷ — کش سبک با اولویت شبکه برای صفحهٔ بازی */
-const CACHE = 'mahokhorshid-v37-1';
+const CACHE = 'mahokhorshid-v44-1';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', (e) => {

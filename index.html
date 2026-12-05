@@ -1277,208 +1277,144 @@ body.in-battle .install-fab{display:none}
 </style>
 
 <style id="v40journey-css">
-.journey-page{display:flex;flex-direction:column;gap:9px;padding:0 0 84px;max-width:1080px;margin:0 auto}
-body.on-journey .safe-footer{display:none}
-body.on-journey .journey-page{height:100dvh;height:100svh;min-height:0;overflow:hidden;box-sizing:border-box;padding:0;gap:0;max-width:none;margin:0}
+body.on-journey{overflow:hidden;overscroll-behavior:none;background:#05060e}
 body.on-journey .topbar,body.on-journey .mobile-nav,body.on-journey .safe-footer,body.on-journey .install-fab,body.on-journey .companion-fab,body.on-journey .av-power,body.on-journey .power-orb,body.on-journey .player-switch,body.on-journey .stage-fab,body.on-journey #guide-fab{display:none!important}
-body.on-journey .app-shell{padding:0!important;max-width:none}
-body.on-journey{overscroll-behavior:none}
-body.on-journey .app-shell{padding-bottom:0}
-@media(min-width:761px){
-  body.on-journey .journey-page{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);grid-template-rows:1fr;gap:0;height:100dvh}
-  body.on-journey .j-stage{align-self:center;justify-self:center;height:auto;aspect-ratio:16/9;max-height:none;width:min(100%,calc((100dvh - 48px) * 1.7778));padding:0;background:#070914;border-radius:14px;box-shadow:0 30px 70px -34px #000,0 0 0 1px #ffffff14}
-  body.on-journey #j-canvas{border-radius:14px}
-  body.on-journey .j-hud{inset:auto 0 0 0;border-radius:0 0 14px 14px}
-  .j-panel{border-radius:0;border-inline-start:1px solid #ffffff1a;border-top:0;margin-top:0;padding:18px 20px;max-height:100dvh;justify-content:center}
-  .j-panel.is-list{justify-content:center;padding-top:18px}
-  body.on-journey .j-panel{align-items:center}
-  body.on-journey .j-panel > *{width:100%;max-width:470px}
-  body.on-journey .j-panel > .j-scene,body.on-journey .j-panel > .j-histwrap{max-width:470px}
-  .j-line{font-size:14px;line-height:2.15}
-}
-body.on-journey .main-content{padding-top:6px}
-.j-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.j-top-l{display:flex;align-items:center;gap:9px;min-width:0}
-.j-top-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;display:block;border:1.5px solid #ffffff2e}
-.j-top-l small{display:block;font-size:9px;color:var(--muted);letter-spacing:.06em}
-.j-top-l strong{display:block;font-size:12.5px;color:#fff}
-.j-stage{position:relative;flex:0 0 auto;overflow:hidden;background:#070914;aspect-ratio:16/9;width:100%;max-height:56vh}
-#j-canvas{display:block;width:100%;height:100%}
-.j-top{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 14px;background:linear-gradient(to bottom,#070914d9,#07091400);z-index:3}
-.j-exit{width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid #ffffff2b;background:#0b0e1acc;color:#e8e4f4;font-size:12px;line-height:1;display:grid;place-items:center;cursor:pointer}
-.j-top-title{flex:1;min-width:0;text-align:center;line-height:1.25}
-.j-top-title small{display:block;font-size:8px;color:#a8a3c0;letter-spacing:.08em}
-.j-top-title strong{display:block;font-size:11px;color:#f4f0ff;font-weight:600}
-.j-avbtn{width:30px;height:30px;flex:0 0 30px;padding:0;border-radius:50%;overflow:hidden;border:1.5px solid #ffffff2b;background:#0b0e1a;cursor:pointer}
-.j-avbtn svg,.j-avbtn .j-top-avatar{width:100%;height:100%;display:block}
-#j-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
-.j-hud{position:absolute;inset:auto 0 0 0;z-index:2;display:flex;flex-direction:column;gap:3px;padding:22px 9px 10px;background:linear-gradient(to top,#070914f2 32%,#07091400);pointer-events:none}
-.j-hud-row{gap:9px}
-.j-hud-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:9px;color:#dcd8ea}
-.j-chip{background:#0c0e1acc;border:1px solid #ffffff1c;border-radius:999px;padding:2px 7px;font-size:8.5px}
-.j-hp{display:flex;align-items:center;gap:5px;min-width:110px;flex:1}
-.j-hp small{font-size:8px;color:#c6c1d8;white-space:nowrap;max-width:58px;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
-.j-bar{position:relative;flex:1;height:12px;border-radius:7px;background:#0b0d18d9;border:1px solid #ffffff24;overflow:hidden;min-width:76px;box-shadow:inset 0 1px 3px #00000066}
-.j-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#67d7ab,#8fe2b0);transition:width .25s}
-.j-bar.alt i{background:linear-gradient(90deg,#8c7cf0,#c5a2ff)}
-.j-bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:8px;font-weight:600;color:#f6f3ff;text-shadow:0 1px 2px #000,0 0 4px #000}
-.j-charge{display:flex;align-items:center;gap:3px}
-.j-charge i{width:9px;height:9px;border-radius:50%;background:#ffffff26;border:1px solid #ffffff38}
-.j-charge i.on{background:var(--accent,#c5a2ff);box-shadow:0 0 7px var(--accent,#c5a2ff)}
-.j-charge em{font-size:8.5px;color:#b9b4cc;font-style:normal}
-.j-intents{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
-.j-intent{display:flex;align-items:center;gap:3px;font-size:8.5px;color:var(--c,#ffb3a1);background:#0b0d1899;border:1px solid var(--c,#ffb3a1)44;border-radius:999px;padding:1px 6px}
-.j-intent b{font-size:9px}
-.j-relics{display:flex;gap:3px}
-.j-relic{width:15px;height:15px;display:grid;place-items:center;border-radius:5px;background:#ffffff12;border:1px solid #ffffff22;font-size:9px;color:var(--accent2,#f3c979)}
-.j-dim{color:#7f7b95;font-size:8.5px;font-style:normal}
-.j-panel{position:relative;flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:2px;background:linear-gradient(180deg,#131728,#0c0f1c);border:0;border-top:1px solid #ffffff1a;border-radius:16px 16px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 34px -20px #000;margin-top:-4px;z-index:4}
-.j-panel.is-list{justify-content:flex-start}
-.j-panel::before{content:attr(data-glyph);position:absolute;inset:6% 0 auto;height:78%;display:grid;place-items:center;font-size:min(38vw,150px);line-height:1;color:#ffffff09;filter:blur(.4px);pointer-events:none;user-select:none}
-.j-panel::after{content:'';position:absolute;left:50%;top:-44px;width:min(80%,460px);height:180px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(150,110,235,.16),transparent 72%);pointer-events:none}
-.j-panel > *{position:relative;z-index:1}
+body.on-journey .app-shell{padding:0!important;max-width:none!important}
+.journey-page{display:block;padding:0;margin:0;outline:0}
+.j-world{position:fixed;inset:0;overflow:hidden;background:#05060e;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.j-world.is-squish{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,178vh);height:auto;aspect-ratio:16/9;border-radius:12px;box-shadow:0 24px 60px -30px #000}
+#j-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.j-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 95% at 50% 42%,transparent 42%,#02030acc 120%),linear-gradient(to top,#04050cee,#04050c00 30%),linear-gradient(to bottom,#04050cbb,#04050c00 22%)}
+.j-hud,.j-ui{position:absolute;inset:0;pointer-events:none}
+.j-hud > *,.j-ui > *{pointer-events:auto}
 
-.j-battle{display:flex;flex-direction:column;gap:10px;width:100%;flex:1 1 auto;justify-content:flex-start}
-.j-panel.is-battle{justify-content:center}
-.j-panel.is-battle .j-battle{max-height:min(100%,600px)}
-.j-panel.is-battle .jb-3{margin-top:auto}
-.j-panel.is-battle .jb-log{margin-bottom:auto}
-.jb-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.jb-round{font-size:11px;font-weight:700;color:#f0ecff;background:#ffffff12;border:1px solid #ffffff1f;border-radius:999px;padding:4px 10px}
-.jb-turn{font-size:10.5px;border-radius:999px;padding:4px 10px;border:1px solid}
-.jb-turn.me{color:#ffe6a8;border-color:#ffe6a84d;background:#ffe6a814}
-.jb-turn.foe{color:#ffb1a6;border-color:#ffb1a64d;background:#ffb1a614}
-.jb-mods{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:9.5px}
-.jb-guard{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:13px;background:#0e1222;border:1px solid #ffffff1a;color:#d8d3e8}
-.jb-guard b{display:block;font-size:11.5px;color:#f2eeff}
-.jb-guard small{display:block;font-size:9.5px;color:#a49fb8;line-height:1.7;margin-top:2px}
-.jb-guard-ic{font-size:17px;line-height:1;filter:drop-shadow(0 0 6px #83e5dd66)}
-.jb-guard.on{background:linear-gradient(90deg,#0d2a2a,#0e1222);border-color:#83e5dd73;box-shadow:0 0 0 1px #83e5dd33,0 8px 26px -18px #83e5dd}
-.jb-guard.on b{color:#a9f5ea}
-.jb-guard-pips{display:flex;gap:4px;margin-inline-start:auto}
-.jb-guard-pips i{width:8px;height:8px;border-radius:50%;background:#ffffff1f;border:1px solid #ffffff2e}
-.jb-guard-pips i.on{background:#83e5dd;border-color:#c7fff8;box-shadow:0 0 7px #83e5ddaa}
-.jb-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.jb-3 .j-cmd{flex-direction:column;gap:2px;min-height:52px;padding:8px 6px;line-height:1.35}
-.jb-3 .j-cmd b{font-size:12px;font-weight:700}
-.jb-3 .j-cmd small{font-size:8.5px;opacity:.72;font-weight:500}
-.jb-3 .j-guardbtn:not(:disabled){border-color:#83e5dd59;color:#bff3ee}
+/* ---------- نوار بالا ---------- */
+.j-topbar{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;z-index:6}
+.j-chip{display:inline-flex;align-items:center;gap:5px;font-size:clamp(9px,1.35vmin,12px);color:#e8e2ff;background:linear-gradient(180deg,#151a2ecc,#0a0d18cc);border:1px solid #ffffff1f;border-radius:999px;padding:clamp(3px,.8vmin,6px) clamp(9px,1.4vmin,14px);backdrop-filter:blur(6px);white-space:nowrap}
+.j-chip b{color:#ffe6a8;font-weight:700}
+.j-x{width:clamp(24px,3.4vmin,32px);height:clamp(24px,3.4vmin,32px);border-radius:50%;border:1px solid #ffffff2b;background:#0b0e1acc;color:#e8e4f4;font-size:clamp(11px,1.5vmin,13px);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
+.j-x:hover{background:#1a1e33cc}
 
-.jb-foes{display:flex;flex-direction:column;gap:6px}
-.jb-foe{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:12px;background:#0d1120;border:1px solid #ffffff14;overflow:hidden}
-.jb-foe::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--c)}
-.jb-foe-name{font-size:11px;font-weight:700;color:#f0ecff}
-.jb-foe-intent{font-size:9.5px;color:var(--c);text-align:end;grid-column:2;grid-row:1}
-.jb-foe-hp{grid-column:1/-1;position:relative;height:8px;border-radius:5px;background:#1c2033;overflow:hidden;margin-top:3px}
-.jb-foe-hp i{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(90deg,#ff7a8a,#ffb3a1);border-radius:5px}
-.jb-foe-hp em{position:absolute;inset:0;display:grid;place-items:center;font-size:7.5px;font-style:normal;color:#fff;text-shadow:0 1px 2px #000}
-.jb-log{display:flex;flex-direction:column;gap:3px;border-top:1px dashed #ffffff1a;padding-top:7px;min-height:34px}
-.jb-line{margin:0;font-size:10.5px;line-height:1.75;color:#cfc9e2}
-.jb-line.new{color:#fff2cf}
-.jb-line.old{color:#9d97b3;font-size:9.5px}
-@media(min-width:761px){.jb-3 .j-cmd{min-height:62px}.jb-line{font-size:12px}}
+/* ---------- کارت‌های جان ---------- */
+.jv{position:absolute;top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:clamp(6px,1vmin,10px);padding:clamp(5px,.9vmin,9px) clamp(8px,1.3vmin,12px);border-radius:clamp(12px,2vmin,18px);background:linear-gradient(180deg,#141a2ee6,#0a0d18d9);border:1px solid #ffffff1f;box-shadow:0 clamp(6px,1vmin,12px) clamp(14px,2.4vmin,26px) -12px #000,inset 0 1px 0 #ffffff14;backdrop-filter:blur(7px);z-index:5;max-width:44vw}
+.jv--hero{right:max(8px,env(safe-area-inset-right))}
+.jv--foe{left:max(8px,env(safe-area-inset-left))}
+.jv-med{position:relative;flex:0 0 auto;width:clamp(30px,4.4vmin,44px);height:clamp(30px,4.4vmin,44px);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2a3152,#0b0e1a);border:1px solid #ffffff33;box-shadow:0 0 0 2px #0b0e1a,0 0 12px -2px var(--accent,#c5a2ff)}
+.jv-med svg{width:100%;height:100%;display:block}
+.jv-c{display:flex;flex-direction:column;gap:clamp(2px,.5vmin,4px);min-width:0;flex:1}
+.jv-n{display:flex;align-items:center;gap:5px;font-size:clamp(9px,1.45vmin,13px);color:#f4f0ff;font-weight:700;line-height:1}
+.jv-n em{font-style:normal;font-size:.82em;color:#a8a2c4;font-weight:500}
+.jv-hp{position:relative;height:clamp(9px,1.5vmin,14px);border-radius:999px;background:#0a0c16;border:1px solid #ffffff24;overflow:hidden;box-shadow:inset 0 1px 3px #000000a6;min-width:clamp(92px,14vmin,190px)}
+.jv-hp i{position:absolute;inset:1px auto 1px 1px;border-radius:999px;background:linear-gradient(90deg,#4bd6a5,#8ef0c4 55%,#c9ffe6);box-shadow:0 0 10px -2px #8ef0c4;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.jv-hp i::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff26 0 3px,transparent 3px 8px);opacity:.5}
+.jv-hp.foe i{background:linear-gradient(90deg,#ff5f7a,#ff9d8a 60%,#ffd3c4);box-shadow:0 0 10px -2px #ff8e7a}
+.jv-hp em{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(7px,1.1vmin,10px);font-style:normal;font-weight:700;color:#0b0e18;text-shadow:0 1px 0 #ffffff59}
+.jv-hp::before{content:'';position:absolute;inset:0;border-radius:999px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#00000047 calc(20% - 1px) 20%);z-index:2;pointer-events:none}
+.jv-r{display:flex;align-items:center;gap:clamp(2px,.55vmin,5px);font-size:clamp(8px,1.25vmin,11px);color:#8f89a8}
+.jv-r b{font-size:1.15em;line-height:1;color:#3b3f57}
+.jv-r b.on{color:var(--accent,#c5a2ff);text-shadow:0 0 8px var(--accent,#c5a2ff)}
+.jv-i{display:inline-flex;align-items:center;gap:3px;font-size:clamp(7.5px,1.15vmin,10px);color:var(--c,#ffb3a1);background:#0b0d18a6;border:1px solid var(--c,#ffb3a1)4d;border-radius:999px;padding:1px 6px;white-space:nowrap}
+.jv-ph{display:flex;gap:3px}
+.jv-ph i{width:clamp(5px,.9vmin,8px);height:clamp(5px,.9vmin,8px);border-radius:50%;background:#ffffff26;border:1px solid #ffffff33}
+.jv-ph i.on{background:#ff8e7a;box-shadow:0 0 6px #ff8e7a}
+.jv--foe.phase3{box-shadow:0 0 0 1px #ff6b6b59,0 0 24px -6px #ff6b6b}
 
-.j-copy h2,.j-event h2,.j-codex h2,.j-result h2{margin:3px 0 5px;font-size:16px}
-.j-copy p,.j-event p{font-size:11px;line-height:1.95;margin:0 0 9px}
-.j-rows{display:grid;gap:5px;margin:8px 0}
-.j-row{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:12px;background:#ffffff07;border:1px solid #ffffff14}
-.j-row i{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:8px;background:#ffffff0d;font-style:normal;font-size:12px;color:#a9a3c0}
-.j-row span{flex:1;min-width:0;display:grid;gap:1px}
-.j-row b{font-size:11px;color:#e8e3f5;font-weight:600}
-.j-row small{font-size:8.5px;color:#8b87a0}
-.j-row em{font-size:8.5px;color:#8b87a0;font-style:normal}
-.j-row.done{opacity:.6}.j-row.done i{color:#8fe2b0}
-.j-row.now{border-color:var(--accent,#c5a2ff);background:#c5a2ff1a}
-.j-row.now i{background:var(--accent,#c5a2ff)33;color:var(--accent2,#f3c979)}
-.j-row.now em{color:var(--accent2,#f3c979)}
-.j-relic-row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
-.j-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.j-stats span{display:grid;place-items:center;gap:1px;padding:7px 4px;border-radius:11px;background:#ffffff07;border:1px solid #ffffff12;font-size:8px;color:#8b87a0}
-.j-stats b{font-size:13px;color:#efe9ff}
-.j-relic-big{font-size:9px;padding:3px 8px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1c;color:#cfc9e4}
-.j-steps{display:flex;gap:5px;margin:9px 0}
-.j-step{flex:1;display:grid;place-items:center;gap:2px;padding:6px 2px;border-radius:11px;border:1px solid #ffffff16;background:#ffffff06;font-size:9px}
-.j-step i{font-size:12px;color:#a49fb8;font-style:normal}
-.j-step small{font-size:7.5px;color:#8d88a4}
-.j-step.done{border-color:#67d7ab44;background:#67d7ab12}.j-step.done i{color:#8fe2b0}
-.j-step.now{border-color:var(--accent,#c5a2ff);background:#c5a2ff18;box-shadow:0 0 0 1px var(--accent,#c5a2ff) 33 inset}
-.j-step.now i{color:var(--accent2,#f3c979)}
-.j-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.j-actions .btn{flex:1 1 auto;justify-content:center}
-.j-note{margin:9px 0 0;font-size:9px;color:#8b87a0;line-height:1.9}
-.j-scene{display:flex;gap:11px;align-items:flex-start;flex-wrap:wrap}
-.j-histwrap{flex:1 0 100%;display:grid;gap:3px;margin-bottom:2px;padding-inline-start:2px}
-.j-hist{margin:0;font-size:9.5px;line-height:1.85;color:#8f8aa6}
-.j-hist b{color:#b6b0ca;font-weight:600}
-.j-portrait{width:64px;height:64px;flex:0 0 64px;border-radius:16px;overflow:hidden;border:1px solid #ffffff22;background:#0d0f1c;display:grid;place-items:center}
-.j-portrait svg,.j-portrait.j-av{width:100%;height:100%}
-.j-portrait.ghost{font-size:22px;color:#a49fb8}
-.j-say{flex:1;min-width:0}
-.j-who{display:inline-block;font-size:9px;color:var(--accent2,#f3c979);letter-spacing:.08em;margin-bottom:3px}
-.j-line{font-size:12.5px;line-height:2.05;margin:0;color:#f2eefc;min-height:3.4em}
-.j-scene.nova .j-who{color:#8fe2b0}.j-scene.foe .j-who{color:#ff8e7a}
-.j-commands{display:flex;flex-direction:column;gap:7px}
-.j-mods{display:flex;gap:5px;flex-wrap:wrap}
-.j-mod{font-size:8.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--c,#9aa7c7)55;color:var(--c,#9aa7c7);background:var(--c,#9aa7c7)14}
-.j-btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.j-cmd{padding:11px 6px;font-size:11.5px;justify-content:center}
-.j-power.ready{background:linear-gradient(140deg,var(--accent,#c5a2ff),#6c53a8);color:#fff;border-color:transparent;box-shadow:0 8px 22px -10px var(--accent,#c5a2ff);animation:jpulse 1.7s ease-in-out infinite}
-@keyframes jpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
-.j-power:disabled{opacity:.5}
-.j-powerhint{margin:0;font-size:9px;color:#8b87a0;line-height:1.85}
-.j-log{margin:2px 0 0;font-size:10px;color:#cfc9e4;min-height:1.6em;border-top:1px dashed #ffffff14;padding-top:6px}
-.j-result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.j-badge{font-size:26px;color:var(--accent2,#f3c979)}
-.j-result.lose .j-badge{color:#ff8e7a}
-.j-result p{font-size:11px;line-height:1.9;margin:0}
-.j-rewards{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:7px 0 2px;font-size:9px}
-.j-rewards span{background:#ffffff10;border:1px solid #ffffff1c;border-radius:999px;padding:2px 8px;color:#cfc9e4}
-.j-options{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.j-opt{justify-content:flex-start;text-align:right;font-size:11px;padding:10px 12px}
-.j-event-out{margin-top:9px;padding:9px 11px;border-radius:12px;background:#8fe2b014;border:1px solid #8fe2b033;font-size:11px;color:#d8f5e6;line-height:1.9}
-.j-codex-list{display:grid;gap:6px;margin:8px 0}
-.j-codex-item{padding:8px 10px;border-radius:11px;background:#ffffff07;border:1px solid #ffffff14}
-.j-codex-item b{font-size:10.5px;color:var(--accent2,#f3c979)}
-.j-codex-item p{margin:2px 0 0;font-size:9.5px;line-height:1.9;color:#a9a3c0}
-.j-codex-item.locked{opacity:.55}
-.story-card{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 190px;gap:12px;margin:14px 0 16px;padding:16px 18px;border-radius:22px;overflow:hidden;
-  border:1px solid #c5a2ff33;background:linear-gradient(135deg,#221a3d 0%,#141a2e 55%,#101425 100%);box-shadow:0 22px 48px -28px #c5a2ff55}
-.story-card-glow{position:absolute;inset:-40% -10% auto auto;width:280px;height:280px;background:radial-gradient(circle,#c5a2ff55,transparent 68%);filter:blur(6px);z-index:-1}
-.story-eyebrow{font-size:9px;letter-spacing:.12em;color:#c5a2ff}
-.story-card h2{margin:4px 0 6px;font-size:19px;color:#fff}
-.story-card p{margin:0 0 9px;font-size:10.5px;line-height:1.95;color:#bdb6d4;max-width:46ch}
-.story-card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
-.story-card-meta span{font-size:8.5px;padding:2px 8px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff1c;color:#cfc9e4}
-.btn-story{background:linear-gradient(140deg,#c5a2ff,#7a5fc4);color:#fff;border:none;box-shadow:0 10px 26px -12px #c5a2ff;font-weight:700}
-.btn-story b{font-weight:400}
-.story-card-art{position:relative;min-height:130px}
-.sc-moon{position:absolute;right:14px;top:6px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7dc,#f0d9a2);box-shadow:0 0 28px #f3c97966}
-.sc-hill{position:absolute;left:-10px;right:-10px;bottom:0;height:58px;background:linear-gradient(180deg,#1c1633,#0e0b1c);border-radius:50% 50% 0 0/60% 60% 0 0}
-.sc-hero{position:absolute;left:50%;bottom:16px;width:16px;height:34px;transform:translateX(-50%);background:linear-gradient(180deg,#dcc9ff,#7a5fc4);border-radius:6px 6px 3px 3px;box-shadow:0 0 16px #c5a2ff88}
-.sc-hero:before{content:'';position:absolute;top:-9px;left:3px;width:10px;height:10px;border-radius:50%;background:#f2cdae}
-.sc-hero:after{content:'';position:absolute;left:13px;top:6px;width:3px;height:20px;background:#e8eefc;border-radius:2px}
-.sc-spark{position:absolute;left:16px;top:12px;color:#fff3b8;font-size:11px;opacity:.8}
-.sc-spark.b{left:auto;right:8px;bottom:44px;top:auto;color:#8fe2b0;font-size:9px}
-@media (max-width:760px){
-  .story-card{grid-template-columns:minmax(0,1fr) 82px;padding:13px 14px;gap:8px}
-  .story-card-art{min-height:104px}
-  .story-card h2{font-size:16.5px}
-  .story-card p{font-size:10px;line-height:1.85}
-  .sc-moon{width:30px;height:30px;right:4px;top:2px}
-  .sc-hero{width:12px;height:26px;bottom:14px}
-  .sc-hill{height:44px}
-  .mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .j-stage{max-height:26vh}
-  .j-portrait{width:52px;height:52px;flex-basis:52px;border-radius:14px}
-  .j-line{font-size:11.5px;line-height:1.95}
-  .j-panel{padding:11px 12px}
-  .j-cmd{font-size:10.5px;padding:10px 4px}
-  .journey-page{padding-bottom:82px}
-}
-@media (max-height:700px){
-  .j-stage{max-height:22vh}
-  .j-panel{padding:9px 11px}
-}
+/* ---------- دکمه‌های کار ---------- */
+.jdock{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:clamp(7px,1.3vmin,14px);z-index:6}
+.jbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:clamp(50px,8.4vmin,78px);height:clamp(50px,8.4vmin,78px);border-radius:50%;border:1.5px solid #ffffff47;background:radial-gradient(circle at 50% 26%,#26304f,#0b0e1a 74%);color:#f2eefb;cursor:pointer;transition:transform .12s,box-shadow .2s,border-color .2s;box-shadow:0 10px 26px -14px #000,inset 0 1px 0 #ffffff2b}
+.jbtn b{font-size:clamp(15px,2.5vmin,23px);line-height:1;filter:drop-shadow(0 2px 3px #0009)}
+.jbtn small{font-size:clamp(7px,1.1vmin,10px);color:#d3cde6;line-height:1;text-shadow:0 1px 2px #000}
+.jbtn:active{transform:scale(.94)}
+.jbtn:disabled{opacity:.38;cursor:not-allowed}
+.jbtn--atk{border-color:#ffd0a866;background:radial-gradient(circle at 50% 26%,#4a2f28,#150e12 74%);box-shadow:0 0 20px -8px #ffb05a,inset 0 1px 0 #ffffff26}
+.jbtn--atk b{color:#ffd9a8}
+.jbtn--focus{border-color:#8fd7ff5c;background:radial-gradient(circle at 50% 26%,#22354f,#0b1018 74%)}
+.jbtn--focus b{color:#a8dcff}
+.jbtn--guard{border-color:#83e5dd5c;background:radial-gradient(circle at 50% 26%,#123532,#08110f 74%)}
+.jbtn--guard b{color:#a9f5ea}
+.jbtn--power{border-color:#c5a2ff66;background:radial-gradient(circle at 50% 26%,#2c2247,#0d0a18 74%)}
+.jbtn--power b{color:#dcc9ff}
+.jbtn--power.ready{box-shadow:0 0 26px -6px #c5a2ff,inset 0 1px 0 #ffffff2b;animation:pulsePow 1.8s ease-in-out infinite}
+.jbtn--talk{border-color:#f8a3c85c;background:radial-gradient(circle at 50% 26%,#3b2233,#120a10 74%)}
+@keyframes pulsePow{0%,100%{box-shadow:0 0 20px -8px #c5a2ff}50%{box-shadow:0 0 30px -2px #c5a2ff}}
+.jbtn .rdy{position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:var(--accent,#c5a2ff);opacity:.8;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- لاگ شناور ---------- */
+.jlog{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:3px;max-width:min(46vw,460px);z-index:5}
+.jlog p{margin:0;font-size:clamp(9px,1.35vmin,12.5px);line-height:1.7;color:#cfc9e2;text-shadow:0 1px 3px #000,0 0 8px #000;animation:logIn .28s ease}
+.jlog p:first-child{color:#fff2cf}
+@keyframes logIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ---------- جعبهٔ گفت‌وگو ---------- */
+.jsay{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(88vw,820px);border-radius:clamp(12px,2vmin,18px);background:linear-gradient(180deg,#0e1224ee,#080b14f2);border:1px solid #ffffff21;box-shadow:0 20px 50px -26px #000,inset 0 1px 0 #ffffff12;padding:clamp(9px,1.5vmin,16px) clamp(11px,1.8vmin,20px);z-index:7;cursor:pointer}
+.jsay-who{display:inline-flex;align-items:center;gap:6px;font-size:clamp(8.5px,1.3vmin,11.5px);font-weight:700;color:var(--accent,#c5a2ff);margin-bottom:clamp(3px,.6vmin,6px)}
+.jsay-who::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.jsay p{margin:0;font-size:clamp(11px,1.85vmin,16px);line-height:1.85;color:#f0ecfa;min-height:2.6em}
+.jsay-next{position:absolute;inset-inline-end:clamp(10px,1.6vmin,16px);bottom:clamp(6px,.9vmin,10px);font-size:clamp(9px,1.3vmin,12px);color:#8f89a8;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+.jsay-skip{position:absolute;inset-inline-start:clamp(10px,1.6vmin,16px);bottom:clamp(6px,.9vmin,10px);font-size:clamp(8px,1.15vmin,10.5px);color:#6d6885;background:none;border:0;cursor:pointer;text-decoration:underline}
+.jhist{position:absolute;left:max(10px,env(safe-area-inset-left));top:clamp(56px,9vmin,84px);display:flex;flex-direction:column;gap:2px;max-width:min(40vw,380px);z-index:4;opacity:.62}
+.jhist p{margin:0;font-size:clamp(8px,1.15vmin,10.5px);line-height:1.65;color:#b9b3cf;text-shadow:0 1px 2px #000}
+.jhist b{color:#e3ddef}
+
+/* ---------- رویداد / کمپ / نتیجه ---------- */
+.jcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,660px);max-height:86vh;overflow:auto;border-radius:clamp(14px,2.2vmin,20px);background:linear-gradient(180deg,#121729f2,#080b14fa);border:1px solid #ffffff21;box-shadow:0 30px 70px -30px #000,inset 0 1px 0 #ffffff12;padding:clamp(12px,2vmin,20px);z-index:8;text-align:center}
+.jcard h2{margin:0 0 6px;font-size:clamp(15px,2.6vmin,22px);color:#fff}
+.jcard .eyebrow{font-size:clamp(8px,1.2vmin,10.5px)}
+.jcard p.muted{margin:0 0 clamp(8px,1.4vmin,14px);font-size:clamp(10px,1.6vmin,13.5px);line-height:1.85;color:#a9a3c0}
+.jopts{display:flex;flex-direction:column;gap:clamp(5px,1vmin,9px)}
+.jopt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:clamp(8px,1.3vmin,12px) clamp(10px,1.6vmin,16px);border-radius:clamp(10px,1.6vmin,14px);border:1px solid #ffffff21;background:linear-gradient(180deg,#191f36,#0d1120);color:#eae6f6;font-size:clamp(10px,1.55vmin,13px);cursor:pointer;text-align:start;transition:border-color .15s,transform .12s}
+.jopt:hover{border-color:#c5a2ff80;transform:translateY(-1px)}
+.jopt b{color:#ffe6a8}
+.jactions{display:flex;gap:8px;justify-content:center;margin-top:clamp(8px,1.4vmin,14px);flex-wrap:wrap}
+.jactions .btn{font-size:clamp(10px,1.5vmin,13px);padding:clamp(7px,1.2vmin,11px) clamp(12px,2vmin,20px)}
+.jrew{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.jrew span{font-size:clamp(9px,1.35vmin,12px);color:#ffe6a8;background:#ffe6a814;border:1px solid #ffe6a833;border-radius:999px;padding:3px 10px}
+
+/* ---------- نقشه ---------- */
+.jmapbar{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,700px);display:flex;flex-direction:column;gap:clamp(5px,1vmin,9px);z-index:7}
+.jmaphead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 6px}
+.jmaphead h2{margin:0;font-size:clamp(12px,2vmin,17px);color:#fff;text-shadow:0 2px 8px #000}
+.jmaphead small{font-size:clamp(8px,1.2vmin,10.5px);color:#a8a2c4}
+.jmaphead .jsub{font-size:clamp(8px,1.15vmin,10px);color:#8f89a8;max-width:52%;text-align:end;line-height:1.6}
+.jrail{display:flex;gap:clamp(4px,.8vmin,8px);justify-content:center;flex-wrap:wrap}
+.jnode{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:clamp(52px,8vmin,76px);padding:clamp(5px,.9vmin,9px) clamp(6px,1vmin,10px);border-radius:clamp(9px,1.5vmin,13px);border:1px solid #ffffff1f;background:linear-gradient(180deg,#141a2ecc,#0a0d18e6);color:#cfc9e2;cursor:default;backdrop-filter:blur(5px)}
+.jnode i{font-size:clamp(12px,1.9vmin,16px);line-height:1}
+.jnode b{font-size:clamp(7.5px,1.15vmin,10px);font-weight:600}
+.jnode.now{border-color:#c5a2ff8c;background:linear-gradient(180deg,#2a2144f2,#120e22f2);box-shadow:0 0 22px -8px #c5a2ff}
+.jnode.now i{color:#e2d6ff}
+.jnode.done{opacity:.55}
+.jnode.done i{color:#8fe2b0}
+.jnode.boss{border-color:#ff8e7a59}
+.jmapfoot{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.jmapfoot .btn{font-size:clamp(10px,1.5vmin,13px);padding:clamp(7px,1.2vmin,11px) clamp(14px,2.2vmin,22px)}
+.jrelics{display:flex;gap:4px;flex-wrap:wrap;max-width:70%;justify-content:center}
+.jrelics span{font-size:clamp(8px,1.15vmin,10px);color:#ffe6a8;background:#ffe6a812;border:1px solid #ffe6a82e;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.jdim{color:#7f7b95;font-size:clamp(8px,1.15vmin,10px)}
+
+
+.jbtn--potion{border-color:#8fe2b05c;background:radial-gradient(circle at 50% 26%,#1d3a2c,#08120d 74%)}
+.jbtn--potion b{color:#c9ffe6}
+.jbanner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;z-index:9;pointer-events:none;animation:banIn .35s ease}
+.jbanner b{display:block;font-size:clamp(16px,3.4vmin,30px);color:#fff;letter-spacing:.04em;text-shadow:0 0 18px #ff8e7a,0 3px 0 #00000080}
+.jbanner span{display:block;margin-top:4px;font-size:clamp(9px,1.5vmin,13px);color:#ffd0a8;text-shadow:0 2px 6px #000}
+@keyframes banIn{from{opacity:0;transform:translate(-50%,-50%) scale(.86)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+
+/* نوار پایین: پنج مقصد در یک ردیف (جلوگیری از هم‌پوشانی با دکمهٔ راهنما) */
+@media(max-width:900px){.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.nav-item{min-height:46px;font-size:9px}.nav-item span{font-size:15px}}
+
+/* ---------- چرخش ---------- */
+.j-orient{position:absolute;inset:0;z-index:20;display:none;place-items:center;background:#04050cf2;backdrop-filter:blur(3px)}
+.j-world.is-portrait .j-orient{display:grid}
+.j-orient-card{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:22px 20px;max-width:300px}
+.j-orient-card span{font-size:38px;color:#c5a2ff;animation:rot 2.4s ease-in-out infinite}
+.j-orient-card b{font-size:15px;color:#fff}
+.j-orient-card p{margin:0;font-size:12px;line-height:1.8;color:#a9a3c0}
+@keyframes rot{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@media(max-height:420px){.jv-n em{display:none}.jlog{display:none}}
+
 </style>
 </head>
 <body>
@@ -1940,17 +1876,15 @@ function settingsPage(){return `<main id="main-content" class="main-content sett
 function modalHTML(){if(modal!=='reset')return'';return `<div class="modal-backdrop" data-action="close-modal"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><span class="eyebrow">پاک‌سازی محلی</span><h2 id="dialog-title">دفتر امتیاز پاک شود؟</h2><p class="muted">مجموع‌ها، آمار و تاریخچهٔ همین گوشی حذف می‌شوند. نام‌ها و تنظیم دشواری باقی می‌مانند.</p><div class="modal-actions"><button class="btn btn-quiet" data-action="close-modal">انصراف</button><button class="btn btn-warn" data-action="confirm-reset">بله، پاک شود</button></div></section></div>`}
 
 function journeyPage(){
-  const av=avatarInfo((data.avatars||[])[data.myPlayer]);
-  return `<main id="main-content" class="main-content journey-page" tabindex="-1">
-    <div class="j-stage">
-      <canvas id="j-canvas" width="320" height="180" aria-label="دنیای داستانی؛ نمای پیکسلی"></canvas>
-      <div class="j-top"><button class="j-exit" data-action="j-exit" aria-label="خروج از سفر">✕</button>
-        <span class="j-top-title"><small>سفرِ ماه‌وخورشید</small><strong>${esc(av.name)}</strong></span>
-        <button class="j-avbtn" data-action="go-settings" aria-label="پروفایل">${playerAvatar(data.myPlayer,'j-top-avatar')}</button></div>
+  return `<main id="main-content" class="journey-page" tabindex="-1">
+    <div class="j-world" id="j-world">
+      <canvas id="j-canvas" aria-label="دنیای داستانی؛ نمای پیکسلی"></canvas>
+      <div class="j-glow" aria-hidden="true"></div>
       <div class="j-hud" id="j-hud"></div>
-    </div>
-    <section class="j-panel" id="j-ui" aria-live="polite"></section></main>`}
-function shell(content){return `<a class="skip-link" href="#main-content">رفتن به محتوای صفحه</a><div class="app-shell">${header()}${warningHTML()}${content}<footer class="safe-footer"><span>یک میدان، دو قهرمان، بیست بازی و یک سفرِ داستانی · نسخهٔ ۴٫۰</span><b>LOCAL SCORES · NO SERVER · NO SYNC</b><small class="app-version" id="app-version">v4.0 · 2026-12</small></footer></div>${installBanner()}${mobileNav()}${modalHTML()}${guideHTML()}`}
+      <div class="j-ui" id="j-ui" aria-live="polite"></div>
+      <div class="j-orient" id="j-orient" aria-hidden="true"><div class="j-orient-card"><span>⟳</span><b>گوشی را افقی بگیر</b><p>سفرِ ماه‌وخورشید برای صفحهٔ افقی ساخته شده تا میدان بزرگ و پر از جزئیات باشد.</p><button class="btn btn-primary btn-small" data-action="j-force">همین‌طور ادامه بده</button></div></div>
+    </div></main>`}
+function shell(content){return `<a class="skip-link" href="#main-content">رفتن به محتوای صفحه</a><div class="app-shell">${header()}${warningHTML()}${content}<footer class="safe-footer"><span>یک میدان، دو قهرمان، بیست بازی و یک سفرِ داستانی · نسخهٔ ۴٫۳</span><b>LOCAL SCORES · NO SERVER · NO SYNC</b><small class="app-version" id="app-version">v4.3 · 2026-12</small></footer></div>${installBanner()}${mobileNav()}${modalHTML()}${guideHTML()}`}
 function renderCore(){clearInterval(clockTimer);document.body.classList.toggle('modal-open',!!modal);let content=page==='journey'?journeyPage():page==='home'?homePage():page==='games'?gamesPage():page==='scores'?scoresPage():page==='settings'?settingsPage():page==='game'?gamePage(gameId):page==='stage'?(gameId?stageGamePage(gameId):stagePathPage()):homePage();root.innerHTML=shell(content);if(isOpen('mathbot'))startClock();if(modal){const d=$('.modal-card');if(d)d.querySelector('[data-action="close-modal"]')?.focus({preventScroll:true})}}
 function gameHead(id){const m=meta(id),g=getGame(id),locked=g.phase!=='ready',level=locked?(g.level||data.botLevel):data.botLevel,stageMode=page==='stage';return `<div class="game-head"><button class="btn btn-quiet game-back" data-action="${stageMode?'go-stage':'go-games'}" aria-label="${stageMode?'بازگشت به مسیر مرحله‌ای':'بازگشت به بازی‌ها'}">←<small>${stageMode?'مسیر':'بازی‌ها'}</small></button><div class="game-head-main"><span class="eyebrow">${stageMode?'مسیر مرحله‌ای · مرحلهٔ '+fmt(g.stageNo||data.stage.number):esc(m.cat)+' · نبرد با باتِ آفلاین'}</span><h1>${m.icon} ${esc(m.title)}</h1><p class="muted">${esc(m.desc)}</p></div><div class="game-head-side">${levelChip()}<span class="player-pill">${playerAvatar(data.myPlayer,'game-owner-avatar')}<span class="player-pill-copy"><small>تو</small><b>${nameHTML(data.myPlayer)}</b></span></span><span class="bot-pill">${novaAvatar(level,'tiny')}<span>نُوا · رقیب</span></span>${stageMode?'':`<label class="level-control"><span>دشواری</span><select class="select" id="game-level" ${locked?'disabled':''}>${Object.entries(LEVELS).map(([id,l])=>`<option value="${id}" ${level===id?'selected':''}>${l.label}</option>`).join('')}</select></label>`}</div></div>`}
 function duelStage(active,level){const f=NOVA_FORMS[level]||NOVA_FORMS.competitive,mode=active.phase==='ready'?'ready':active.phase==='done'?'done':'playing',outcome=active.outcome||'',caption=mode==='ready'?'دو همراه، یک میدان؛ آماده‌ای قصهٔ این دور را بسازی؟':mode==='done'?(outcome==='win'?'با شجاعت از آزمونِ نُوا گذشتی.':outcome==='draw'?'نیروها برابر شدند؛ میدان هنوز پر از رمز است.':'این بار نُوا دستِ بالا را داشت؛ افسانه با یک دور تمام نمی‌شود.'):'نگاه‌تان به یک میدان است؛ جرقه‌ها به‌زودی سرنوشت را روشن می‌کنند.';return `<section class="duel-stage duel-${mode} ${outcome?'outcome-'+outcome:''}" aria-label="رویارویی ${esc(active.ownerName||player(active.owner))} با نُوا"><span class="duel-star duel-star-a" aria-hidden="true">✦</span><span class="duel-star duel-star-b" aria-hidden="true">✧</span><div class="duel-contender duel-player"><span class="duel-role">قهرمانِ این دستگاه</span><div class="duel-portrait">${playerAvatar(active.owner,'duel-avatar')}<span class="portrait-glint" aria-hidden="true">✦</span></div><strong>${nameHTML(active.owner)}</strong><small>${esc(avatarInfo((data.avatars||[])[active.owner]).name)}</small></div><div class="duel-versus"><span class="versus-line"></span><span class="versus-rune" aria-hidden="true">✧</span><b>در برابر</b><span class="versus-mark">VS</span><span class="versus-rune" aria-hidden="true">✦</span><span class="versus-line"></span></div><div class="duel-contender duel-nova"><span class="duel-role">نگهبانِ میدان</span><div class="duel-portrait">${novaAvatar(level,'duel')}<span class="portrait-glint" aria-hidden="true">✦</span></div><strong>نُوا</strong><small>${esc(f.name)} · ${esc(LEVELS[level].label)}</small></div><p class="duel-caption">${esc(caption)}</p></section>`}
@@ -2668,7 +2602,9 @@ render();
 
   /* ---------- 0. پایه ---------- */
   const JKEY = 'ahr-mahsa-journey-v1';
-  const W = 320, H = 180;
+  const H = 180;
+  let W = 320;            // عرض مجازی: از نسبت تصویر محاسبه می‌شود
+  let VS = 1;             // پیکسل دستگاه به ازای هر واحد مجازی
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rnd = (n) => Math.floor(Math.random() * n);
   const pick = (a) => a[rnd(a.length)];
@@ -2697,13 +2633,17 @@ render();
 
   /* ---------- 2. دشمنان ---------- */
   const FOES = {
-    dust: { name: 'غبارِ سرگردان', sprite: 'dust', hp: 26, atk: 7, el: 'moon', line: 'گردبادی از خاطره‌های فراموش‌شده.' },
-    shade: { name: 'سایهٔ پنهان', sprite: 'shade', hp: 32, atk: 8, el: 'star', line: 'سایه‌ای که فقط وقتی پلک می‌زنی حرکت می‌کند.' },
-    moss: { name: 'خزه‌ساعت', sprite: 'moss', hp: 40, atk: 8, el: 'ember', line: 'ساعتی که به‌جای تیک‌تاک برگ می‌رویاند.' },
-    worm: { name: 'کرمِ شب‌تاب', sprite: 'worm', hp: 26, atk: 9, el: 'sun', line: 'نورکی که راه را گم کرده و می‌ترسد.' },
-    rust: { name: 'زنگارِ دروازه‌بان', sprite: 'rust', hp: 58, atk: 11, el: 'star', mini: true, line: 'کلیدی بی‌قفل، دروازه‌ای بی‌دیوار.' },
-    bell: { name: 'مادرِ زنگ‌ها', sprite: 'bell', hp: 72, atk: 11, el: 'ember', mini: true, line: 'هر زنگش یک سال از کسی می‌گیرد.' },
-    king: { name: 'پادشاهِ غبار', sprite: 'king', hp: 104, atk: 10, el: 'moon', boss: true, line: 'تاجی از دوازده ساعتِ دزدیده‌شده.' }
+    dust: { name: 'غبارِ سرگردان', sprite: 'dust', hp: 52, atk: 9, el: 'moon', glyph: '☁', moves: ['attack', 'attack', 'curse'], line: 'گردبادی از خاطره‌های فراموش‌شده.' },
+    shade: { name: 'سایهٔ پنهان', sprite: 'shade', hp: 70, atk: 10, el: 'star', glyph: '☾', moves: ['attack', 'heavy', 'multi'], line: 'سایه‌ای که فقط وقتی پلک می‌زنی حرکت می‌کند.' },
+    moss: { name: 'خزه‌ساعت', sprite: 'moss', hp: 84, atk: 11, el: 'ember', glyph: '✿', moves: ['attack', 'shield', 'heavy', 'heal'], line: 'ساعتی که به‌جای تیک‌تاک برگ می‌رویاند.' },
+    worm: { name: 'کرمِ شب‌تاب', sprite: 'worm', hp: 64, atk: 11, el: 'sun', glyph: '✧', moves: ['attack', 'multi', 'drain'], line: 'نورکی که راه را گم کرده و می‌ترسد.' },
+    moth: { name: 'شب‌پرهٔ خاکستری', sprite: 'moth', hp: 72, atk: 11, el: 'moon', glyph: '⌁', moves: ['attack', 'heavy', 'drain', 'multi'], line: 'بال‌هایش از نامه‌های نخوانده دوخته شده.' },
+    golem: { name: 'سنگِ ساعت', sprite: 'golem', hp: 104, atk: 11, el: 'ember', glyph: '▣', moves: ['attack', 'shield', 'heavy', 'break'], line: 'سنگی که عقربه‌اش هنوز می‌چرخد و وقتت را می‌خورد.' },
+    echo: { name: 'پژواکِ بی‌صدا', sprite: 'echo', hp: 86, atk: 12, el: 'star', glyph: '❍', moves: ['multi', 'curse', 'attack', 'drain'], line: 'هر حرفی که بزنی، دو بار به خودت برمی‌گردد.' },
+    warden: { name: 'نگهبانِ ساعت', sprite: 'warden', hp: 190, atk: 11, el: 'sun', mini: true, phases: 2, glyph: '⏳', moves: ['attack', 'heavy', 'break', 'storm', 'multi'], line: 'کلید در دهانش است و زمان در سینه‌اش.' },
+    rust: { name: 'زنگارِ دروازه‌بان', sprite: 'rust', hp: 190, atk: 11, el: 'moon', mini: true, phases: 2, glyph: '⚿', moves: ['attack', 'heavy', 'shield', 'break'], line: 'کلیدی بی‌قفل، دروازه‌ای بی‌دیوار.' },
+    bell: { name: 'مادرِ زنگ‌ها', sprite: 'bell', hp: 230, atk: 11, el: 'star', mini: true, phases: 2, glyph: '☾', moves: ['attack', 'multi', 'curse', 'heavy', 'heal'], line: 'هر زنگش یک سال از کسی می‌گیرد.' },
+    king: { name: 'پادشاهِ غبار', sprite: 'king', hp: 300, atk: 10, el: 'sun', boss: true, phases: 3, glyph: '♛', moves: ['attack', 'heavy', 'drain', 'multi', 'break', 'storm'], line: 'تاجی از دوازده ساعتِ دزدیده‌شده.' }
   };
 
   /* ---------- 3. یادگارها ---------- */
@@ -2744,9 +2684,15 @@ render();
       intro: 'درخت‌ها جای عقربه‌ها را گرفتند؛ هر شاخه یک ساعتِ خواب‌رفته است.'
     },
     {
+      id: 'ruins', name: 'ویرانهٔ ساعت‌ها', sub: 'عقربه‌هایی که شکستند',
+      sky: ['#120c1c', '#2a1b2e', '#5a3346'], hill: '#221a2c', ground: '#120d1a', accent: '#ff9a5a',
+      foes: ['moth', 'golem', 'echo'], mini: 'warden', lamp: '#ffbf8a',
+      intro: 'اینجا ساعت‌ها را شکستند تا وقتشان را ببرند؛ عقربه‌های شکسته هنوز تیک می‌خورند.'
+    },
+    {
       id: 'tower', name: 'برجِ ماه', sub: 'آخرین پله تا ساعت',
       sky: ['#0e0a22', '#201648', '#41286f'], hill: '#1a1440', ground: '#0b0819', accent: '#c5a2ff',
-      foes: ['shade', 'dust'], mini: 'king', lamp: '#e9dcff',
+      foes: ['echo', 'moth'], mini: 'king', lamp: '#e9dcff',
       intro: 'برج پله ندارد؛ فقط کسی بالا می‌رود که نامش را به یاد داشته باشد.'
     }
   ];
@@ -2774,11 +2720,13 @@ render();
     zoneIn: {
       village: [{ who: 'nova', text: 'ببین؛ هر پنجره اینجا یک قصه داشت. غبار قصه‌ها را خورد و چراغ‌ها را خاموش کرد.' }, { who: 'hero', text: 'پس با قصه‌ها می‌جنگیم، نه فقط با شمشیر.' }],
       forest: [{ who: 'nova', text: 'اینجا ساعت‌ها خواب‌اند. اگر بیدارشان کنی، شاید راه برج را نشانت بدهند.' }, { who: 'hero', text: 'یک زنگ، هزار سال. باید حساب‌شده بزنم.' }],
+      ruins: [{ who: 'nova', text: 'اینجا هر سنگ یک ساعتِ شکسته است. اگر عقربه‌ها را جمع کنیم، وقت کم نمی‌آوریم.' }, { who: 'hero', text: 'پس عقربه‌ها را از خاک بیرون می‌کشم.' }],
       tower: [{ who: 'nova', text: 'اینجا بوی غبار تازه است. پادشاه منتظر ماست؛ آماده باش.' }, { who: 'hero', text: 'ساعت را برمی‌گردانم، حتی اگر آخرین کارم باشد.' }]
     },
     miniBefore: {
       rust: [{ who: 'foe', text: 'کلید می‌خواهی؟ کلیدِ من شکسته است. تو هم می‌شکنی.' }],
       bell: [{ who: 'foe', text: 'هر زنگم یک سال از کسی می‌گیرد. تو چند سال داری، کوچک؟' }],
+      warden: [{ who: 'foe', text: 'من نگهبانِ ساعتم. وقتِ تو را می‌گیرم و به پادشاه می‌دهم.' }, { who: 'nova', text: 'صفحهٔ سینه‌اش را بزن؛ تا آن را نبریم، زمان برنمی‌گردد.' }],
       king: [
         { who: 'foe', text: 'آخرین چراغ هم آمد. اسمت را بگو تا در غبارم گم شود.' },
         { who: 'hero', text: '{name} — و اسمم را برای تو نگه نمی‌دارم.' },
@@ -2808,10 +2756,12 @@ render();
   function zoneNodes(zi, ch) {
     const z = ZONES[zi];
     const a = z.foes[ch % 2], b = z.foes[(ch + 1) % 2];
+    const c = z.foes[2] || b;
     return [
       { kind: 'battle', foes: [a] },
       { kind: 'event' },
       { kind: 'battle', foes: [a, b] },
+      { kind: 'battle', foes: [b, c] },
       { kind: 'rest' },
       { kind: 'boss', foes: [z.mini] }
     ];
@@ -2848,6 +2798,34 @@ render();
       ]
     },
     {
+      title: 'عقربه‌های شکسته', text: 'مشتِ عقربه‌های شکسته در خاک، هنوز تیک می‌خورد.',
+      options: [
+        { label: 'جمعشان کن', run: () => { bonusAtk(2); healNova(8); return 'عقربه‌ها را جمع کردی؛ نُوا تیزتر شد. (+۲ قدرت)'; } },
+        { label: 'یکی را به نُوا بده', run: () => { addCharge(2); healNova(6); return 'نُوا دو شارژ گرفت و کمی جان. (شارژ +۲)'; } }
+      ]
+    },
+    {
+      title: 'سایه‌ای که اسمت را می‌داند', text: 'سایه‌ای هم‌قدِ تو روی دیوار است، ولی دیرتر حرکت می‌کند.',
+      options: [
+        { label: 'با او حرف بزن', run: () => { learn('nova'); healHero(14); return 'سایه قصهٔ تو را گفت؛ دلت گرم شد. (+۱۴ جان)'; } },
+        { label: 'به او شمشیر بزن', run: () => { healHero(-8); bonusAtk(3); return 'سایه شکست و تیزی‌اش به تو رسید. (−۸ جان، +۳ قدرت)'; } }
+      ]
+    },
+    {
+      title: 'چراغی که بوی باران می‌دهد', text: 'فانوسی که درونش به‌جای روغن، باران است.',
+      options: [
+        { label: 'زیرش بنشین', run: () => { healHero(16); healNova(12); return 'باران روی هر دو نشست؛ جانی تازه. (+۱۶/+۱۲)'; } },
+        { label: 'روغنش بریز', run: () => { gainRelic(); return 'فانوس یادگاری داد.'; } }
+      ]
+    },
+    {
+      title: 'دروازهٔ نیمه‌باز', text: 'دروازه‌ای سنگی که فقط به‌اندازهٔ یک نفر باز است.',
+      options: [
+        { label: 'سریع رد شو', run: () => { healHero(-6); addCharge(1); return 'از لای در رد شدی و خراشی برداشتی. (−۶ جان، +۱ شارژ)'; } },
+        { label: 'دروازه را هل بده', run: () => { healHero(10); bonusAtk(1); return 'سنگ جابه‌جا شد؛ راه باز شد. (+۱۰ جان، +۱ قدرت)'; } }
+      ]
+    },
+    {
       title: 'پله‌های بی‌پایان', text: 'راه‌پله‌ای که هر بار یک پله بلندتر می‌شود.',
       options: [
         { label: 'بالا برو', run: () => { bonusAtk(1); healNova(6); return 'بالا رفتی؛ نفس‌گیر شد ولی نُوا همراهت آمد.'; } },
@@ -2858,14 +2836,14 @@ render();
 
   /* ---------- 10. ذخیره ---------- */
   function defaults() {
-    return { v: 1, chapter: 1, zone: 0, node: 0, hp: 0, maxHp: 0, novaHp: 0, novaMax: 0, relics: [], codex: [], battles: 0, best: 1, bonusAtk: 0, started: false };
+    return { v: 1, chapter: 1, zone: 0, node: 0, hp: 0, maxHp: 0, novaHp: 0, novaMax: 0, potions: 2, relics: [], codex: [], battles: 0, best: 1, bonusAtk: 0, started: false };
   }
   let S = (function () {
     try {
       const raw = JSON.parse(localStorage.getItem(JKEY) || 'null');
       if (!raw || typeof raw !== 'object') return defaults();
       const d = defaults();
-      ['chapter', 'zone', 'node', 'hp', 'maxHp', 'novaHp', 'novaMax', 'battles', 'best', 'bonusAtk'].forEach((k) => { const n = Math.trunc(Number(raw[k])); if (isFinite(n)) d[k] = k === 'chapter' || k === 'best' ? clamp(n, 1, 999) : clamp(n, 0, 99999); });
+      ['chapter', 'zone', 'node', 'hp', 'maxHp', 'novaHp', 'novaMax', 'potions', 'battles', 'best', 'bonusAtk'].forEach((k) => { const n = Math.trunc(Number(raw[k])); if (isFinite(n)) d[k] = k === 'chapter' || k === 'best' ? clamp(n, 1, 999) : clamp(n, 0, 99999); });
       if (Array.isArray(raw.relics)) d.relics = raw.relics.filter((x) => relicById(x)).slice(0, 8);
       if (Array.isArray(raw.codex)) d.codex = raw.codex.filter((x) => CODEX.some((c) => c.id === x)).slice(0, 40);
       d.started = !!raw.started;
@@ -2878,13 +2856,13 @@ render();
   /* ---------- 11. آمار قهرمان ---------- */
   function heroStats() {
     const lvl = call('level', 1);
-    const maxHp = 58 + Math.min(60, (lvl - 1) * 4) + (S.relics.indexOf('lantern') >= 0 ? 12 : 0);
-    const atk = 11 + Math.floor((lvl - 1) * 1.2) + (S.bonusAtk || 0);
+    const maxHp = 78 + Math.min(70, (lvl - 1) * 5) + (S.relics.indexOf('lantern') >= 0 ? 12 : 0);
+    const atk = 13 + Math.floor((lvl - 1) * 1.3) + (S.bonusAtk || 0);
     return { maxHp, atk };
   }
   function novaStats() {
-    const maxHp = 34 + Math.min(40, (call('level', 1) - 1) * 2);
-    const atk = 7 + Math.floor((call('level', 1) - 1) * 0.9) + (S.relics.indexOf('stick') >= 0 ? 5 : 0);
+    const maxHp = 40 + Math.min(50, (call('level', 1) - 1) * 3);
+    const atk = 8 + Math.floor((call('level', 1) - 1) * 1.0) + (S.relics.indexOf('stick') >= 0 ? 5 : 0);
     return { maxHp, atk };
   }
 
@@ -2896,6 +2874,7 @@ render();
   const FX = [];                         // افکت‌ها
   const MOTE = [];                       // ذرات پس‌زمینه
   const SHAKE = { t: 0, m: 0 };
+  const HITSTOP = { t: 0 };
   const FLASH = { t: 0, col: '#fff' };
   let actT = 0;                          // زمان بیدل کلی
 
@@ -2943,22 +2922,50 @@ render();
   }
 
   /* ---------- آسمان و منظره ---------- */
+  const GCACHE = { key: '', sky: null, neb: null, neb2: null, halo: null };
   function drawSky(z, t) {
-    const grad = g.createLinearGradient(0, 0, 0, GY + 10);
-    grad.addColorStop(0, z.sky[0]); grad.addColorStop(0.62, z.sky[1]); grad.addColorStop(1, z.sky[2]);
-    g.fillStyle = grad; g.fillRect(0, 0, W, GY + 12);
+    const key = z.id + ':' + W;
+    if (GCACHE.key !== key) {
+      GCACHE.key = key;
+      const grad = g.createLinearGradient(0, 0, 0, GY + 10);
+      grad.addColorStop(0, z.sky[0]); grad.addColorStop(0.62, z.sky[1]); grad.addColorStop(1, z.sky[2]);
+      GCACHE.sky = grad;
+      const neb = g.createRadialGradient(W * 0.3, 40, 6, W * 0.3, 40, W * 0.42);
+      neb.addColorStop(0, 'rgba(120,90,200,.14)'); neb.addColorStop(1, 'rgba(0,0,0,0)');
+      GCACHE.neb = neb;
+      const neb2 = g.createRadialGradient(W * 0.72, 70, 4, W * 0.72, 70, W * 0.3);
+      neb2.addColorStop(0, 'rgba(200,120,170,.10)'); neb2.addColorStop(1, 'rgba(0,0,0,0)');
+      GCACHE.neb2 = neb2;
+      const halo = g.createRadialGradient(W - 56, 34, 8, W - 56, 34, 58);
+      halo.addColorStop(0, 'rgba(255,246,214,.16)'); halo.addColorStop(1, 'rgba(255,246,214,0)');
+      GCACHE.halo = halo;
+    }
+    g.fillStyle = GCACHE.sky; g.fillRect(0, 0, W, GY + 12);
     // ستاره‌ها
-    for (let i = 0; i < 46; i++) {
+    for (let i = 0; i < 52; i++) {
       const sx = (i * 71) % W, sy = (i * 37) % 78, tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 0.9 + i));
       R(sx, sy, 1, 1, 'rgba(255,255,255,' + (0.18 + tw * 0.5).toFixed(2) + ')');
     }
+    // سحابیِ نرم
+    g.fillStyle = GCACHE.neb; g.fillRect(0, 0, W, GY);
+    g.fillStyle = GCACHE.neb2; g.fillRect(0, 0, W, GY);
     // ماه
-    const mx = 264, my = 34;
+    const mx = W - 56, my = 34;
     E(mx, my, 15, 15, 'rgba(255,245,220,.12)');
     E(mx, my, 10, 10, '#f7ecc9');
     E(mx + 4, my - 3, 9, 9, z.sky[0]);
     E(mx - 6, my + 6, 2, 2, 'rgba(215,200,170,.6)');
     E(mx + 2, my + 8, 1.5, 1.5, 'rgba(215,200,170,.5)');
+    // هالهٔ ماه
+    g.fillStyle = GCACHE.halo; g.fillRect(mx - 60, my - 60, 120, 120);
+    // پرتوهای نرم
+    for (let i = 0; i < 3; i++) {
+      const a0 = -2.4 + i * 0.42 + Math.sin(t * 0.3 + i) * 0.03;
+      g.save(); g.translate(mx, my); g.rotate(a0);
+      const gr2 = g.createLinearGradient(0, 0, 0, 90);
+      gr2.addColorStop(0, 'rgba(255,246,214,.07)'); gr2.addColorStop(1, 'rgba(255,246,214,0)');
+      g.fillStyle = gr2; g.fillRect(-3, 10, 6, 90); g.restore();
+    }
   }
 
   function drawHills(z, t, layer) {
@@ -2976,7 +2983,8 @@ render();
 
   function drawVillage(z, t) {
     // ردیف خانه‌های دهکده با پنجره‌های روشن
-    const H0 = [[8, 42, 34], [46, 54, 26], [76, 38, 30], [110, 48, 22], [136, 36, 34], [174, 50, 28]];
+    const H0 = [];
+    for (let x = 6, i = 0; x < W + 40; x += 46 + ((i * 13) % 18), i++) H0.push([x, 30 + ((i * 17) % 22), 22 + ((i * 29) % 30)]);
     H0.forEach(([x, w, h], i) => {
       const base = GY + 2, top = base - h;
       R(x, top + 8, w, h - 8, shade(z.hill, -0.22));
@@ -2996,13 +3004,13 @@ render();
       }
     });
     // بوته و پرچین
-    for (let i = 0; i < 14; i++) E(10 + i * 24, GY + 3, 8, 3, shade(z.hill, -0.32));
+    for (let i = 0; i < Math.ceil(W / 24) + 1; i++) E(10 + i * 24, GY + 3, 8, 3, shade(z.hill, -0.32));
   }
 
   function drawForest(z, t) {
     for (let layer = 0; layer < 2; layer++) {
       const scale = layer === 0 ? 0.8 : 1;
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < Math.ceil(W / 42) + 2; i++) {
         const x = 14 + i * 42 + layer * 18 + Math.sin(t * 0.25 + i) * 1.5, h = (34 + ((i * 17) % 26)) * scale;
         R(x - 2, GY - h + 10, 4, h - 6, shade(z.hill, layer ? -0.28 : -0.12));
         // شاخه‌ها
@@ -3011,7 +3019,7 @@ render();
       }
     }
     // قارچ‌های نورانی
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < Math.ceil(W / 62) + 1; i++) {
       const x = 22 + i * 62, y = GY + 4;
       const pulse = 0.5 + 0.5 * Math.abs(Math.sin(t * 1.6 + i));
       R(x, y - 5, 2, 5, '#2b4a3f');
@@ -3019,9 +3027,34 @@ render();
       E(x + 1, y - 6, 7, 5, 'rgba(123,224,200,' + (0.10 + 0.12 * pulse).toFixed(2) + ')');
     }
     // پیچک‌های آویزان
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < Math.ceil(W / 74) + 1; i++) {
       const x = 40 + i * 74;
       for (let k = 0; k < 4; k++) R(x + Math.sin(t * 0.8 + k) * 1.5, 6 + k * 7, 1, 6, 'rgba(60,110,90,.5)');
+    }
+  }
+
+  function drawRuins(z, t) {
+    const base = shade(z.hill, -0.12), edge = shade(z.hill, 0.1);
+    [[Math.round(W * 0.1), 40, 10], [Math.round(W * 0.3), 26, 7], [Math.round(W * 0.62), 34, 8], [Math.round(W * 0.86), 22, 6]].forEach(([x, h, wdt], i) => {
+      R(x, GY - h, wdt, h, base);
+      R(x, GY - h, 2, h, edge);
+      for (let k = 0; k < 3; k++) R(x + 2 + (k % 2) * (wdt - 4), GY - h + 5 + k * 9, 2, 5, 'rgba(20,14,28,.35)');
+      if (i % 2 === 0) R(x - 4, GY - h - 4, wdt + 8, 4, shade(z.hill, -0.05));
+    });
+    const ax = Math.round(W * 0.46);
+    g.strokeStyle = shade(z.hill, -0.2); g.lineWidth = 5;
+    g.beginPath(); g.arc(ax, GY - 4, 22, Math.PI, 2 * Math.PI); g.stroke();
+    g.strokeStyle = edge; g.lineWidth = 1;
+    g.beginPath(); g.arc(ax, GY - 4, 24, Math.PI, 1.7 * Math.PI); g.stroke();
+    const sw = Math.sin(t * 0.9) * 0.35;
+    R(ax - 0.6, GY - 20, 1.4, 14, z.accent);
+    g.save(); g.translate(ax, GY - 20); g.rotate(sw);
+    R(0, -1, 12, 1.4, z.accent); g.restore();
+    E(ax, GY - 20, 2.2, 2.2, '#ffe7c8');
+    for (let i = 0; i < 12; i++) {
+      const px = (i * 61 + Math.sin(t * 0.6 + i) * 14 + 40) % W;
+      const py = 40 + ((i * 37 + t * 6) % 70);
+      R(px, py, 1, 1, 'rgba(255,200,150,' + (0.25 + 0.25 * Math.sin(t + i)).toFixed(2) + ')');
     }
   }
 
@@ -3053,17 +3086,29 @@ render();
   }
 
   function drawForeground(z, t) {
+    // لایهٔ نزدیک: نی‌ها و علف‌های تیره با تکانِ آرام
+    const sway = Math.sin(t * 0.9) * 1.6;
+    for (let i = 0; i < Math.ceil(W / 9) + 2; i++) {
+        const x = i * 9 + ((i * 37) % 5) - 2;
+        const hh = 7 + ((i * 13) % 9) + Math.sin(t * 1.1 + i * 0.7) * 1.6;
+        TRI([[x - 3, H], [x + 3, H], [x + sway + Math.sin(i) * 1.5, H - hh - 6]], 'rgba(6,4,16,.9)');
+    }
     // سایهٔ تیرهٔ نزدیک دوربین
     g.fillStyle = 'rgba(4,3,12,.55)';
     g.beginPath(); g.moveTo(0, H);
     for (let x = 0; x <= W; x += 8) {
-      const y = H - 10 - Math.abs(Math.sin(x * 0.05 + 1.4)) * 7;
-      g.lineTo(x, y);
+        const y = H - 9 - Math.abs(Math.sin(x * 0.05 + 1.4)) * 6;
+        g.lineTo(x, y);
     }
     g.lineTo(W, H); g.closePath(); g.fill();
-    for (let i = 0; i < 6; i++) {
-      const x = 12 + i * 58, h2 = 6 + (i % 3) * 4;
-      TRI([[x - 8, H], [x + 8, H], [x, H - h2 - 6]], 'rgba(6,4,16,.75)');
+    // شب‌تاب‌های نزدیک
+    for (let i = 0; i < 4; i++) {
+        const a = t * 0.5 + i * 1.7;
+        const x = W * 0.15 + i * W * 0.24 + Math.cos(a) * 10;
+        const y = H - 22 - Math.sin(a * 1.3) * 8;
+        const pulse = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.7 + i));
+        R(x, y, 1.5, 1.5, 'rgba(255,226,150,' + (0.35 + pulse * 0.5).toFixed(2) + ')');
+        E(x, y, 4, 4, 'rgba(255,226,150,' + (0.06 + pulse * 0.08).toFixed(2) + ')');
     }
   }
 
@@ -3071,14 +3116,33 @@ render();
     R(0, GY, W, H - GY, z.ground);
     R(0, GY, W, 2, shade(z.ground, 0.2));
     R(0, GY + 2, W, 3, shade(z.ground, 0.1));
-    for (let i = 0; i < 26; i++) {
-      const x = (i * 43 + Math.sin(t * 0.2 + i) * 3) % W, y = GY + 7 + (i % 4) * 6;
-      R(x, y, 4, 2, shade(z.ground, 0.08));
-      if (i % 3 === 0) R(x + 1, y - 2, 1, 2, shade(z.ground, 0.16));
-    }
+    // بازتابِ نور ماه/چراغ‌ها روی زمین
+    const mx = W - 56;
+    const gr = g.createLinearGradient(mx, GY, mx, GY + 26);
+    gr.addColorStop(0, 'rgba(255,244,206,.13)'); gr.addColorStop(1, 'rgba(255,244,206,0)');
+    g.fillStyle = gr; g.fillRect(mx - 40, GY, 80, 26);
+    // برکه‌های نور چراغ‌ها
     for (let i = 0; i < 5; i++) {
-      const x = (i * 71 + 20) % W;
+        const x = (i * 71 + 30) % W;
+        const pulse = 0.5 + 0.5 * Math.abs(Math.sin(t * 0.8 + i));
+        E(x, GY + 10, 16, 4, 'rgba(243,201,121,' + (0.04 + pulse * 0.05).toFixed(3) + ')');
+    }
+    // بافت زمین
+    for (let i = 0; i < 8; i++) {
+      const x = (i * 43 + Math.sin(t * 0.2 + i) * 3) % W, y = GY + 7 + (i % 4) * 6;
+      R(x, y, 3, 1, shade(z.ground, 0.12));
+    }
+    for (let i = 0; i < 7; i++) {
+      const x = (i * 53 + 17) % W;
       E(x, GY + 12 + (i % 3) * 5, 5, 2.5, shade(z.ground, -0.18));
+    }
+    // مهِ کفِ صحنه
+    for (let i = 0; i < 3; i++) {
+      const y = GY + 4 + i * 7;
+      const off = (t * (6 + i * 3)) % (W + 80) - 40;
+      g.fillStyle = 'rgba(180,170,220,' + (0.03 + i * 0.012).toFixed(3) + ')';
+      g.beginPath(); g.ellipse(off, y, 60 - i * 6, 7 - i, 0, 0, 6.284); g.fill();
+      g.beginPath(); g.ellipse((off + W * 0.6) % W, y, 46 - i * 5, 6 - i, 0, 0, 6.284); g.fill();
     }
   }
 
@@ -3185,157 +3249,313 @@ render();
     }
   }
 
+
+  /* ---------- بدنهٔ قهرمان: نسخهٔ ۴٫۴ ---------- */
+  function POLY(pts, c) {
+    g.fillStyle = c; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.closePath(); g.fill();
+  }
+  function grow(pts, d) {
+    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+    const cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    return pts.map((p) => {
+      const dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy) || 1;
+      return [p[0] + (dx / l) * d, p[1] + (dy / l) * d];
+    });
+  }
+
+  /* ---------- تزئینات اختصاصی هر آواتار ---------- */
+  function avatarGear(A, X, Y, hy, t, st, avId) {
+    const gl = t * 2.2;
+    const pk = 0.5 + 0.5 * Math.sin(gl);
+    if (avId === 'moon-guardian') {
+      // کلاه‌خودِ پارچه‌ای + شنلِ گردن + سپرِ ماه روی ساعدِ چپ
+      R(X - 9, hy - 8, 19, 6, OUT); R(X - 8.5, hy - 7.5, 18, 5, A.cloth2);
+      R(X - 8.5, hy - 7.5, 18, 1.5, A.trim);
+      R(X - 9, hy - 3, 4, 8, A.cloth2); R(X + 6, hy - 3, 3, 8, A.cloth2);
+      E(X, hy - 11, 3.2, 2.4, 'rgba(205,217,255,' + (0.14 + pk * 0.16).toFixed(2) + ')');
+      // شنلِ گردن
+      POLY([[X - 8, Y - 45], [X + 8, Y - 45], [X + 5, Y - 38], [X - 5, Y - 38]], OUT);
+      POLY([[X - 7, Y - 44.5], [X + 7, Y - 44.5], [X + 4, Y - 39], [X - 4, Y - 39]], A.cape);
+      // سپرِ کوچکِ ماه
+      R(X - 14.5, Y - 36, 5, 6, OUT);                      // بازوی سپردار
+      E(X - 14, Y - 33, 7.2, 8.2, OUT);
+      E(X - 14, Y - 33, 6.2, 7.2, A.cloth2);
+      E(X - 14, Y - 33, 6.2, 7.2, 'rgba(120,170,255,.18)');
+      E(X - 13.6, Y - 30.6, 4.6, 1.6, 'rgba(255,255,255,.10)');
+      E(X - 14, Y - 33, 3.2, 3.6, A.trim);
+      E(X - 12.6, Y - 34, 2.8, 3.1, A.cloth2);
+      R(X - 12.4, Y - 34.6, 1.2, 1.2, 'rgba(255,255,255,.7)');
+    } else if (avId === 'sun-sorceress') {
+      // گویِ آفتابِ شناور + زنجیرِ طلایی + شراره‌ها
+      const ox = X + 16, oy = Y - 44 + Math.sin(gl) * 2;
+      E(ox, oy, 8, 8, 'rgba(255,212,92,.10)');
+      E(ox, oy, 4.4, 4.4, 'rgba(255,212,92,.22)');
+      E(ox, oy, 2.8, 2.8, A.accent);
+      E(ox - 0.9, oy - 1, 1.2, 1.2, '#fff8d8');
+      for (let i = 0; i < 6; i++) {
+        const a = gl * 0.7 + i * 1.047;
+        R(ox + Math.cos(a) * 6.4 - 0.5, oy + Math.sin(a) * 6.4, 1.2, 1.2, 'rgba(255,226,150,.85)');
+      }
+      for (let i = 0; i < 3; i++) E(X - 5 + i * 5, Y - 44, 1.2, 1.2, A.accent);
+    } else if (avId === 'star-knight') {
+      // سرشانه‌های بزرگ + ستارهٔ سینه + درخششِ ویزور
+      POLY([[X - 13, Y - 46], [X - 7, Y - 48], [X - 6, Y - 42], [X - 12, Y - 41]], OUT);
+      POLY([[X - 12.5, Y - 45.5], [X - 7.5, Y - 47], [X - 6.8, Y - 42.5], [X - 12, Y - 41.5]], A.trim);
+      POLY([[X + 13, Y - 46], [X + 7, Y - 48], [X + 6, Y - 42], [X + 12, Y - 41]], OUT);
+      POLY([[X + 12.5, Y - 45.5], [X + 7.5, Y - 47], [X + 6.8, Y - 42.5], [X + 12, Y - 41.5]], A.trim);
+      const sp = Math.abs(Math.sin(gl));
+      R(X - 10, hy + 4, 20, 1, 'rgba(143,233,255,' + (0.3 + sp * 0.5).toFixed(2) + ')');
+      POLY([[X - 1, Y - 41], [X + 2, Y - 38], [X - 1, Y - 34], [X - 4, Y - 38]], A.accent);
+    } else if (avId === 'crystal-sprite') {
+      for (let i = 0; i < 5; i++) {
+        const a = gl * 0.7 + i * 1.256, r = 16 + (i % 2) * 3;
+        const cxx = X + Math.cos(a) * r, cyy = Y - 32 + Math.sin(a) * 10;
+        TRI([[cxx, cyy - 3.4], [cxx + 2.2, cyy + 1], [cxx - 2.2, cyy + 1]], i % 2 ? A.accent : '#d9fbff');
+        E(cxx, cyy - 0.6, 3, 3, 'rgba(159,245,228,.10)');
+      }
+      E(X, Y - 32, 21, 15, 'rgba(159,245,228,.05)');
+    } else if (avId === 'dawn-fox') {
+      // شالِ سپیده + اخگرهای دُم
+      POLY([[X - 8, Y - 46], [X + 8, Y - 46], [X + 5, Y - 41], [X - 5, Y - 41]], A.cloth);
+      POLY([[X + 5, Y - 44], [X + 9, Y - 39], [X + 4, Y - 36]], A.cloth2);
+      R(X - 8, Y - 46, 16, 1, shade(A.cloth, 0.25));
+      const tw = Math.sin(t * 2.6) * 2;
+      for (let i = 0; i < 4; i++) R(X - 18 + Math.sin(gl + i) * 1.6, Y - 22 + tw + i * 4, 1.6, 1.6, 'rgba(255,196,138,' + (0.5 + 0.4 * Math.sin(gl + i)).toFixed(2) + ')');
+    } else if (avId === 'moon-cat') {
+      // هلالِ پیشانی + قلادهٔ زنگوله + دُم
+      E(X, hy - 12, 4.6, 4.6, 'rgba(248,200,255,.22)');
+      E(X, hy - 12, 2.6, 2.6, A.trim);
+      E(X + 1, hy - 12.6, 2.2, 2.4, 'rgba(30,20,50,.9)');
+      R(X - 6, Y - 45, 12, 1.4, A.trim);
+      E(X, Y - 43.6, 1.7, 1.7, A.trim);
+      E(X, Y - 43.6, 1, 1, shade(A.trim, -0.45));
+      const sw = Math.sin(t * 2.2) * 2;
+      POLY([[X - 9, Y - 24], [X - 13, Y - 20 + sw], [X - 11, Y - 14 + sw], [X - 8, Y - 18]], A.fur2);
+      E(X - 11.5, Y - 15 + sw, 2, 2, A.trim);
+    } else if (avId === 'ruby-dragon') {
+      // پولک‌های درخشان + اخگرِ نفس
+      for (let i = 0; i < 6; i++) {
+        const sxp = X - 7 + (i % 3) * 5, syp = Y - 44 + Math.floor(i / 3) * 6;
+        POLY([[sxp, syp], [sxp + 2, syp + 2], [sxp, syp + 4], [sxp - 2, syp + 2]], 'rgba(255,210,122,' + (0.18 + 0.32 * Math.abs(Math.sin(gl + i))).toFixed(2) + ')');
+      }
+      const fx2 = X + 12 + Math.sin(gl * 0.7) * 2;
+      E(fx2, Y - 38, 1.6, 1.6, '#ffd27a');
+      E(fx2, Y - 38, 3.4, 3.4, 'rgba(255,140,90,.18)');
+    } else if (avId === 'gold-phoenix') {
+      // پرهای زرین روی سینه + شعلهٔ پشت
+      for (let i = 0; i < 4; i++) {
+        const px = X - 7 + i * 4.6, py = Y - 46 + (i % 2) * 2;
+        TRI([[px, py], [px + 2.6, py + 6], [px - 2.6, py + 6]], i % 2 ? A.accent : '#fff1c4');
+      }
+      const fl = Math.sin(gl) * 2;
+      TRI([[X - 5, Y - 56], [X + fl, Y - 68], [X + 5, Y - 56]], 'rgba(255,212,92,.45)');
+      TRI([[X - 2, Y - 58], [X + 2 + fl, Y - 74], [X + 7, Y - 58]], 'rgba(255,241,196,.55)');
+    }
+  }
+
   function drawHero(x, yb, t, st, avId, sc) {
     sc = sc || 1;
     const A = artOf(avId);
+    const human = A.kind === 'human';
     const bob = st.anim === 'idle' ? Math.round(Math.sin(t * 2.2) * 1.2) : 0;
-    const lunge = st.anim === 'lunge' ? 12 * Math.sin(Math.min(1, (st.animT || 0) / 0.34) * Math.PI) : 0;
-    const back = st.anim === 'hurt' ? -4 : 0;
-    const X = x + (lunge + back) * sc, Y = yb + bob;
+    const lp = st.anim === 'lunge' ? Math.min(1, (st.animT || 0) / 0.34) : 0;
+    const lunge = st.anim === 'lunge' ? 13 * Math.sin(lp * Math.PI) : 0;
+    const hop = st.anim === 'lunge' ? Math.sin(lp * Math.PI) * 7 : 0;
+    const back = st.anim === 'hurt' ? -5 : 0;
+    const X = Math.round(x + (lunge + back) * sc), Y = Math.round(yb + bob - hop);
     const guard = st.anim === 'guard' || st.guard;
+    const casting = st.anim === 'cast';
+    const mage = avOf(avId).body === 'mage';
+    const hy = Y - 58;                        // لنگر سر (چهره)
+    const headTop = Y - 66;
+    const shY = Y - 47, waY = Y - 26;
+    const C1 = human ? A.cloth : A.fur;
+    const C2 = human ? A.cloth2 : A.fur2;
+    const TR = A.trim;
     g.save(); g.translate(x, yb); g.scale(sc, sc); g.translate(-x, -yb);
-    E(X, Y + 2, 12, 3, 'rgba(0,0,0,.42)');
-    if (A.wings) wingsOf(A, X, Y, t, Y - 30);
-    // پاها / پنجه‌ها
-    const step = st.anim === 'lunge' ? Math.round(Math.sin(t * 20) * 2) : 0;
-    if (A.kind === 'human') {
-      R(X - 6, Y - 15, 4, 13 + step, OUT); R(X - 5, Y - 14, 3, 12 + step, A.cloth2);
-      R(X + 2, Y - 15, 4, 13 - step, OUT); R(X + 2, Y - 14, 3, 12 - step, A.cloth2);
-      R(X - 8, Y - 4, 6, 4, OUT); R(X - 7, Y - 4, 5, 3, A.boot);
-      R(X + 1, Y - 4, 6, 4, OUT); R(X + 2, Y - 4, 5, 3, A.boot);
+
+    /* سایه (با پرش کوچک‌تر می‌شود) */
+    const sr = 1 - hop * 0.035;
+    E(X, yb + 2, 13 * sr, 3.6 * sr, 'rgba(0,0,0,.45)');
+    E(X, yb + 2, 7.5 * sr, 2.1 * sr, 'rgba(0,0,0,.30)');
+
+    if (A.wings) wingsOf(A, X, Y, t, Y - 36);
+
+    /* ردای بلند (جادوگر/پری) */
+    if (mage) {
+      const sw = Math.round(Math.sin(t * 1.7) * 1.5);
+      POLY(grow([[X - 12 + sw, Y], [X + 12 + sw, Y], [X + 8, Y - 30], [X - 8, Y - 30]], 1.2), OUT);
+      POLY([[X - 12 + sw, Y - 1], [X + 12 + sw, Y - 1], [X + 8, Y - 31], [X - 8, Y - 31]], A.cloth2);
+      POLY([[X - 9 + sw, Y - 2], [X + 4 + sw, Y - 2], [X + 3, Y - 30], [X - 6, Y - 30]], A.cloth);
+      R(X - 11 + sw, Y - 4, 2, 3, shade(A.cloth, 0.2));
+      R(X - 3 + sw, Y - 24, 1.2, 22, shade(A.cloth, -0.18));
+      R(X + 3 + sw, Y - 18, 1.2, 16, shade(A.cloth, -0.18));
+    } else if (A.cape && human) {
+      const sw = Math.round(Math.sin(t * 2.4) * 2);
+      POLY(grow([[X - 12 + sw, Y - 12], [X - 2, Y - 46], [X + 9, Y - 12]], 1.1), OUT);
+      POLY([[X - 11 + sw, Y - 13], [X - 2, Y - 45], [X + 8, Y - 13]], A.cape);
+      POLY([[X - 9 + sw, Y - 15], [X - 2, Y - 42], [X + 2, Y - 15]], shade(A.cape, 0.12));
+    }
+
+    /* پاها */
+    const step = st.anim === 'lunge' ? Math.round(Math.sin(t * 22) * 2) : 0;
+    if (human) {
+      POLY([[X - 8.5, waY + 1], [X - 1.6, waY + 1], [X - 2.6, Y - 12], [X - 7.4, Y - 12]], shade(C2, -0.26));
+      POLY([[X + 1.6, waY + 1], [X + 8.5, waY + 1], [X + 7.4 - step, Y - 12], [X + 2.6 - step, Y - 12]], C2);
+      R(X - 6.6, Y - 13, 4, 10, shade(C2, -0.14));
+      R(X + 2.6 - step, Y - 13, 4, 10, C2);
+      R(X - 9, Y - 4, 8, 4, OUT); R(X - 8, Y - 4, 7, 3, A.boot);
+      R(X - 8, Y - 4, 7, 1, shade(A.boot, 0.26));
+      R(X + 1 - step, Y - 4, 8, 4, OUT); R(X + 2 - step, Y - 4, 7, 3, A.boot);
+      R(X + 2 - step, Y - 4, 7, 1, shade(A.boot, 0.26));
+      R(X - 10, Y - 2, 2, 2, A.boot);
+      R(X + 8 - step, Y - 2, 2, 2, A.boot);
     } else {
-      R(X - 6, Y - 10, 4, 9, OUT); R(X - 5, Y - 9, 3, 8, A.fur2);
-      R(X + 2, Y - 10, 4, 9, OUT); R(X + 2, Y - 9, 3, 8, A.fur2);
-      R(X - 8, Y - 3, 6, 3, OUT); R(X - 7, Y - 3, 5, 2, A.fur);
-      R(X + 1, Y - 3, 6, 3, OUT); R(X + 2, Y - 3, 5, 2, A.fur);
-      // دم (خمیده، پشت بدن)
+      R(X - 7, Y - 12, 5, 11, OUT); R(X - 6, Y - 11, 3, 10, shade(A.fur2, -0.15));
+      R(X + 2, Y - 12, 5, 11, OUT); R(X + 2, Y - 11, 3, 10, A.fur2);
+      R(X - 9, Y - 4, 8, 4, OUT); R(X - 8, Y - 4, 7, 3, A.fur);
+      R(X + 1, Y - 4, 8, 4, OUT); R(X + 2, Y - 4, 7, 3, A.fur);
+      // دم
       const tw = Math.round(Math.sin(t * 2.6) * 2);
-      R(X - 12, Y - 12 + tw, 5, 3, OUT); R(X - 12, Y - 12 + tw, 4, 2, A.fur2);
-      R(X - 15, Y - 19 + tw, 4, 8, OUT); R(X - 15, Y - 19 + tw, 3, 7, A.fur);
-      R(X - 15, Y - 23 + tw, 4, 5, OUT); R(X - 15, Y - 23 + tw, 3, 4, A.trim);
+      POLY([[X - 9, Y - 24], [X - 15, Y - 19 + tw], [X - 13, Y - 12 + tw], [X - 8, Y - 18]], A.fur2);
+      POLY([[X - 11, Y - 23], [X - 15, Y - 19 + tw], [X - 13, Y - 14 + tw], [X - 10, Y - 19]], A.fur);
+      E(X - 13.5, Y - 18 + tw, 3, 3, TR);
     }
-    // شنل
-    if (A.cape && A.kind === 'human') {
-      const sway = Math.round(Math.sin(t * 2.4) * 2);
-      TRI([[X - 13 + sway, Y - 14], [X - 2, Y - 44], [X + 10, Y - 14]], OUT);
-      TRI([[X - 11 + sway, Y - 15], [X - 2, Y - 42], [X + 8, Y - 15]], A.cape);
+
+    /* تنه */
+    const torso = [[X - 10, shY], [X + 10, shY], [X + 7.5, waY + 3], [X - 7.5, waY + 3]];
+    POLY(grow(torso, 1.3), OUT);
+    POLY(torso, C1);
+    POLY([[X - 10, shY], [X - 4.5, shY], [X - 5.5, waY + 3], [X - 7.5, waY + 3]], shade(C1, -0.2));
+    POLY([[X + 10, shY], [X + 6, shY], [X + 4, waY + 3], [X + 7.5, waY + 3]], shade(C1, 0.16));
+    if (!mage) {
+      // کمربند و دامن
+      R(X - 8, waY, 16, 3, OUT);
+      R(X - 7.5, waY + 0.4, 15, 2.2, shade(C2, -0.12));
+      R(X - 2.6, waY - 0.8, 5.2, 4, TR);
+      R(X - 1.4, waY + 0.2, 2.8, 1.6, shade(TR, -0.35));
     }
-    // تن
-    const bodyTop = A.kind === 'human' ? Y - 36 : Y - 32;
-    const bodyH = A.kind === 'human' ? 21 : 20;
-    if (A.kind === 'human') {
-      // تنه با کمرِ باریک و دامنِ گشاد
-      R(X - 8, bodyTop, 16, 13, OUT); R(X - 7, bodyTop + 1, 14, 11, A.cloth);
-      R(X - 7, bodyTop + 1, 4, 11, shade(A.cloth, 0.16));
-      R(X - 1, bodyTop + 1, 2, 11, shade(A.cloth, -0.12));
-      R(X - 9, bodyTop + 11, 18, 9, OUT); R(X - 8, bodyTop + 12, 16, 7, A.cloth2);
-      R(X - 8, bodyTop + 12, 5, 7, shade(A.cloth2, 0.14));
-      R(X - 8, bodyTop + 10, 16, 3, A.trim);           // کمربند
-      R(X - 2, bodyTop + 10, 4, 3, A.accent);
-      R(X - 7, bodyTop + 1, 14, 3, A.trim);            // یقه
-      // سینه‌پوش
+    // یقهٔ V
+    R(X - 9, shY - 0.4, 18, 2.2, shade(C1, 0.12));
+    POLY([[X - 7.4, shY + 0.2], [X, shY + 3.6], [X + 7.4, shY + 0.2], [X + 7.4, shY + 1.6], [X, shY + 5], [X - 7.4, shY + 1.6]], TR);
+    POLY([[X - 5.6, shY + 0.8], [X, shY + 3.4], [X + 5.6, shY + 0.8], [X + 5.6, shY + 1.4], [X, shY + 4.2], [X - 5.6, shY + 1.4]], shade(C1, 0.22));
+    // نورِ لبهٔ راست
+    R(X + 8.6, shY + 2, 1.2, 18, 'rgba(255,255,255,.16)');
+    if (human) {
+      // سینه‌پوش و نشان
       if (A.crest === 'starcrest' || A.crest === 'crescent') {
-        R(X - 7, bodyTop + 3, 14, 5, A.cloth2);
-        R(X - 7, bodyTop + 3, 14, 1, A.trim);
+        POLY([[X - 6, shY + 8], [X + 6, shY + 8], [X + 4.5, shY + 12], [X - 4.5, shY + 12]], shade(C2, 0.1));
+        R(X - 6, shY + 8, 12, 0.8, TR);
       }
-      // نشان سینه
-      if (A.crest === 'crescent') { E(X + 1, bodyTop + 6, 2.4, 2.4, A.accent); E(X + 2.4, bodyTop + 5.2, 1.8, 1.8, A.cloth2); }
-      else if (A.crest === 'starcrest') { R(X, bodyTop + 4, 2, 4, A.trim); R(X - 1, bodyTop + 5, 4, 2, A.trim); }
-      else if (A.crest === 'sunrays') { E(X + 1, bodyTop + 6, 2, 2, A.accent); }
-      else if (A.crest === 'crystalcrown') { TRI([[X - 1, bodyTop + 4], [X + 2, bodyTop + 9], [X + 4, bodyTop + 4]], A.accent); }
-      // سرشانه
-      if (A.crest === 'crescent' || A.crest === 'starcrest' || A.crest === 'crystalcrown') {
-        R(X - 11, bodyTop + 1, 5, 4, OUT); R(X - 10, bodyTop + 1, 4, 3, A.trim);
-        R(X + 7, bodyTop + 1, 5, 4, OUT); R(X + 7, bodyTop + 1, 4, 3, A.trim);
-      }
+      const ey = shY + 11;
+      if (A.crest === 'crescent') { E(X + 0.5, ey, 2.6, 2.6, A.accent); E(X + 2, ey - 0.8, 2, 2, shade(C2, 0.05)); }
+      else if (A.crest === 'starcrest') { POLY([[X, ey - 3], [X + 2.4, ey], [X, ey + 3], [X - 2.4, ey]], TR); }
+      else if (A.crest === 'sunrays') { E(X + 0.5, ey, 2.4, 2.4, A.accent); E(X + 0.5, ey, 1.2, 1.2, '#fff6d8'); }
+      else if (A.crest === 'crystalcrown') { TRI([[X - 2, ey + 2], [X + 1, ey - 3], [X + 4, ey + 2]], A.accent); }
+      else if (A.crest === 'flame') { TRI([[X - 2, ey + 2], [X + 0.5, ey - 4], [X + 3, ey + 2]], A.accent); }
     } else {
-      R(X - 8, bodyTop, 16, bodyH, OUT);
-      R(X - 7, bodyTop + 1, 14, bodyH - 2, A.fur);
-      R(X - 7, bodyTop + 1, 4, bodyH - 2, shade(A.fur, 0.14));
-      R(X - 7, bodyTop + 2, 14, 4, A.cloth2);          // شال
-      R(X - 8, bodyTop + 9, 16, 3, A.trim);
-      R(X - 7, bodyTop + 13, 14, 5, shade(A.fur, -0.1)); // شکم
+      // شال و شکمِ روشن
+      R(X - 7.5, shY + 2, 15, 4, shade(C2, -0.1));
+      R(X - 7, shY + 4, 14, 1, TR);
+      POLY([[X - 5, shY + 12], [X + 5, shY + 12], [X + 4, waY + 2], [X - 4, waY + 2]], shade(A.muzzle || C1, -0.02));
     }
-    // بازوها
-    const armUp = st.anim === 'cast' ? -11 : st.anim === 'lunge' ? -5 : guard ? -4 : 0;
-    R(X - 12, bodyTop + 2, 4, 13, OUT); R(X - 11, bodyTop + 3, 3, 11, A.kind === 'human' ? shade(A.cloth, -0.05) : A.fur);
-    R(X + 7, bodyTop + 2 + armUp, 4, 13, OUT); R(X + 8, bodyTop + 3 + armUp, 3, 11, A.kind === 'human' ? shade(A.cloth, -0.05) : A.fur);
-    R(X - 11, bodyTop + 13, 3, 3, OUT); R(X - 11, bodyTop + 13, 3, 2, A.kind === 'human' ? A.skin : A.fur2);
-    R(X + 8, bodyTop + 13 + armUp, 3, 3, OUT); R(X + 8, bodyTop + 13 + armUp, 3, 2, A.kind === 'human' ? A.skin : A.fur2);
-    // سر
-    const hy = A.kind === 'human' ? Y - 50 : Y - 46;
-    if (A.kind === 'human' && drawHeadTex(avId, X - 10, hy - 9, 20, 20, t)) {
-      if (A.visor) { R(X - 8, hy + 3, 16, 4, 'rgba(20,16,40,.75)'); R(X - 7, hy + 4, 14, 2, A.eye); }
-    } else if (A.kind === 'human') {
-      R(X - 7, hy - 1, 14, 14, OUT); R(X - 6, hy, 12, 12, A.skin);
-      R(X - 6, hy + 9, 12, 3, A.skinDark);
+
+    /* بازوها */
+    const armUp = casting ? -12 : st.anim === 'lunge' ? -6 : guard ? -5 : 0;
+    const sleeve = human ? shade(C1, -0.05) : A.fur;
+    const handC = human ? A.skin : A.fur2;
+    E(X - 9, shY + 2, 3.4, 3.4, shade(C1, 0.04));
+    E(X + 9, shY + 2 + (armUp > -8 ? 0 : armUp * 0.12), 3.4, 3.4, shade(C1, 0.04));
+    R(X - 13, shY + 2, 5, 13, OUT); R(X - 12, shY + 2.6, 3.4, 11.6, sleeve);
+    R(X - 12, shY + 14, 3.4, 3.4, OUT); R(X - 12, shY + 14.4, 2.6, 2.6, handC);
+    R(X + 8, shY + 2 + armUp, 5, 13, OUT); R(X + 9, shY + 2.6 + armUp, 3.4, 11.6, sleeve);
+    R(X + 9, shY + 14 + armUp, 3.4, 3.4, OUT); R(X + 9, shY + 14.4 + armUp, 2.6, 2.6, handC);
+
+    /* سلاح در دستِ راست */
+    const hx = X + 10.4, hyv = shY + 16 + armUp;
+    if (A.weapon === 'sword') {
+      const tilt = st.anim === 'lunge' ? -2 : 0;
+      const ty = hyv - 27 + tilt;                 // نوکِ تیغه
+      const gy = hyv - 1 + tilt;                  // محافظ
+      POLY([[hx - 1.7, gy], [hx - 1.4, ty + 4], [hx, ty], [hx + 1.4, ty + 4], [hx + 1.7, gy]], OUT);
+      POLY([[hx - 1, gy], [hx - 0.9, ty + 5], [hx, ty + 1.6], [hx, gy]], '#e6eefc');
+      POLY([[hx, gy], [hx, ty + 1.6], [hx + 0.9, ty + 5], [hx + 1, gy]], '#b9c8e4');
+      R(hx - 0.4, ty + 5, 0.8, 20, 'rgba(255,255,255,.85)');
+      R(hx - 4.5, gy, 9, 1.8, OUT); R(hx - 4, gy + 0.2, 8, 1.2, TR);
+      R(hx - 1.2, gy + 2, 2.4, 4, shade(A.boot, 0.18));
+      E(hx, gy + 6.2, 1.6, 1.6, TR);
+    } else if (A.weapon === 'staff') {
+      const up = casting ? -8 : 0;
+      R(hx - 1, hyv - 30 + up, 2.6, 32, OUT);
+      R(hx - 0.4, hyv - 29 + up, 1.4, 30, human ? A.hair : A.fur2);
+      E(hx, hyv - 32 + up, 4, 4, OUT);
+      E(hx, hyv - 32 + up, 3, 3, A.accent);
+      E(hx, hyv - 32 + up, 6.4, 6.4, 'rgba(255,255,255,.14)');
+      R(hx - 3, hyv - 21 + up, 6, 1.4, TR);
+    } else {
+      const up = st.anim === 'lunge' ? -6 : 0;
+      for (let i = 0; i < 3; i++) {
+        R(hx - 1 + i * 0.6, hyv - 16 - i * 3.4 + up, 3, 3, OUT);
+        R(hx - 0.4 + i * 0.6, hyv - 15.6 - i * 3.4 + up, 2, 2, i === 1 ? '#ffffff' : TR);
+      }
+    }
+
+    /* سر */
+    R(X - 3.5, headTop + 16, 7, 5, human ? A.skinDark : A.fur2);   // گردن
+    R(X - 4, headTop + 17, 8, 1, 'rgba(0,0,0,.25)');
+    if (human && drawHeadTex(avId, X - 10, headTop - 1, 20, 20, t)) {
       if (A.visor) {
-        R(X - 7, hy + 3, 14, 5, '#191633');
-        R(X - 6, hy + 4, 12, 2, A.eye);
-        R(X - 7, hy - 4, 14, 7, OUT); R(X - 6, hy - 4, 12, 6, A.cloth2);
-        R(X - 6, hy - 4, 12, 2, A.trim);
+        R(X - 8, headTop + 7.5, 16, 4, 'rgba(18,14,38,.72)');
+        R(X - 7, headTop + 8.3, 14, 2, A.eye);
+      }
+      crestOf(A, X, hy, t);
+    } else if (human) {
+      R(X - 8, headTop + 1, 16, 17, OUT); R(X - 7, headTop + 2, 14, 15, A.skin);
+      POLY([[X - 7, headTop + 13], [X + 7, headTop + 13], [X + 7, headTop + 17], [X - 7, headTop + 17]], A.skinDark);
+      if (A.visor) {
+        R(X - 8, headTop + 7, 16, 5, '#191633');
+        R(X - 7, headTop + 8, 14, 2.4, A.eye);
       } else {
-        R(X + 1, hy + 4, 2, 2, A.eye); R(X - 4, hy + 4, 2, 2, A.eye);
-        R(X + 1, hy + 4, 1, 1, '#fff'); R(X - 4, hy + 4, 1, 1, '#fff');
-        R(X - 2, hy + 8, 4, 1, A.skinDark);
+        R(X + 0.5, headTop + 8, 2.4, 2.6, A.eye); R(X - 3.5, headTop + 8, 2.4, 2.6, A.eye);
+        R(X + 1, headTop + 8, 1, 1, '#fff'); R(X - 3, headTop + 8, 1, 1, '#fff');
+        R(X - 1.6, headTop + 12.4, 3.6, 1, A.skinDark);
       }
       // مو
-      R(X - 7, hy - 3, 14, 5, OUT); R(X - 6, hy - 3, 12, 4, A.hair);
-      R(X - 8, hy + 1, 2, 7, A.hair); R(X + 6, hy + 1, 2, 7, A.hair);
-      R(X - 6, hy + 1, 5, 1, A.hair); R(X + 2, hy + 1, 3, 1, A.hair);
-      R(X - 4, hy - 3, 3, 2, shade(A.hair, 0.25));
-      if (A.crest === 'sunrays' || A.crest === 'flame') { R(X - 3, hy - 6, 6, 4, A.hair); }
+      POLY([[X - 8, headTop + 8], [X - 9, headTop - 1], [X + 8, headTop - 1], [X + 8, headTop + 6], [X + 4, headTop + 3], [X - 2, headTop + 5]], A.hair);
+      R(X - 9, headTop + 2, 2, 8, A.hair); R(X + 7, headTop + 2, 2, 7, A.hair);
+      R(X - 4, headTop + 0.5, 4, 1.6, shade(A.hair, 0.28));
       crestOf(A, X, hy, t);
     } else {
-      // سر حیوانی
-      R(X - 8, hy - 1, 16, 14, OUT);
-      R(X - 7, hy, 14, 12, A.fur);
-      R(X - 7, hy + 7, 14, 5, A.muzzle);
-      R(X - 7, hy, 14, 3, A.fur2);
-      // چشم‌ها
+      R(X - 9, headTop + 2, 18, 16, OUT);
+      POLY([[X - 8, headTop + 3], [X + 8, headTop + 3], [X + 7, headTop + 14], [X - 7, headTop + 14]], A.fur);
+      POLY([[X - 7, headTop + 9], [X + 7, headTop + 9], [X + 6, headTop + 17], [X - 6, headTop + 17]], A.muzzle);
+      POLY([[X - 8, headTop + 3], [X + 8, headTop + 3], [X + 7, headTop + 7], [X - 7, headTop + 7]], shade(A.fur, 0.12));
       if (A.crest === 'dragoncrown') {
-        R(X - 5, hy + 3, 4, 3, A.eye); R(X + 2, hy + 3, 4, 3, A.eye);
-        R(X - 4, hy + 3, 1, 3, '#3a1208'); R(X + 4, hy + 3, 1, 3, '#3a1208');
+        R(X - 6, headTop + 7, 4.6, 3.4, A.eye); R(X + 1.6, headTop + 7, 4.6, 3.4, A.eye);
+        R(X - 5, headTop + 7, 1.2, 3.4, '#3a1208'); R(X + 4.4, headTop + 7, 1.2, 3.4, '#3a1208');
       } else {
-        E(X - 3, hy + 4, 2.2, 2.4, A.eye); E(X + 4, hy + 4, 2.2, 2.4, A.eye);
-        R(X - 3, hy + 3, 1, 1, '#fff'); R(X + 4, hy + 3, 1, 1, '#fff');
+        E(X - 3.4, headTop + 8, 2.4, 2.6, A.eye); E(X + 3.4, headTop + 8, 2.4, 2.6, A.eye);
+        R(X - 3.2, headTop + 7, 1, 1, '#fff'); R(X + 3.6, headTop + 7, 1, 1, '#fff');
       }
-      // بینی/دهان
-      R(X - 1, hy + 8, 3, 2, '#2a1a24');
-      if (A.crest === 'dragoncrown') { R(X - 4, hy + 10, 2, 2, '#fff'); R(X + 3, hy + 10, 2, 2, '#fff'); }
-      if (A.crest === 'catears') { for (let i = 0; i < 3; i++) { R(X - 10, hy + 7 + i * 2, 5, 1, 'rgba(255,255,255,.65)'); R(X + 6, hy + 7 + i * 2, 5, 1, 'rgba(255,255,255,.65)'); } }
+      POLY([[X - 1.4, headTop + 12], [X + 1.4, headTop + 12], [X, headTop + 14]], '#3a2430');
+      R(X - 2.6, headTop + 14.6, 5.2, 1, shade(A.muzzle, -0.35));
+      if (A.crest === 'catears') { for (let i = 0; i < 3; i++) { R(X - 11, headTop + 8 + i * 2, 4, 1, 'rgba(255,255,255,.6)'); R(X + 7, headTop + 8 + i * 2, 4, 1, 'rgba(255,255,255,.6)'); } }
       crestOf(A, X, hy, t);
     }
-    // سلاح
-    if (A.weapon === 'sword') {
-      const up = st.anim === 'lunge' ? -14 : st.anim === 'cast' ? -18 : guard ? -8 : 0;
-      R(X + 9, Y - 30 + up, 4, 26, OUT);
-      R(X + 10, Y - 29 + up, 2, 24, '#dfe6f5');
-      R(X + 8, Y - 14 + up, 6, 3, A.trim);
-      R(X + 10, Y - 34 + up, 2, 5, '#ffffff');
-    } else if (A.weapon === 'staff') {
-      const up = st.anim === 'cast' ? -9 : guard ? -4 : 0;
-      R(X + 11, Y - 36 + up, 3, 28, OUT);
-      R(X + 12, Y - 35 + up, 2, 26, A.kind === 'human' ? A.hair : A.fur2);
-      E(X + 13, Y - 39 + up, 3.5, 3.5, OUT);
-      E(X + 13, Y - 39 + up, 2.6, 2.6, A.accent);
-      E(X + 13, Y - 39 + up, 7, 7, 'rgba(255,255,255,.14)');
-    } else {
-      const up = st.anim === 'lunge' ? -8 : 0;
-      for (let i = 0; i < 3; i++) {
-        R(X + 11, Y - 26 - i * 4 + up, 3, 3, OUT);
-        R(X + 11, Y - 26 - i * 4 + up, 2, 2, i === 1 ? '#ffffff' : A.trim);
-      }
-    }
-    // سپر
+
+    avatarGear(A, X, Y, hy, t, st, avId);
+
+    /* سپر */
     if (guard) {
       const a = 0.5 + 0.35 * Math.sin(t * 8);
-      E(X, Y - 26, 22, 26, 'rgba(131,229,221,' + (0.10 + a * 0.10).toFixed(2) + ')');
+      E(X, Y - 28, 24, 28, 'rgba(131,229,221,' + (0.10 + a * 0.10).toFixed(2) + ')');
       g.strokeStyle = 'rgba(163,240,232,' + (0.55 + a * 0.3).toFixed(2) + ')';
-      g.lineWidth = 1.6; g.beginPath(); g.arc(X, Y - 26, 20, 0, 6.284); g.stroke();
+      g.lineWidth = 1.6; g.beginPath(); g.arc(X, Y - 28, 21, 0, 6.284); g.stroke();
       for (let i = 0; i < 5; i++) {
         const ang = t * 1.6 + i * 1.25;
-        R(X + Math.cos(ang) * 20, Y - 26 + Math.sin(ang) * 22, 2, 2, '#bff7f0');
+        R(X + Math.cos(ang) * 21, Y - 28 + Math.sin(ang) * 23, 2, 2, '#bff7f0');
       }
     }
     g.restore();
@@ -3387,19 +3607,40 @@ render();
   function drawHeadTex(id, x, y, w, h, t) {
     const T = HEADS[id];
     if (!T) return false;
+    const A = artOf(id);
     const cx = x + w / 2, cy = y + h / 2;
-    // هالهٔ نرم آواتار تا لبهٔ برش دیده نشود
-    E(cx, cy, w * 0.72, h * 0.72, 'rgba(255,255,255,.07)');
+    const hair = A.hair || A.fur || '#dfe8ff';
+    const hd = shade(hair, -0.45), hl = shade(hair, -0.05);
+    const st = Math.max(1, Math.round(w * 0.09));
+    // پس‌سر
+    R(cx - w * 0.36 - st, cy - h * 0.36, w * 0.72 + st * 2, h * 0.58, 'rgba(9,6,16,.9)');
+    R(cx - w * 0.36, cy - h * 0.34, w * 0.72, h * 0.54, hair);
+    R(cx - w * 0.36, cy - h * 0.34, w * 0.72, h * 0.12, hl);
+    R(cx - w * 0.4, cy + h * 0.08, w * 0.2, h * 0.2, hair);
+    R(cx + w * 0.2, cy + h * 0.08, w * 0.2, h * 0.2, hair);
+    // چهره
+    const prev = g.imageSmoothingEnabled;
+    g.imageSmoothingEnabled = false;
     g.save();
     g.beginPath();
-    g.ellipse(cx, cy + h * 0.04, w * 0.52, h * 0.52, 0, 0, 6.284);
+    g.ellipse(cx, cy + h * 0.03, w * 0.4, h * 0.42, 0, 0, 6.284);
     g.clip();
-    g.drawImage(T, Math.round(x), Math.round(y), w, h);
+    g.drawImage(T, Math.round(x + w * 0.06), Math.round(y + h * 0.06), Math.round(w * 0.88), Math.round(h * 0.88));
     g.restore();
-    // خطِ گردن
-    R(cx - w * 0.18, y + h * 0.92, w * 0.36, 2, 'rgba(0,0,0,.35)');
+    g.imageSmoothingEnabled = prev;
+    // پیشانی و رشته‌های کنار
+    R(cx - w * 0.34, cy - h * 0.2, w * 0.68, h * 0.1, hair);
+    R(cx - w * 0.34, cy - h * 0.2, w * 0.3, h * 0.05, hl);
+    R(cx - w * 0.38, cy - h * 0.12, w * 0.07, h * 0.36, hair);
+    R(cx + w * 0.31, cy - h * 0.12, w * 0.07, h * 0.36, hair);
+    R(cx - w * 0.38, cy - h * 0.12, w * 0.07, h * 0.12, hd);
+    // گردن
+    R(cx - w * 0.13, y + h * 0.86, w * 0.26, h * 0.16, 'rgba(10,7,18,.85)');
+    R(cx - w * 0.1, y + h * 0.88, w * 0.2, h * 0.12, A.skin || '#f2cdae');
     return true;
   }
+
+
 
   /* ---------- اسپرایت دشمنان ---------- */
   function drawFoe(kind, x, yb, t, st) {
@@ -3495,6 +3736,119 @@ render();
       R(X - 4, y - 18 + sw, 8, 1.5, C('#2a1f3d'));
       E(X, y - 4, 5, 5, C('#f3c979'));
       R(X - 1, y - 10 + sw, 2, 6, C('#c9a3f0'));
+    } else if (kind === 'moth') {
+      const y = Y - 46 + bob;
+      const fl = Math.sin(t * 6) * 6;
+      // بال‌های بالا
+      TRI([[X - 2, y + 12], [X - 30, y - 12 + fl], [X - 6, y + 24]], C('#5c4f7a'));
+      TRI([[X + 2, y + 12], [X + 30, y - 12 - fl], [X + 6, y + 24]], C('#5c4f7a'));
+      TRI([[X - 3, y + 14], [X - 22, y - 6 + fl], [X - 7, y + 22]], C('rgba(214,206,240,.34)'));
+      TRI([[X + 3, y + 14], [X + 22, y - 6 - fl], [X + 7, y + 22]], C('rgba(214,206,240,.34)'));
+      // بال‌های پایین
+      TRI([[X - 2, y + 22], [X - 22, y + 30 + fl * 0.4], [X - 4, y + 34]], C('#463b60'));
+      TRI([[X + 2, y + 22], [X + 22, y + 30 - fl * 0.4], [X + 4, y + 34]], C('#463b60'));
+      R(X - 22, y - 4 + fl, 3, 3, C('#e8e0ff')); R(X + 19, y - 4 - fl, 3, 3, C('#e8e0ff'));
+      // بدن و سر
+      E(X, y + 26, 7, 12, C('#332b4e'));
+      E(X, y + 14, 8, 7, C('#8a7cb8'));
+      E(X - 3, y + 13, 2.4, 2.8, C('#241d38')); E(X + 3, y + 13, 2.4, 2.8, C('#241d38'));
+      R(X - 3, y + 13, 1, 1, C('#fff')); R(X + 3, y + 13, 1, 1, C('#fff'));
+      // شاخک‌ها
+      const ab = Math.sin(t * 3) * 2;
+      R(X - 7, y + 2 + ab, 1.5, 8, C('#5c4f7a')); R(X + 5.5, y + 2 - ab, 1.5, 8, C('#5c4f7a'));
+      E(X - 7, y + 1 + ab, 2, 2, C('#d0c4ff')); E(X + 6, y + 1 - ab, 2, 2, C('#d0c4ff'));
+      // پولک
+      for (let i = 0; i < 5; i++) R(X - 4 + i * 2, y + 18 + (i % 2) * 3, 1.6, 1.6, C('rgba(230,224,255,.55)'));
+    } else if (kind === 'golem') {
+      const y = Y - 26 + bob;
+      const ph2 = st.phase2;
+      // پاها
+      R(X - 17, y + 24, 11, 12, C('#2b2740')); R(X + 6, y + 24, 11, 12, C('#2b2740'));
+      // تنه
+      R(X - 19, y - 10, 38, 36, OUT);
+      R(X - 17, y - 8, 34, 32, C(ph2 ? '#5a3b52' : '#4a4766'));
+      R(X - 17, y - 8, 8, 32, C(ph2 ? '#6b4860' : '#5a5678'));
+      // ترک‌ها
+      R(X - 6, y + 2, 2, 8, C('rgba(20,16,32,.5)')); R(X - 4, y + 10, 6, 2, C('rgba(20,16,32,.5)'));
+      R(X + 7, y - 2, 2, 10, C('rgba(20,16,32,.45)'));
+      // صفحهٔ ساعت روی سینه
+      E(X, y + 8, 11, 11, OUT);
+      E(X, y + 8, 9, 9, C(ph2 ? '#ff8e7a' : '#efe3c4'));
+      R(X - 0.8, y + 1, 1.6, 7, C('#2a1f3d'));
+      const ha = t * (ph2 ? 3 : 0.7);
+      R(X, y + 8, Math.cos(ha) * 6, 1.4, C('#2a1f3d'));
+      R(X, y + 8, 1.4, Math.sin(ha) * 6, C('#2a1f3d'));
+      // سر
+      E(X, y - 18, 12, 10, OUT);
+      E(X, y - 18, 10, 8.5, C(ph2 ? '#63414f' : '#55516f'));
+      R(X - 6, y - 20, 4, 3, C(ph2 ? '#ffd0c8' : '#ffce7a')); R(X + 2, y - 20, 4, 3, C(ph2 ? '#ffd0c8' : '#ffce7a'));
+      // بازوها
+      R(X - 28, y - 6, 9, 28, OUT); R(X - 27, y - 5, 7, 26, C(ph2 ? '#5a3b52' : '#4a4766'));
+      R(X + 19, y - 6, 9, 28, OUT); R(X + 20, y - 5, 7, 26, C(ph2 ? '#5a3b52' : '#4a4766'));
+      E(X - 24, y + 24, 6, 5, C('#3a3652')); E(X + 24, y + 24, 6, 5, C('#3a3652'));
+      // گرد و غبار
+      for (let i = 0; i < 4; i++) R(X - 22 + i * 12, y + 34 + Math.sin(t * 2 + i) * 2, 2, 2, C('rgba(200,190,220,.4)'));
+    } else if (kind === 'echo') {
+      const y = Y - 42 + bob;
+      // حلقه‌های پژواک
+      for (let i = 2; i >= 0; i--) {
+        const k = 1 - i * 0.24;
+        E(X, y + 20, 12 * k, 15 * k, C('rgba(140,220,255,' + (0.10 + i * 0.05).toFixed(2) + ')'));
+      }
+      g.strokeStyle = C('rgba(159,232,255,.35)'); g.lineWidth = 1;
+      g.beginPath(); g.arc(X, y + 20, 16 + Math.sin(t * 3) * 3, 0, 6.284); g.stroke();
+      // بدنِ شبح
+      TRI([[X - 14, y + 32], [X + 14, y + 32], [X, y + 6]], C('#2f5a70'));
+      E(X, y + 14, 9, 11, C('#4d8ba3'));
+      // سر
+      E(X, y - 2, 10, 10, C('#8fd8ef'));
+      E(X - 4, y - 2, 2.4, 3.2, C('#12303f')); E(X + 4, y - 2, 2.4, 3.2, C('#12303f'));
+      R(X - 3, y + 6, 6, 1.4, C('#12303f'));
+      // موج‌های دهان
+      for (let i = 0; i < 3; i++) {
+        const rr = 6 + i * 5 + (t * 8 + i * 6) % 10;
+        g.globalAlpha = 0.5 - i * 0.13;
+        g.strokeStyle = C('#bff0ff'); g.lineWidth = 1;
+        g.beginPath(); g.arc(X + 6, y + 6, rr, -0.6, 0.6); g.stroke();
+        g.globalAlpha = 1;
+      }
+      // جرقه‌ها
+      for (let i = 0; i < 4; i++) R(X - 16 + i * 10, y + 26 + Math.sin(t * 2.2 + i) * 4, 2, 2, C('rgba(200,245,255,.6)'));
+    } else if (kind === 'warden') {
+      const y = Y - 12 + bob;
+      const ph2 = st.phase2;
+      // پایهٔ سنگی
+      R(X - 26, y + 34, 52, 12, OUT); R(X - 24, y + 35, 48, 10, C('#332b4a'));
+      // بدنِ ستونی
+      R(X - 16, y - 6, 32, 42, OUT);
+      R(X - 14, y - 5, 28, 40, C(ph2 ? '#5d3f66' : '#453a63'));
+      R(X - 14, y - 5, 7, 40, C(ph2 ? '#6f4d78' : '#544773'));
+      // صفحهٔ ساعت
+      E(X, y + 12, 15, 15, OUT);
+      E(X, y + 12, 13, 13, C(ph2 ? '#ff9a7a' : '#efe3c4'));
+      E(X, y + 12, 11, 11, C(ph2 ? '#2a1030' : '#f8f2df'));
+      const ha2 = t * (ph2 ? 3.4 : 0.9);
+      R(X - 0.8, y + 5, 1.6, 7, C(ph2 ? '#ffd0c8' : '#2a1f3d'));
+      R(X, y + 12, Math.cos(ha2) * 8, 1.6, C(ph2 ? '#ffd0c8' : '#2a1f3d'));
+      R(X, y + 12, 1.6, Math.sin(ha2) * 8, C(ph2 ? '#ffd0c8' : '#2a1f3d'));
+      for (let i = 0; i < 12; i++) {
+        const a = i * 0.5236;
+        R(X + Math.cos(a) * 11 - 0.5, y + 12 + Math.sin(a) * 11 - 0.5, 1, 1, C('#2a1f3d'));
+      }
+      // سر و کلاهِ مخروطی
+      E(X, y - 22, 11, 10, OUT);
+      E(X, y - 22, 9, 8.5, C(ph2 ? '#7a5578' : '#6a5890'));
+      E(X - 4, y - 22, 2.2, 2.8, C(ph2 ? '#ff5f5f' : '#ffd77a'));
+      E(X + 4, y - 22, 2.2, 2.8, C(ph2 ? '#ff5f5f' : '#ffd77a'));
+      TRI([[X - 17, y - 30], [X + 17, y - 30], [X, y - 52]], OUT);
+      TRI([[X - 15, y - 31], [X + 15, y - 31], [X, y - 49]], C(ph2 ? '#68406a' : '#5b4a80'));
+      E(X, y - 40, 3, 3, C('#e8dfc0'));
+      // شناورهای ساعت
+      for (let i = 0; i < 5; i++) {
+        const a2 = t * 0.8 + i * 1.26;
+        const px = X + Math.cos(a2) * 28, py = y + 8 + Math.sin(a2) * 14;
+        E(px, py, 3, 3, OUT); E(px, py, 2.2, 2.2, C(ph2 ? '#ff9a7a' : '#f3c979'));
+      }
     } else if (kind === 'king') {
       const ph2 = st.phase2;
       const y = Y - 4 + bob;
@@ -3554,6 +3908,10 @@ render();
   function boom(x, y, col, n) { for (let i = 0; i < (n || 12); i++) addFx({ kind: 'spark', x, y, col, life: 0.5 + Math.random() * 0.4, vx: (Math.random() - 0.5) * 90, vy: (Math.random() - 0.7) * 90 }); }
   function dmgText(x, y, txt, col) { addFx({ kind: 'text', x, y, txt: String(txt), col: col || '#fff', life: 0.85, vy: -26 }); }
   function shakeF(m) { SHAKE.t = 0.22; SHAKE.m = m || 2; }
+  function hitStop(d) { HITSTOP.t = Math.max(HITSTOP.t, d || 0.08); }
+  function bigSlash(x, y, col) { addFx({ kind: 'bigslash', x: x || W * 0.5, y: y || GY - 26, col: col || '#fff', life: 0.34 }); }
+  function crackF(x, y) { addFx({ kind: 'crack', x: x || W * 0.5, y: y || GY - 30, life: 0.42 }); }
+  function speedFx(x, y, col) { addFx({ kind: 'speed', x: x, y: y, col: col || 'rgba(255,255,255,.55)', life: 0.3 }); }
   function flashF(c, dur) { FLASH.t = dur || 0.18; FLASH.col = c || '#fff'; }
 
   function drawFx(dt) {
@@ -3572,6 +3930,31 @@ render();
         g.strokeStyle = f.col; g.lineWidth = 1.5; g.globalAlpha = 1 - k;
         g.beginPath(); g.arc(f.x, f.y, 6 + k * (f.r || 22), 0, 6.284); g.stroke();
         g.globalAlpha = 1;
+      } else if (f.kind === 'bigslash') {
+        const e = 1 - k, len = 78 * (0.4 + e);
+        g.save();
+        g.strokeStyle = f.col; g.globalAlpha = 0.75 * e; g.lineWidth = 7 * e + 1;
+        g.beginPath(); g.moveTo(f.x - len, f.y - len * 0.62); g.lineTo(f.x + len, f.y + len * 0.48); g.stroke();
+        g.strokeStyle = '#ffffff'; g.globalAlpha = 0.9 * e; g.lineWidth = 2 * e + 0.5;
+        g.beginPath(); g.moveTo(f.x - len * 0.86, f.y - len * 0.6); g.lineTo(f.x + len * 0.86, f.y + len * 0.42); g.stroke();
+        g.restore();
+      } else if (f.kind === 'crack') {
+        g.save();
+        g.strokeStyle = 'rgba(255,255,255,' + (0.75 * (1 - k)).toFixed(2) + ')'; g.lineWidth = 1.4;
+        for (let i = 0; i < 8; i++) {
+          const a = i * 0.86 + 0.25, r1 = 6 + k * 16, r2 = r1 + 10 + (i % 3) * 7;
+          g.beginPath(); g.moveTo(f.x + Math.cos(a) * r1, f.y + Math.sin(a) * r1);
+          g.lineTo(f.x + Math.cos(a) * r2, f.y + Math.sin(a) * r2); g.stroke();
+        }
+        g.restore();
+      } else if (f.kind === 'speed') {
+        g.save();
+        g.strokeStyle = f.col; g.globalAlpha = 0.55 * (1 - k); g.lineWidth = 1.5;
+        for (let i = 0; i < 5; i++) {
+          const yy = f.y - 14 + i * 7;
+          g.beginPath(); g.moveTo(f.x - 8 - k * 26, yy); g.lineTo(f.x - 30 - k * 44, yy); g.stroke();
+        }
+        g.restore();
       } else if (f.kind === 'text') {
         g.globalAlpha = k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;
         ptext(f.txt, f.x - f.txt.length * 2, f.y + k * (f.vy || -20), f.col, true);
@@ -3582,9 +3965,14 @@ render();
 
   /* ---------- صحنه: نبرد ---------- */
   const POS = { hero: 74, nova: 104, foe: [240, 206, 272] };
-  const FOE_H = { dust: 46, shade: 58, moss: 48, worm: 42, rust: 58, bell: 68, king: 86 };
-  const FOE_SC = { king: 0.84, bell: 0.95 };
-  const SPR_SC = 1.25;
+  function layoutPos() {
+    POS.hero = Math.round(W * 0.27);
+    POS.nova = Math.round(W * 0.365);
+    POS.foe = [Math.round(W * 0.72), Math.round(W * 0.6), Math.round(W * 0.84)];
+  }
+  const FOE_H = { dust: 46, shade: 58, moss: 48, worm: 42, moth: 58, golem: 60, echo: 54, warden: 70, rust: 58, bell: 68, king: 86 };
+  const FOE_SC = { king: 0.84, bell: 0.95, warden: 0.9, golem: 0.94 };
+  const SPR_SC = 1.35;
   function stage(z, t, dt) {
     g.save();
     if (SHAKE.t > 0) { SHAKE.t -= dt; const m = SHAKE.m * (SHAKE.t / 0.22); g.translate((Math.random() - 0.5) * m * 2, (Math.random() - 0.5) * m * 2); }
@@ -3593,6 +3981,7 @@ render();
     if (z.id === 'forest') drawForest(z, t);
     if (z.id === 'tower') drawTower(z, t);
     if (z.id === 'village') drawVillage(z, t);
+    if (z.id === 'ruins') drawRuins(z, t);
     drawHills(z, t, 3);
     drawGround(z, t);
     drawMotes(z, t, dt);
@@ -3602,6 +3991,20 @@ render();
     g.restore();
   }
 
+  /* ---------- صحنهٔ روایت: فقط قهرمان ---------- */
+  function storyStage(z, t, dt) {
+    stage(z, t, dt);
+    const x = Math.round(W * 0.7);
+    const bob = Math.sin(t * 1.6) * 1.2;
+    // هالهٔ نور پشت قهرمان
+    const grd = g.createRadialGradient(x, GY - 34, 6, x, GY - 34, 62);
+    grd.addColorStop(0, 'rgba(200,175,255,.16)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(x - 70, GY - 100, 140, 110);
+    drawHero(x, GY + bob, t, { anim: 'idle', animT: 0, flash: 0 }, avatarId(), 1.28);
+    drawForeground(z, t);
+    drawFx(dt);
+  }
+
   /* ---------- صحنه: نقشه ---------- */
   function mapStage(z, t, dt) {
     g.save();
@@ -3609,12 +4012,16 @@ render();
     drawHills(z, t, 0); drawHills(z, t, 1);
     if (z.id === 'tower') drawTower(z, t);
     if (z.id === 'village') drawVillage(z, t);
+    if (z.id === 'ruins') drawRuins(z, t);
     drawHills(z, t, 3);
     // سه جزیرهٔ مسیر
-    const pts = [[54, 128], [160, 112], [266, 128]];
+    const ZN = ZONES.length;
+    const pts = ZONES.map((_, i) => [Math.round(W * (0.15 + 0.7 * (ZN === 1 ? 0.5 : i / (ZN - 1)))), Math.round(128 - 14 * Math.sin(Math.PI * (i / Math.max(1, ZN - 1))))]);
     pointsCheck();
     g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1; g.setLineDash([2, 3]);
-    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); g.lineTo(pts[2][0], pts[2][1]); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.stroke(); g.setLineDash([]);
     pts.forEach((p, i) => {
       const zz = ZONES[i], done = i < S.zone, cur = i === S.zone;
       E(p[0], p[1], 20, 6, 'rgba(0,0,0,.35)');
@@ -3628,7 +4035,7 @@ render();
       } else R(p[0] - 2, p[1] - 16, 4, 4, 'rgba(255,255,255,.14)');
     });
     // قهرمان روی جزیرهٔ فعلی
-    const cp = pts[clamp(S.zone, 0, 2)];
+    const cp = pts[clamp(S.zone, 0, ZN - 1)];
     drawHero(cp[0], cp[1] - 2, t, { anim: 'idle', animT: 0, flash: 0 }, avatarId(), 1.25);
     drawMotes(z, t, dt);
     g.restore();
@@ -3649,12 +4056,16 @@ render();
   /* ---------- حلقهٔ رندر ---------- */
   function loop(ts) {
     if (!mounted) return;
-    const dt = Math.min(0.05, (ts - tPrev) / 1000 || 0.016); tPrev = ts; actT += dt;
+    let dt = Math.min(0.05, (ts - tPrev) / 1000 || 0.016); tPrev = ts;
+    if (HITSTOP.t > 0) { HITSTOP.t -= dt; dt *= 0.28; }
+    actT += dt;
     if (!g) { raf = requestAnimationFrame(loop); return; }
+    g.setTransform(VS, 0, 0, VS, 0, 0);
     g.clearRect(0, 0, W, H);
-    const z = ZONES[clamp(S.zone, 0, 2)];
+    const z = ZONES[clamp(S.zone, 0, ZONES.length - 1)];
     if (mode === 'map') mapStage(z, actT, dt);
     else if (mode === 'lab') labStage(actT);
+    else if (mode === 'scene') storyStage(z, actT, dt);
     else battlePaintScene(z, dt);
     if (FLASH.t > 0) {
       FLASH.t -= dt; g.fillStyle = FLASH.col; g.globalAlpha = clamp(FLASH.t / 0.18, 0, 1) * 0.5;
@@ -3672,13 +4083,15 @@ render();
 
   function foeOf(key, chapter, mini) {
     const f = FOES[key];
-    const scale = 1 + (chapter - 1) * 0.22;
-    const hp = Math.round((f.hp + (mini ? 0 : 0)) * scale);
+    const scale = 1 + (chapter - 1) * 0.2;
+    const hp = Math.round(f.hp * scale);
     return {
       key, name: f.name, sprite: f.sprite, maxHp: hp, hp,
-      atk: Math.round(f.atk * (1 + (chapter - 1) * 0.14)),
-      el: f.el, boss: !!f.boss, mini: !!f.mini,
-      disp: hp, stagger: 0, staggerMax: f.boss ? 90 : f.mini ? 64 : 48,
+      atk: Math.round(f.atk * (1 + (chapter - 1) * 0.13)),
+      el: f.el, boss: !!f.boss, mini: !!f.mini, glyph: f.glyph || '☠',
+      moves: (f.moves || ['attack', 'attack', 'heavy']).slice(),
+      phaseMax: f.phases || 1, phase: 1, wind: null, wound: false, soft: false, lastMove: '',
+      disp: hp, stagger: 0, staggerMax: f.boss ? 140 : f.mini ? 100 : 64,
       staggered: 0, frozen: 0, burn: 0, shield: 0, phase2: false,
       intent: null, anim: 'idle', animT: 0, flash: 0, size: f.boss ? 60 : f.mini ? 40 : 30
     };
@@ -3701,9 +4114,21 @@ render();
     S.novaHp = clamp(S.novaHp || ns.maxHp, 0, ns.maxHp);
     B = {
       kind, round: 1, state: 'ready', mods: pickMods(kind, S.chapter), log: [],
-      hero: { hp: S.hp, maxHp: hs.maxHp, atk: hs.atk, charge: S.relics.indexOf('mirror') >= 0 ? 1 : 0, shield: 0, guard: false, evade: false, burn: 0, revive: S.relics.indexOf('feather') >= 0, keyUsed: false, extraTurn: false, renew: false },
+      hero: { hp: S.hp, maxHp: hs.maxHp, atk: hs.atk, charge: S.relics.indexOf('mirror') >= 0 ? 1 : 0, shield: 0, guard: false, evade: false, burn: 0, revive: S.relics.indexOf('feather') >= 0, keyUsed: false, extraTurn: false, renew: false, combo: 0, focus: false, potions: S.potions == null ? 2 : S.potions },
+      talked: false, talkOpen: false, banner: null,
       nova: { hp: S.novaHp, maxHp: ns.maxHp, atk: ns.atk, alive: S.novaHp > 0, cd: 0 },
-      foes: foeKeys.map((k) => foeOf(k, S.chapter, FOES[k].boss || FOES[k].mini)),
+      foes: (function () {
+        const many = foeKeys.length > 1;
+        return foeKeys.map((k) => {
+          const f = foeOf(k, S.chapter, FOES[k].boss || FOES[k].mini);
+          if (many && !f.boss && !f.mini) {
+            // در نبردِ چندنفره هر دشمن سبک‌تر می‌شود تا نوبت‌های اضافه کُشنده نباشند
+            f.maxHp = Math.round(f.maxHp * 0.78); f.hp = f.maxHp; f.disp = f.hp;
+            f.atk = Math.max(5, Math.round(f.atk * 0.85));
+          }
+          return f;
+        });
+      })(),
       busy: false, over: false
     };
     if (B.mods.indexOf('slow') >= 0) B.foes.forEach((f) => { f.hp = Math.round(f.hp * 0.8); f.maxHp = Math.round(f.maxHp * 0.8); });
@@ -3741,21 +4166,25 @@ render();
 
   /* ---------- نیت دشمن ---------- */
   function chooseIntent(f) {
-    if (f.phase2) {
-      const pool = ['heavy', 'storm', 'drain', 'attack', 'shield'];
-      return { kind: pick(pool), val: 0 };
-    }
-    if (f.boss) return { kind: pick(['attack', 'heavy', 'drain', 'attack']), val: 0 };
-    if (f.mini) return { kind: pick(['attack', 'heavy', 'shield', 'attack']), val: 0 };
-    return { kind: pick(['attack', 'attack', 'heavy', 'curse']), val: 0 };
+    let pool = (f.moves || ['attack']).slice();
+    if (f.phase >= 2) pool = pool.concat(f.boss ? ['storm', 'multi', 'break'] : ['heavy', 'break']);
+    if (f.phase >= 3) pool = pool.concat(['storm', 'drain', 'multi']);
+    pool = pool.filter((k) => k !== f.lastMove);
+    if (!pool.length) pool = ['attack'];
+    const k = pick(pool);
+    f.lastMove = k;
+    return { kind: k, val: 0 };
   }
   const INTENT_FA = {
     attack: { t: 'حمله', i: '⚔', c: '#ffb3a1' },
     heavy: { t: 'ضربهٔ سنگین', i: '⚠', c: '#ff8e7a' },
+    multi: { t: 'ضربه‌های پی‌درپی', i: '⚡', c: '#ffd68a' },
+    break: { t: 'شکستنِ سپر', i: '✖', c: '#ff6b6b' },
     drain: { t: 'بلعِ نور', i: '◍', c: '#c5a2ff' },
     shield: { t: 'زره', i: '❖', c: '#83e5dd' },
     curse: { t: 'نفرین', i: '✷', c: '#f3c979' },
     storm: { t: 'طوفانِ غبار', i: '☄', c: '#ff6b6b' },
+    heal: { t: 'ترمیم', i: '✚', c: '#8fe2b0' },
     stagger: { t: 'شکست!', i: '✦', c: '#8fe2b0' }
   };
 
@@ -3779,12 +4208,54 @@ render();
       for (let i = 0; i < 8; i++) { const a = i * 0.78; addFx({ kind: 'spark', x: pos[0], y: pos[1] - 20, col: '#ffe9a8', life: 0.5, vx: Math.cos(a) * 70, vy: Math.sin(a) * 70 }); }
       flashF('rgba(255,225,150,.5)', 0.1);
     }
-    shakeF(weak ? 3 : 1.6); SFX.hit();
+    if (opts.crit) {
+      flashF('rgba(255,255,255,.42)', 0.14); shakeF(6); hitStop(0.09); bigSlash(pos[0], pos[1] - 18, '#fff3c4');
+      for (let i = 0; i < 16; i++) { const a = i * 0.4; addFx({ kind: 'spark', x: pos[0], y: pos[1] - 22, col: '#fff3c4', life: 0.6, vx: Math.cos(a) * 120, vy: Math.sin(a) * 120 }); }
+      addFx({ kind: 'ring', x: pos[0], y: pos[1] - 20, col: '#fff', life: 0.5, r: 46 });
+      dmgText(pos[0] - 10, pos[1] - 46, 'CRIT', '#fff3c4');
+    }
+    if (opts.finisher) {
+      shakeF(7); hitStop(0.12); crackF(pos[0], pos[1] - 20); bigSlash(pos[0], pos[1] - 16, '#ffd68a');
+      for (let i = 0; i < 18; i++) addFx({ kind: 'spark', x: pos[0] + (Math.random() - 0.5) * 20, y: pos[1] - 26 + (Math.random() - 0.5) * 12, col: '#ffd68a', life: 0.7, vx: (Math.random() - 0.5) * 150, vy: (Math.random() - 0.8) * 150 });
+      addFx({ kind: 'ring', x: pos[0], y: pos[1] - 22, col: '#ffd68a', life: 0.6, r: 54 });
+    }
+    shakeF((weak ? 3 : 1.6) + (opts.crit ? 2 : 0)); SFX.hit();
+    checkPhase(f);
     if (f.hp <= 0) {
       boom(pos[0], pos[1] - 18, '#fff', 22); flashF('#fff', 0.12);
       log(f.name + ' از هم پاشید.');
     }
     return dmg;
+  }
+  let bannerTO = 0;
+  function banner(text, sub) {
+    if (!B) return;
+    B.banner = { text: text, sub: sub || '' };
+    paint();
+    clearTimeout(bannerTO);
+    bannerTO = setTimeout(() => { if (B) { B.banner = null; paint(); } }, 2300);
+  }
+  function checkPhase(f) {
+    if (!f || f.phaseMax < 2) return;
+    const ratio = f.hp / f.maxHp;
+    const want = Math.min(f.phaseMax, ratio <= 0.34 ? 3 : ratio <= 0.67 ? 2 : 1);
+    if (want <= f.phase) return;
+    f.phase = Math.min(f.phaseMax, want);
+    f.phase2 = true;
+    f.atk = Math.round(f.atk * 1.12) + 1;
+    f.hp = Math.min(f.maxHp, f.hp + Math.round(f.maxHp * 0.05));
+    f.wound = false; f.wind = null;
+    f.intent = { kind: f.phase >= 3 ? 'storm' : 'heavy', val: 0 };
+    const p0 = foePos(f);
+    flashF(f.phase >= 3 ? 'rgba(255,60,60,.42)' : 'rgba(255,190,120,.3)', 0.4);
+    shakeF(8); SFX.heavy(); hitStop(0.16);
+    crackF(p0[0], p0[1] - 24); bigSlash(p0[0], p0[1] - 20, f.phase >= 3 ? '#ff8e7a' : '#ffd68a');
+    boom(p0[0], p0[1] - 22, '#ffd68a', 22);
+    banner('فازِ ' + fa(f.phase), f.phase >= 3 ? 'غبار از کنترل بیرون رفت' : 'دشمن شکل تازه‌ای گرفت');
+    log(f.name + ' وارد فازِ ' + fa(f.phase) + ' شد!');
+    boom(p0[0], GY - 24, '#ffb3a1', 26);
+    addFx({ kind: 'ring', x: p0[0], y: GY - 24, col: '#ffd0a8', life: 0.9, r: 64 });
+    paint();
   }
   function foePos(f) {
     const i = B.foes.indexOf(f);
@@ -3851,26 +4322,45 @@ render();
       const target = B.foes.find((f) => f.hp > 0);
       if (!target) return endBattle(true);
       B.busy = true; h.guard = false;
+      h.combo = (h.combo || 0) % 3 + 1;
+      const crit = !!h.focus; h.focus = false;
       paint();
-      heroAnimLunge();
+      heroAnimLunge(crit);
       const mist = B.mods.indexOf('mist') >= 0;
-      const miss = mist && Math.random() < 0.2;
+      const miss = mist && Math.random() < 0.2 && !crit;
       setTimeout(() => {
         if (!B) return;
-        if (miss) { dmgText(foePos(target)[0], GY - 30, 'miss', '#9aa7c7'); log('مه راه را گم کرد؛ ضربه خطا رفت.'); }
+        if (miss) { dmgText(foePos(target)[0], GY - 30, 'miss', '#9aa7c7'); log('مه راه را گم کرد؛ ضربه خطا رفت.'); h.combo = 0; }
         else {
-          const base = h.atk * (S.relics.indexOf('ruby') >= 0 ? 1.15 : 1) * (mist ? 1.25 : 1);
-          hitFoe(target, base, '#ffe9c0', { el: av.el });
+          const comboMult = [1, 1.1, 1.32, 1.85][h.combo];
+          const relicB = S.relics.indexOf('ruby') >= 0 ? 1.15 : 1;
+          const base = h.atk * comboMult * relicB * (mist ? 1.25 : 1) * 1.0;
+          hitFoe(target, base, h.combo === 3 ? '#ffd68a' : '#ffe9c0', { el: av.el, crit, finisher: h.combo === 3 });
+          if (h.combo === 3) log('زنجیرهٔ سه‌ضربه‌ای کامل شد!');
+          else if (crit) log('ضربهٔ بحرانی نشست.');
         }
         stepCharge();
         setTimeout(novaTurn, 260);
       }, 200);
       return;
     }
+    if (kind === 'focus') {
+      if (h.focus) return;
+      B.busy = true; h.focus = true; h.combo = 0; h.guard = false;
+      h.charge = clamp(h.charge + 1, 0, 3);
+      addFx({ kind: 'ring', x: POS.hero, y: GY - 24, col: '#a8dcff', life: 0.6, r: 42 });
+      dmgText(POS.hero, GY - 44, 'focus', '#a8dcff');
+      for (let i = 0; i < 10; i++) addFx({ kind: 'spark', x: POS.hero, y: GY - 20, col: '#a8dcff', life: 0.6, vx: (Math.random() - 0.5) * 40, vy: -50 - Math.random() * 40 });
+      SFX.power();
+      log('تمرکز کردی: شارژ +۱ و ضربهٔ بعدی بحرانی است.');
+      paint();
+      setTimeout(novaTurn, 300);
+      return;
+    }
     if (kind === 'guard') {
-      B.busy = true; h.guard = true; h.charge = clamp(h.charge + 1, 0, 3);
+      B.busy = true; h.guard = true; h.charge = clamp(h.charge + 1, 0, 3); h.combo = 0;
       h.burn = 0;
-      const heal = h.hp < h.maxHp * 0.5 ? 6 : 3;
+      const heal = h.hp < h.maxHp * 0.5 ? 10 : 6;
       h.hp = Math.min(h.maxHp, h.hp + heal);
       addFx({ kind: 'ring', x: POS.hero, y: GY - 24, col: '#83e5dd', life: 0.55, r: 34 });
       dmgText(POS.hero, GY - 40, '+' + heal, '#8fe2b0');
@@ -3881,11 +4371,26 @@ render();
       setTimeout(novaTurn, 300);
       return;
     }
+    if (kind === 'potion') {
+      if (!h.potions) return;
+      h.potions--; S.potions = h.potions;
+      const heal = Math.round(h.maxHp * 0.38);
+      h.hp = Math.min(h.maxHp, h.hp + heal);
+      h.guard = false; B.busy = true;
+      addFx({ kind: 'ring', x: POS.hero, y: GY - 24, col: '#8fe2b0', life: 0.6, r: 40 });
+      for (let i = 0; i < 12; i++) addFx({ kind: 'spark', x: POS.hero, y: GY - 22, col: '#c9ffe6', life: 0.7, vx: (Math.random() - 0.5) * 40, vy: -40 - Math.random() * 50 });
+      dmgText(POS.hero, GY - 46, '+' + heal, '#8fe2b0');
+      SFX.heal();
+      log('نوش‌دارو: ' + fa(heal) + ' جان برگشت. (' + fa(h.potions) + ' باقی مانده)');
+      saveJ(); paint();
+      setTimeout(novaTurn, 320);
+      return;
+    }
     if (kind === 'power') {
       const p = av.power;
       if (h.charge < 3 && !(S.relics.indexOf('key') >= 0 && !h.keyUsed)) { flashF('#ff8e7a', 0.1); return; }
       if (h.charge < 3 && !h.keyUsed) { h.keyUsed = true; }
-      h.charge = 0; h.guard = false;
+      h.charge = 0; h.guard = false; h.combo = 0;
       B.busy = true; heroAnimCast(); SFX.power(); flashF('#fff', 0.12);
       addFx({ kind: 'ring', x: POS.hero, y: GY - 22, col: EL_COL[av.el], life: 0.6, r: 46 });
       setTimeout(() => { if (B) applyPower(p, av.el); setTimeout(novaTurn, 420); }, 260);
@@ -3893,7 +4398,32 @@ render();
     }
   }
 
-  function heroAnimLunge() { ACT.hero = { anim: 'lunge', t: 0.32 }; }
+  function doTalk(k) {
+    if (!B || B.busy || B.over || B.talked) return;
+    B.talkOpen = false; B.talked = true; B.busy = true;
+    const foe = B.foes.find((f) => f.hp > 0) || B.foes[0];
+    const h = B.hero;
+    if (k === 'taunt') {
+      h.charge = clamp(h.charge + 1, 0, 3);
+      foe.atk += 1; foe.told = true;
+      dmgText(POS.hero, GY - 44, '+1', '#c5a2ff');
+      addFx({ kind: 'ring', x: POS.hero, y: GY - 24, col: '#c5a2ff', life: 0.5, r: 38 });
+      log('«تاجت از ساعت‌های دزدیده‌شده ساخته شده؛ من یکی‌شان را پس می‌گیرم.» — دشمن عصبانی شد و یک شارژ گرفتی.');
+      SFX.power();
+    } else {
+      const heal = 12;
+      h.hp = Math.min(h.maxHp, h.hp + heal);
+      foe.soft = true;
+      dmgText(POS.hero, GY - 44, '+' + heal, '#8fe2b0');
+      addFx({ kind: 'ring', x: POS.hero, y: GY - 26, col: '#8fe2b0', life: 0.6, r: 40 });
+      log('«من برای جنگیدن نیامده‌ام؛ برای بیدارکردنِ تو آمده‌ام.» — ' + fa(heal) + ' جان برگشت و ضربهٔ بعدی‌اش ضعیف‌تر شد.');
+      SFX.heal();
+    }
+    paint();
+    setTimeout(novaTurn, 340);
+  }
+
+  function heroAnimLunge(crit) { ACT.hero = { anim: 'lunge', t: crit ? 0.42 : 0.32 }; speedFx(POS.hero + 6, GY - 22, 'rgba(200,220,255,.5)'); if (crit) addFx({ kind: 'ring', x: POS.hero, y: GY - 20, col: '#fff3c4', life: 0.36, r: 30 }); }
   function heroAnimCast() { ACT.hero = { anim: 'cast', t: 0.5 }; }
 
   function applyPower(p, el) {
@@ -3955,28 +4485,50 @@ render();
 
   function doIntent(f) {
     const k = f.intent ? f.intent.kind : 'attack';
-    const dmgBase = f.atk + rnd(3);
+    const soft = f.soft ? 0.7 : 1;
+    f.soft = false;
+    const dmgBase = Math.round((f.atk + rnd(3)) * soft);
+    const pos = foePos(f);
     if (k === 'attack') { hitHero(dmgBase); log(f.name + ' حمله کرد.'); }
-    else if (k === 'heavy') { hitHero(dmgBase * 1.7); SFX.heavy(); shakeF(4); log(f.name + ' ضربهٔ سنگین زد.'); }
-    else if (k === 'drain') { B.hero.charge = Math.max(0, B.hero.charge - 1); hitHero(dmgBase * 0.6); log(f.name + ' نوری از تو بلعید.'); }
-    else if (k === 'shield') { f.shield += 10; dmgText(foePos(f)[0], GY - 36, '+10', '#83e5dd'); log(f.name + ' خودش را پوشاند.'); }
+    else if (k === 'heavy') {
+      if (!f.wound) {
+        f.wound = true; f.intent = { kind: 'heavy', val: 0 };
+        addFx({ kind: 'ring', x: pos[0], y: pos[1] - 26, col: '#ff8e7a', life: 0.6, r: 32 });
+        dmgText(pos[0], pos[1] - 44, 'winding', '#ff8e7a');
+        log(f.name + ' نیرو جمع می‌کند… ضربهٔ سنگین در راه است!');
+      } else {
+        f.wound = false;
+        hitHero(dmgBase * 2.05, 'heavy'); SFX.heavy(); shakeF(7);
+        flashF('rgba(255,80,80,.24)', 0.18);
+        boom(POS.hero, GY - 16, '#ff8e7a', 18);
+        log(f.name + ' ضربهٔ سنگین را فرود آورد!');
+      }
+    }
+    else if (k === 'multi') {
+      const n = f.boss ? 3 : 2;
+      for (let i = 0; i < n; i++) setTimeout(() => { if (B && !B.over && f.hp > 0) hitHero(dmgBase * 0.52, 'multi'); }, i * 170);
+      log(f.name + ' ' + fa(n) + ' ضربهٔ پی‌درپی زد.');
+    }
+    else if (k === 'break') {
+      B.hero.guard = false;
+      hitHero(dmgBase * 1.3, 'break');
+      flashF('rgba(255,120,120,.22)', 0.14);
+      log(f.name + ' سپرت را شکست!');
+    }
+    else if (k === 'drain') { B.hero.charge = Math.max(0, B.hero.charge - 1); hitHero(dmgBase * 0.7); log(f.name + ' نوری از تو بلعید.'); }
+    else if (k === 'shield') { const sh = Math.round(f.maxHp * 0.07) + 6; f.shield += sh; dmgText(pos[0], pos[1] - 36, '+' + sh, '#83e5dd'); addFx({ kind: 'ring', x: pos[0], y: pos[1] - 24, col: '#83e5dd', life: 0.5, r: 34 }); log(f.name + ' خودش را پوشاند.'); }
     else if (k === 'curse') { bonusAtk(-1); log(f.name + ' نفرین کرد؛ قدرتت کم شد.'); dmgText(POS.hero, GY - 44, '-1', '#f3c979'); }
-    else if (k === 'storm') { hitHero(dmgBase * 1.1); hitNova(dmgBase * 0.8); flashF('#ff6b6b', 0.16); shakeF(4); log('طوفانِ غبار همه را گرفت.'); }
+    else if (k === 'heal') { const hl = Math.round(f.maxHp * 0.1); f.hp = Math.min(f.maxHp, f.hp + hl); dmgText(pos[0], pos[1] - 40, '+' + hl, '#8fe2b0'); log(f.name + ' زخمش را بست.'); }
+    else if (k === 'storm') {
+      hitHero(dmgBase * 1.15); hitNova(dmgBase * 0.9);
+      flashF('#ff6b6b', 0.2); shakeF(5); boom(pos[0], GY - 20, '#ff6b6b', 18);
+      log('طوفانِ غبار همه را گرفت!');
+    }
     // آتش سوزان
     if (f.burn > 0) { f.burn--; const bd = Math.round(8 + S.chapter * 2); f.hp = Math.max(0, f.hp - bd); dmgText(foePos(f)[0], GY - 40, bd, '#ff8e7a'); }
     if (f.hp <= 0) { boom(foePos(f)[0], GY - 18, '#fff', 18); log(f.name + ' از هم پاشید.'); }
-    // فاز دوم باس
-    if (f.boss && !f.phase2 && f.hp > 0 && f.hp <= f.maxHp * 0.5) {
-      f.phase2 = true; f.atk = Math.round(f.atk * 1.15) + 1; f.intent = { kind: 'storm', val: 0 };
-      flashF('#ff6b6b', 0.4); shakeF(6); SFX.heavy();
-      log('پادشاهِ غبار شکل عوض کرد!');
-      B.phaseTalk = true;
-      dmgText(foePos(f)[0], GY - 60, 'phase 2', '#ff8e7a');
-      return;
-    }
-    // لغزش زمان: گاهی دو ضربه
-    if (B.mods.indexOf('slip') >= 0 && Math.random() < 0.3 && f.hp > 0) { hitHero(Math.round(dmgBase * 0.7)); log(f.name + ' دوباره زد (لغزش زمان).'); }
-    if (f.hp > 0) f.intent = chooseIntent(f);
+    if (f.hp > 0 && !f.wound) f.intent = chooseIntent(f);
+    if (B) paint();
   }
 
   function endRound() {
@@ -4016,7 +4568,7 @@ render();
     if (S.node >= nodes.length) {
       S.zone++;
       S.node = 0;
-      if (S.zone > 2) {
+      if (S.zone > ZONES.length - 1) {
         S.zone = 0; S.chapter++; chapterUp = true;
         S.best = Math.max(S.best, S.chapter);
         S.hp = heroStats().maxHp; S.novaHp = novaStats().maxHp;
@@ -4082,7 +4634,7 @@ render();
     }
     decayAnim(HS, dt);
     const hv = HS.flash > 0 ? '#ffffff' : null;
-    drawHero(POS.hero, GY, t, HS, avatarId(), 1.2);
+    drawHero(POS.hero, GY, t, HS, avatarId(), 1.34);
     // نُوا
     if (B.nova.alive) drawNova(POS.nova, GY - 4, t);
     // دشمنان
@@ -4091,15 +4643,9 @@ render();
       const p = foePos(f);
       decayAnim(f, dt);
       drawFoe(f.sprite, p[0], p[1], t, f);
-      // نوار جان
-      const bw = 34, bx = p[0] - bw / 2, by = GY - (FOE_H[f.sprite] || 40) * SPR_SC - 8;
-      R(bx - 1, by - 1, bw + 2, 5, 'rgba(6,5,14,.85)');
-      R(bx, by, bw, 3, '#2a2740');
+      // نوار جان دشمن در کارت گوشهٔ صفحه نمایش داده می‌شود
       if (f.disp == null) f.disp = f.hp;
       f.disp += (f.hp - f.disp) * Math.min(1, dt * 9);
-      R(bx, by, Math.max(0, bw * (f.disp / f.maxHp)), 3, 'rgba(255,255,255,.28)');
-      R(bx, by, Math.max(0, bw * (f.hp / f.maxHp)), 3, f.phase2 ? '#ff6b6b' : f.mini ? '#f3c979' : '#8fe2b0');
-      if (f.shield > 0) R(bx, by - 3, bw * clamp(f.shield / 20, 0, 1), 2, '#83e5dd');
     });
     drawFx(dt);
   }
@@ -4132,142 +4678,145 @@ render();
     return `<div class="j-bar ${cls || ''}"><i style="width:${p}%"></i><span>${fa(Math.max(0, Math.round(cur)))}/${fa(max)}</span></div>`;
   }
 
+  function pct(a, b) { return clamp(Math.round((a / Math.max(1, b)) * 100), 0, 100); }
+
+  function vitalsHero() {
+    const avId = avatarId(), inB = view === 'battle' && B;
+    const hp = inB ? B.hero.hp : Math.round(S.hp || heroStats().maxHp);
+    const mx = inB ? B.hero.maxHp : (S.maxHp || heroStats().maxHp);
+    const ch = inB ? B.hero.charge : 0;
+    const runes = [0, 1, 2].map((i) => `<b class="${i < ch ? 'on' : ''}">✦</b>`).join('');
+    const guard = inB && B.hero.guard ? '<span class="jv-i" style="--c:#83e5dd">🛡 سپر</span>' : '';
+    const combo = inB && B.hero.combo > 0 ? `<span class="jv-i" style="--c:#ffd68a">زنجیره ${fa(B.hero.combo)}</span>` : '';
+    return `<div class="jv jv--hero"><span class="jv-med">${call('avatarSvg', '', avId) || ''}</span><div class="jv-c">
+      <span class="jv-n">${esc(call('avatarName', 'تو'))} <em>${esc(avOf(avId).short)}</em>${guard}${combo}</span>
+      <span class="jv-hp"><i style="width:${pct(hp, mx)}%"></i><em>${fa(hp)} / ${fa(mx)}</em></span>
+      <span class="jv-r">قدرت ${runes}${inB ? `<span class="jv-i" style="--c:#a8c8ff">نُوا ${fa(B.nova.hp)}</span>` : ''}</span>
+    </div></div>`;
+  }
+
+  function vitalsFoe(f) {
+    const it = INTENT_FA[f.staggered > 0 ? 'stagger' : f.frozen > 0 ? 'stagger' : f.intent ? f.intent.kind : 'attack'] || INTENT_FA.attack;
+    const total = f.phaseMax || 1;
+    const ph = total > 1 ? `<span class="jv-ph">${Array.from({ length: total }, (_, i) => `<i class="${i < (f.phase || 1) - 1 ? 'on' : ''}"></i>`).join('')}</span>` : '';
+    return `<div class="jv jv--foe ${(f.phase || 1) > 1 ? 'phase3' : ''}" style="--accent:#ff8e7a"><span class="jv-med" style="--accent:#ff8e7a">${f.glyph || '☠'}</span><div class="jv-c">
+      <span class="jv-n">${esc(f.name)} ${ph} <span class="jv-i" style="--c:${it.c}">${it.i} ${esc(it.t)}</span></span>
+      <span class="jv-hp foe"><i style="width:${pct(f.hp, f.maxHp)}%"></i><em>${fa(f.hp)} / ${fa(f.maxHp)}</em></span>
+    </div></div>`;
+  }
+
   function hudHTML() {
-    if (view === 'battle' && B) {
-      const h = B.hero;
-      const pips = [0, 1, 2].map((i) => `<i class="${i < h.charge ? 'on' : ''}"></i>`).join('');
-      const intent = B.foes.filter((f) => f.hp > 0).map((f) => {
-        const it = INTENT_FA[f.staggered > 0 ? 'stagger' : f.intent ? f.intent.kind : 'attack'] || INTENT_FA.attack;
-        return `<span class="j-intent" style="--c:${it.c}"><b>${it.i}</b>${esc(f.name)}: ${esc(it.t)}</span>`;
-      }).join('');
-      return `<div class="j-hud-row"><span class="j-hp"><small>${esc(call('avatarName', 'تو'))}</small>${hpBar(h.hp, h.maxHp)}</span>
-        <span class="j-charge" title="شارژ قدرت آواتار">${pips}<em>${fa(h.charge)}/۳</em></span>
-        <span class="j-hp nova"><small>نُوا</small>${hpBar(B.nova.hp, B.nova.maxHp, 'alt')}</span></div>
-        <div class="j-intents">${intent}</div>`;
-    }
-    return `<div class="j-hud-row"><span class="j-chip">فصل ${fa(S.chapter)}</span><span class="j-chip">${esc(ZONES[clamp(S.zone, 0, 2)].name)}</span><span class="j-chip">جان ${fa(Math.round(S.hp || heroStats().maxHp))}/${fa(S.maxHp || heroStats().maxHp)}</span><span class="j-relics">${relGlyphs() || '<em class="j-dim">یادگاری نیست</em>'}</span></div>`;
+    const z = ZONES[clamp(S.zone, 0, ZONES.length - 1)];
+    const foe = view === 'battle' && B ? (B.foes.find((f) => f.hp > 0) || B.foes[0]) : null;
+    return `${vitalsHero()}${foe ? vitalsFoe(foe) : ''}
+      <div class="j-topbar"><span class="j-chip">فصل <b>${fa(S.chapter)}</b> · ${esc(z.name)}</span><button class="j-x" data-action="j-exit" aria-label="خروج از سفر">✕</button></div>`;
   }
 
   function uiMap() {
-    const z = ZONES[clamp(S.zone, 0, 2)];
+    const z = ZONES[clamp(S.zone, 0, ZONES.length - 1)];
     const nodes = zoneNodes(S.zone, S.chapter);
     const cur = clamp(S.node, 0, nodes.length - 1);
-    const desc = { battle: 'نبرد با غبار', event: 'انتخاب و رویداد', rest: 'کمپ و استراحت', boss: 'نگهبانِ منطقه' };
+    const G = { battle: '⚔', event: '✦', rest: '⌂', boss: '☠' };
     const steps = nodes.map((n, i) => {
-      const state = i < S.node ? 'done' : i === cur ? 'now' : 'next';
-      const g = n.kind === 'battle' ? '⚔' : n.kind === 'event' ? '✦' : n.kind === 'rest' ? '⌂' : '☠';
-      return `<div class="j-row ${state}"><i>${g}</i><span><b>${NODES_FA[n.kind]}</b><small>${desc[n.kind]}</small></span><em>${i < S.node ? 'گذشت' : i === cur ? 'الان' : fa(i + 1)}</em></div>`;
+      const state = i < S.node ? 'done' : i === cur ? 'now' : '';
+      return `<div class="jnode ${state} ${n.kind === 'boss' ? 'boss' : ''}"><i>${G[n.kind]}</i><b>${NODES_FA[n.kind]}</b></div>`;
     }).join('');
     const relics = S.relics.length
-      ? S.relics.map((id) => { const r = relicById(id); return `<span class="j-relic-big" title="${esc(r.text)}">${r.glyph} ${esc(r.name)}</span>`; }).join('')
-      : '<span class="j-dim">هنوز یادگاری نداری؛ از کمپ و رویدادها بگیر.</span>';
-    return `<div class="j-copy">
-        <span class="eyebrow">منطقهٔ ${fa(S.zone + 1)} از ۳ · ${esc(z.sub)}</span>
-        <h2>${esc(z.name)}</h2>
-        <p class="muted">${esc(z.intro)}</p>
-        <div class="j-rows">${steps}</div>
-        <div class="j-relic-row">${relics}</div>
-        <div class="j-actions">
-          <button class="btn btn-primary" data-action="j-go">${S.started ? 'ادامهٔ سفر' : 'آغاز سفر'} ←</button>
-          <button class="btn btn-quiet" data-action="j-codex">دفتر قصه (${fa(S.codex.length)}/${fa(CODEX.length)})</button>
-        </div>
-        <div class="j-stats"><span><b>${fa(S.chapter)}</b>فصل</span><span><b>${fa(S.best)}</b>بهترین</span><span><b>${fa(S.battles)}</b>نبرد</span><span><b>${fa(S.relics.length)}</b>یادگار</span></div>
-      </div>`;
+      ? S.relics.map((id) => { const r = relicById(id); return `<span title="${esc(r.text)}">${r.glyph} ${esc(r.name)}</span>`; }).join('')
+      : '<span class="jdim">هنوز یادگاری نداری</span>';
+    return `<div class="jmapbar">
+      <div class="jmaphead"><div><small>منطقهٔ ${fa(S.zone + 1)} از ${fa(ZONES.length)} · فصل ${fa(S.chapter)}</small><h2>${esc(z.name)}</h2></div><span class="jsub">${esc(z.sub)}</span></div>
+      <div class="jrail">${steps}</div>
+      <div class="jmapfoot"><div class="jrelics">${relics}</div><div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-quiet" data-action="j-codex">دفتر قصه</button>
+        <button class="btn btn-primary" data-action="j-go">${S.started ? 'ادامهٔ سفر' : 'آغاز سفر'} ←</button>
+      </div></div></div>`;
   }
 
   function uiScene() {
-    const l = sceneLines[sceneIdx] || { who: 'راوی', text: '' };
+    const l = sceneLines[sceneIdx] || { who: 'narr', text: '' };
     const who = l.who === 'hero' ? heroName() : l.who === 'nova' ? 'نُوا' : l.who === 'foe' ? (B ? B.foes[0].name : 'دشمن') : 'راوی';
-    const avId = avatarId();
-    const portrait = l.who === 'hero' ? call('heroSvg', '') : l.who === 'nova' ? call('novaSvg', '') : '';
-    const hist = sceneLog.map((h) => `<p class="j-hist"><b>${esc(h.who === 'hero' ? heroName() : h.who === 'nova' ? 'نُوا' : h.who === 'foe' ? (B ? B.foes[0].name : 'دشمن') : 'راوی')}</b> ${esc(h.text)}</p>`).join('');
-    return `<div class="j-scene ${l.who}">
-      ${hist ? `<div class="j-histwrap">${hist}</div>` : ''}
-      ${portrait ? `<div class="j-portrait">${portrait}</div>` : `<div class="j-portrait ghost">${l.who === 'foe' ? '☠' : '✧'}</div>`}
-      <div class="j-say">
-        <span class="j-who">${esc(who)}</span>
-        <p class="j-line" id="j-line">${esc(sceneText)}</p>
-        <div class="j-actions"><button class="btn btn-primary btn-small" data-action="j-next">${sceneIdx >= sceneLines.length - 1 ? 'ادامه' : 'بعدی'} ←</button>
-        <button class="btn btn-quiet btn-small" data-action="j-skip">همه را نشان بده</button></div>
-      </div></div>`;
+    const hist = sceneLog.slice(-2).map((h) => {
+      const w2 = h.who === 'hero' ? heroName() : h.who === 'nova' ? 'نُوا' : 'راوی';
+      return `<p><b>${esc(w2)}</b> ${esc(h.text)}</p>`;
+    }).join('');
+    return `${hist ? `<div class="jhist">${hist}</div>` : ''}
+      <div class="jsay" data-action="j-next">
+        <span class="jsay-who">${esc(who)}</span>
+        <p id="j-line">${esc(sceneText)}</p>
+        <span class="jsay-next">${sceneIdx >= sceneLines.length - 1 ? 'ادامه' : 'بعدی'} ▸</span>
+        <button class="jsay-skip" data-action="j-skip">همه را نشان بده</button>
+      </div>`;
   }
 
   function uiBattle() {
     if (!B) return '';
     const av = avOf(avatarId()), p = av.power, h = B.hero;
     const canPower = h.charge >= 3 || (S.relics.indexOf('key') >= 0 && !h.keyUsed);
-    const mods = B.mods.map((m) => `<span class="j-mod" style="--c:${MODS[m].col}" title="${esc(MODS[m].text)}">${esc(MODS[m].name)}</span>`).join('');
-    const pips = [0, 1, 2].map((i) => `<i class="${i < h.charge ? 'on' : ''}"></i>`).join('');
-    const guardCard = h.guard
-      ? `<div class="jb-guard on"><span class="jb-guard-ic">🛡</span><span><b>سپر فعال است</b><small>این نوبت ${fa(45)}٪ آسیب کمتر می‌خوری · دشمن باید از سپر بگذرد</small></span></div>`
-      : `<div class="jb-guard"><span class="jb-guard-ic">🛡</span><span><b>سپر آماده</b><small>۱ شارژ سپر · ${fa(3)} جان تازه و ${fa(55)}٪ آسیب کمتر برای یک نوبت</small></span><span class="jb-guard-pips">${pips}</span></div>`;
-    const lines = (B.log || []).slice(0, 3).map((l, i) => `<p class="jb-line ${i ? 'old' : 'new'}">${esc(l)}</p>`).join('');
-    return `<div class="j-battle">
-      <div class="jb-head">
-        <span class="jb-round">دور ${fa(B.round)}</span>
-        <span class="jb-turn ${B.busy ? 'foe' : 'me'}">${B.busy ? 'نوبت دشمن…' : 'نوبت تو'}</span>
-        <span class="jb-mods">${mods || '<em class="j-dim">آسمان صاف است</em>'}</span>
-      </div>
-      ${guardCard}
-      <div class="jb-foes">${B.foes.filter((f) => f.hp > 0).map((f) => {
-        const it = INTENT_FA[f.staggered > 0 ? 'stagger' : f.intent ? f.intent.kind : 'attack'] || INTENT_FA.attack;
-        const pw = f.intent && f.intent.value ? ` · ${fa(f.intent.value)}` : '';
-        return `<div class="jb-foe" style="--c:${it.c}"><span class="jb-foe-name">${it.i} ${esc(f.name)}</span><span class="jb-foe-intent">${esc(it.t)}${pw}</span><span class="jb-foe-hp"><i style="width:${Math.max(0, Math.round((f.hp / f.maxHp) * 100))}%"></i><em>${fa(f.hp)}/${fa(f.maxHp)}</em></span></div>`;
-      }).join('')}</div>
-      <div class="j-btnrow jb-3">
-        <button class="btn btn-primary j-cmd" data-action="j-attack" ${B.busy ? 'disabled' : ''}><b>⚔ حمله</b><small>ضربهٔ سبک</small></button>
-        <button class="btn j-cmd j-power ${canPower ? 'ready' : ''}" data-action="j-power" ${B.busy || !canPower ? 'disabled' : ''}><b>✦ ${esc(p.name)}</b><small>${canPower ? 'آماده' : 'شارژ ' + fa(h.charge) + '/۳'}</small></button>
-        <button class="btn btn-quiet j-cmd j-guardbtn" data-action="j-guard" ${B.busy || h.guard ? 'disabled' : ''}><b>🛡 سپر</b><small>${h.guard ? 'فعال' : 'کاهش آسیب'}</small></button>
-      </div>
-      <div class="jb-log">${lines || '<p class="jb-line new">نوبتِ توست؛ نیت دشمن را ببین و انتخاب کن.</p>'}</div>
+    const busy = B.busy || B.over;
+    const dock = `<div class="jdock">
+      <button class="jbtn jbtn--atk" data-action="j-attack" ${busy ? 'disabled' : ''}><b>⚔</b><small>حمله</small></button>
+      <button class="jbtn jbtn--focus" data-action="j-focus" ${busy ? 'disabled' : ''}><b>◎</b><small>تمرکز</small></button>
+      <button class="jbtn jbtn--guard" data-action="j-guard" ${busy || h.guard ? 'disabled' : ''}><b>🛡</b><small>سپر</small></button>
+      <button class="jbtn jbtn--power ${canPower ? 'ready' : ''}" data-action="j-power" ${busy || !canPower ? 'disabled' : ''}><b>✦</b><small>${esc(p.name)}</small></button>
+      <button class="jbtn jbtn--potion" data-action="j-potion" ${busy || !h.potions ? 'disabled' : ''}><b>🧪</b><small>${fa(h.potions)}</small></button>
+      ${B.talked ? '' : `<button class="jbtn jbtn--talk" data-action="j-talk" ${busy ? 'disabled' : ''}><b>💬</b><small>گفت‌وگو</small></button>`}
     </div>`;
+    const lines = (B.log || []).slice(0, 3).map((l) => `<p>${esc(l)}</p>`).join('');
+    const talk = B.talkOpen ? `<div class="jsay" style="bottom:calc(max(12px,env(safe-area-inset-bottom)) + 92px)">
+        <span class="jsay-who">با ${esc((B.foes.find((f) => f.hp > 0) || B.foes[0]).name)} حرف بزن</span>
+        <div class="jopts" style="margin-top:6px">
+          <button class="jopt" data-action="j-say" data-k="taunt"><span>او را به چالش بکش</span><b>+شارژ</b></button>
+          <button class="jopt" data-action="j-say" data-k="kind"><span>آرام صدایش کن</span><b>+جان</b></button>
+        </div></div>` : '';
+    const ban = B.banner ? `<div class="jbanner"><b>${esc(B.banner.text)}</b><span>${esc(B.banner.sub)}</span></div>` : '';
+    return `${ban}${talk}<div class="jlog">${lines}</div>${dock}`;
   }
 
   function uiResult() {
     const r = resultInfo || { win: false, xp: 0, coins: 0 };
-    return `<div class="j-result ${r.win ? 'win' : 'lose'}">
-      <span class="j-badge">${r.win ? '✦' : '☾'}</span>
-      <h2>${r.win ? 'پیروزی' : 'این بار نشد'}</h2>
-      <p class="muted">${r.win ? 'غبار عقب نشست و چراغ کمی روشن‌تر شد.' : 'نُوا می‌گوید: برگرد، نفس بگیر، دوباره. قهرمان‌ها با باختن ساخته می‌شوند.'}</p>
-      <div class="j-rewards"><span>+${fa(r.xp)} تجربه</span>${r.coins ? `<span>+${fa(r.coins)} سکه</span>` : ''}${r.relics && r.relics[0] ? `<span>${esc(r.relics[0])}</span>` : ''}</div>
-      <div class="j-actions">${r.win ? `<button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button>` : `<button class="btn btn-primary" data-action="j-retry">تلاش دوباره</button>`}<button class="btn btn-quiet" data-action="j-map">نقشه</button></div>
+    return `<div class="jcard ${r.win ? 'win' : 'lose'}">
+      <span class="eyebrow">${r.win ? 'پیروزی' : 'باخت'}</span>
+      <h2>${r.win ? 'غبار عقب نشست' : 'این بار نشد'}</h2>
+      <p class="muted">${r.win ? 'چراغی دیگر روشن شد و راه کمی بازتر است.' : 'نُوا می‌گوید: نفس بگیر و برگرد؛ هر بار سخت‌تر می‌شوی.'}</p>
+      <div class="jrew"><span>+${fa(r.xp)} تجربه</span>${r.coins ? `<span>+${fa(r.coins)} سکه</span>` : ''}${r.relics && r.relics[0] ? `<span>${esc(r.relics[0])}</span>` : ''}</div>
+      <div class="jactions">${r.win ? `<button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button>` : `<button class="btn btn-primary" data-action="j-retry">تلاش دوباره</button>`}<button class="btn btn-quiet" data-action="j-map">نقشه</button></div>
     </div>`;
   }
 
   function uiEvent() {
     const e = nodeInfo.ev;
-    return `<div class="j-event">
+    return `<div class="jcard">
       <span class="eyebrow">رویدادِ بین راه</span>
       <h2>${esc(e.title)}</h2>
       <p class="muted">${esc(e.text)}</p>
-      ${nodeInfo.picked == null ? `<div class="j-options">${e.options.map((o, i) => `<button class="btn btn-quiet j-opt" data-action="j-choose" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`
-        : `<div class="j-event-out">${esc(nodeInfo.result || '')}</div><div class="j-actions"><button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button></div>`}
+      ${nodeInfo.picked == null ? `<div class="jopts">${e.options.map((o, i) => `<button class="jopt" data-action="j-choose" data-i="${i}"><span>${esc(o.label)}</span><b>▸</b></button>`).join('')}</div>`
+        : `<div class="jrew"><span>${esc(nodeInfo.result || '')}</span></div><div class="jactions"><button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button></div>`}
     </div>`;
   }
 
   function uiCamp() {
-    return `<div class="j-event">
+    return `<div class="jcard">
       <span class="eyebrow">کمپ · آتشِ کوچک</span>
       <h2>نفس بگیر</h2>
       <p class="muted">آتش کوچکی روشن است. یکی را انتخاب کن و بعد راه بیفت.</p>
-      ${nodeInfo && nodeInfo.done ? `<div class="j-event-out">${esc(nodeInfo.result || '')}</div><div class="j-actions"><button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button></div>` :
-        `<div class="j-options">
-          <button class="btn btn-quiet j-opt" data-action="j-camp" data-k="heal">جان را کامل کن (+${fa(heroStats().maxHp)} جان)</button>
-          <button class="btn btn-quiet j-opt" data-action="j-camp" data-k="relic">یک یادگار تازه بردار</button>
-          <button class="btn btn-quiet j-opt" data-action="j-camp" data-k="power">قدرتت را +۲ کن</button>
+      ${nodeInfo && nodeInfo.done ? `<div class="jrew"><span>${esc(nodeInfo.result || '')}</span></div><div class="jactions"><button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button></div>` :
+        `<div class="jopts">
+          <button class="jopt" data-action="j-camp" data-k="heal"><span>جان را کامل کن</span><b>+${fa(heroStats().maxHp)}</b></button>
+          <button class="jopt" data-action="j-camp" data-k="relic"><span>یک یادگار تازه بردار</span><b>✦</b></button>
+          <button class="jopt" data-action="j-camp" data-k="power"><span>قدرتت را بیشتر کن</span><b>+۲</b></button>
         </div>`}
     </div>`;
   }
 
   function uiCodex() {
-    return `<div class="j-codex">
+    return `<div class="jcard">
       <span class="eyebrow">دفتر قصه</span>
       <h2>آن‌چه تا حالا فهمیدی</h2>
-      <div class="j-codex-list">${CODEX.map((c) => S.codex.indexOf(c.id) >= 0
-        ? `<article class="j-codex-item"><b>${esc(c.title)}</b><p>${esc(c.text)}</p></article>`
-        : `<article class="j-codex-item locked"><b>؟؟؟</b><p>هنوز پیدا نشده.</p></article>`).join('')}</div>
-      <div class="j-actions"><button class="btn btn-primary" data-action="j-map">بازگشت ←</button></div>
-      <p class="j-note">بهترین سفر: فصل ${fa(S.best)} · نبردها: ${fa(S.battles)}</p>
+      <div class="jopts" style="text-align:start">${CODEX.map((c) => S.codex.indexOf(c.id) >= 0
+        ? `<article class="jopt" style="flex-direction:column;align-items:flex-start;cursor:default"><b>${esc(c.title)}</b><span style="color:#a9a3c0;font-size:.92em;line-height:1.8">${esc(c.text)}</span></article>`
+        : `<article class="jopt" style="flex-direction:column;align-items:flex-start;opacity:.5;cursor:default"><b>؟؟؟</b><span>هنوز پیدا نشده</span></article>`).join('')}</div>
+      <div class="jactions"><button class="btn btn-primary" data-action="j-map">بازگشت ←</button></div>
     </div>`;
   }
 
@@ -4276,9 +4825,7 @@ render();
     const ui = document.getElementById('j-ui');
     if (!hud || !ui) return;
     hud.innerHTML = hudHTML();
-    ui.classList.toggle('is-list', view === 'map');
-    ui.classList.toggle('is-battle', view === 'battle');
-    ui.dataset.glyph = { map: '✦', scene: '✧', battle: '⚔', event: '✦', camp: '⌂', result: '✧' }[view] || '';
+    mode = view === 'battle' ? 'battle' : view === 'scene' ? 'scene' : view === 'lab' ? 'lab' : 'map';
     if (view === 'map') ui.innerHTML = uiMap();
     else if (view === 'scene') ui.innerHTML = uiScene();
     else if (view === 'battle') ui.innerHTML = uiBattle();
@@ -4311,7 +4858,7 @@ render();
     sceneLines = lines.slice();
     sceneIdx = 0; sceneDone = cb || null;
     sceneText = fill(sceneLines[0].text);
-    view = 'scene'; mode = 'map';
+    view = 'scene'; mode = 'scene';
     paint();
   }
   function fill(t) {
@@ -4350,7 +4897,7 @@ render();
   }
 
   function startJourney() {
-    S.started = true; S.chapter = S.chapter || 1; S.zone = clamp(S.zone, 0, 2); S.node = clamp(S.node, 0, 4);
+    S.started = true; S.chapter = S.chapter || 1; S.zone = clamp(S.zone, 0, ZONES.length - 1); S.node = clamp(S.node, 0, 5);
     S.hp = heroStats().maxHp; S.novaHp = novaStats().maxHp; S.maxHp = heroStats().maxHp; S.novaMax = novaStats().maxHp;
     saveJ(); learn('nova');
     playScene(NARR.prologue, () => { view = 'map'; paint(); });
@@ -4366,13 +4913,23 @@ render();
     if (name === 'attack') return heroAction('attack');
     if (name === 'guard') return heroAction('guard');
     if (name === 'power') return heroAction('power');
+    if (name === 'focus') return heroAction('focus');
+    if (name === 'potion') return heroAction('potion');
+    if (name === 'talk') { if (B && !B.busy && !B.over && !B.talked && !B.talkOpen) { B.talkOpen = true; paint(); } return; }
+    if (name === 'say') { doTalk(ds && ds.k); return; }
+    if (name === 'force') {
+      const w = document.getElementById('j-world');
+      if (w) { w.classList.add('is-squish'); w.classList.remove('is-portrait'); }
+      setTimeout(() => { resizeCanvas(); paint(); }, 60);
+      return;
+    }
     if (name === 'go') {
       if (!S.started) return startJourney();
       enterNode();
       return;
     }
-    if (name === 'next') return nextSceneLine();
-    if (name === 'skip') { SKIP.fast = true; nextSceneLine(); return; }
+    if (name === 'next') { if (view !== 'scene') return; return nextSceneLine(); }
+    if (name === 'skip') { if (view !== 'scene') return; SKIP.fast = true; nextSceneLine(); return; }
     if (name === 'map') { view = 'map'; mode = 'map'; paint(); return; }
     if (name === 'exit') { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (_) {} call('nav', null, 'home'); return; }
     if (name === 'codex') { learn('clock'); view = 'codex'; paint(); return; }
@@ -4391,7 +4948,7 @@ render();
     if (name === 'camp') {
       const k = ds && ds.k;
       let msg = '';
-      if (k === 'heal') { S.hp = heroStats().maxHp; msg = 'جان کامل شد؛ آتش گرمت کرد.'; }
+      if (k === 'heal') { S.hp = heroStats().maxHp; S.potions = 2; msg = 'جان کامل شد و دو نوش‌دارو پر شد؛ آتش گرمت کرد.'; }
       else if (k === 'relic') msg = gainRelic();
       else { bonusAtk(2); msg = 'دستت قوی‌تر شد. (+۲ قدرت)'; }
       nodeInfo.done = true; nodeInfo.result = msg; pendingAdvance = true; SFX.heal(); saveJ(); paint(); return;
@@ -4417,6 +4974,9 @@ render();
 
   /* ---------- نصب در صفحه ---------- */
   function unmount() {
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
     try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (_) {}
     mounted = false;
     if (raf) cancelAnimationFrame(raf);
@@ -4424,13 +4984,38 @@ render();
     clearInterval(typeTimer);
     FX.length = 0; MOTE.length = 0;
   }
+  function resizeCanvas() {
+    if (!cv) return;
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const pw = Math.max(320, Math.round(r.width * dpr));
+    const ph = Math.max(180, Math.round(r.height * dpr));
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    VS = ph / H;
+    W = Math.max(280, Math.round(pw / VS));
+    layoutPos();
+    if (g) g.imageSmoothingEnabled = false;
+  }
+  function orientCheck() {
+    const w = document.getElementById('j-world');
+    if (!w) return;
+    const portrait = window.innerHeight > window.innerWidth * 1.02 && !w.classList.contains('is-squish');
+    w.classList.toggle('is-portrait', portrait);
+  }
+  function onResize() { if (!mounted) return; orientCheck(); resizeCanvas(); paint(); }
+
   function mount() {
     const c = document.getElementById('j-canvas');
     if (!c) return;
-    if (mounted && cv === c) { paint(); return; }
+    if (mounted && cv === c) { resizeCanvas(); paint(); return; }
     unmount();
     cv = c; g = cv.getContext('2d');
     g.imageSmoothingEnabled = false;
+    resizeCanvas();
+    orientCheck();
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    try { if (screen.orientation && screen.orientation.lock && document.fullscreenElement) screen.orientation.lock('landscape').catch(() => {}); } catch (_) {}
     mounted = true; tPrev = 0;
     try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) { const pr = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (pr && pr.catch) pr.catch(() => {}); } } catch (_) {}
     if (view === 'battle' && !B) { view = 'map'; }
@@ -4449,8 +5034,8 @@ render();
     act: (n, ds) => act(n, ds || {}),
     heads: () => Object.keys(HEADS),
     headShot: (id) => (HEADS[id] ? HEADS[id].toDataURL() : null),
-    mount, unmount, paint, lab: (i) => { labHero = (i == null ? -1 : Number(i)); view = 'map'; mode = 'lab'; paint(); },
-    jump: (z, n) => { S.zone = clamp(Number(z) || 0, 0, 2); S.node = clamp(Number(n) || 0, 0, 4); S.started = true; S.maxHp = heroStats().maxHp; S.hp = S.maxHp; S.novaHp = novaStats().maxHp; saveJ(); view = 'map'; paint(); },
+    mount, unmount, paint, lab: (i) => { labHero = (i == null ? -1 : Number(i)); view = 'lab'; paint(); },
+    jump: (z, n) => { S.zone = clamp(Number(z) || 0, 0, ZONES.length - 1); S.node = clamp(Number(n) || 0, 0, 5); S.started = true; S.maxHp = heroStats().maxHp; S.hp = S.maxHp; S.novaHp = novaStats().maxHp; saveJ(); view = 'map'; paint(); },
     reset: () => { S = defaults(); saveJ(); B = null; resultInfo = null; view = 'map'; paint(); },
     __toMap: () => { view = 'map'; paint(); }
   };
