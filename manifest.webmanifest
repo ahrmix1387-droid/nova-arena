@@ -1,19 +1,25 @@
 {
-  "name": "Ahr & Mahsa — Nova Bot Arena",
-  "short_name": "Nova Arena",
-  "description": "میدان رقابت آفلاین Ahr و Mahsa؛ ۱۸ بازی در برابر بات نُوا، مسیر مرحله‌ای بی‌پایان و دفتر امتیاز محلی.",
+  "name": "میدانِ ماه‌وخورشید — اهر و مهسا",
+  "short_name": "ماه‌وخورشید",
+  "description": "بیست بازی آفلاین با بات نُوا؛ منچ چهارگانه، حکم، دوز، واژه‌شکن و مسیر مرحله‌ای بی‌پایان.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "portrait",
   "background_color": "#070914",
-  "theme_color": "#070914",
+  "theme_color": "#0b0c17",
+  "categories": ["games", "entertainment"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "بازی شانسی", "short_name": "شانسی", "url": "./#games" },
+    { "name": "مسیر بی‌پایان", "short_name": "مسیر", "url": "./#stage" }
   ]
 }
