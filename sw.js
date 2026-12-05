@@ -1,36 +1,18 @@
-/* Nova Arena — offline cache. Relative paths so it works from any sub-folder. */
-const VERSION = 'nova-arena-v26-1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon.svg'];
-self.addEventListener('install', e => {
-  e.waitUntil((async () => {
-    const cache = await caches.open(VERSION);
-    await cache.addAll(ASSETS.map(u => new URL(u, self.location).href));
-    self.skipWaiting();
-  })());
-});
-self.addEventListener('activate', e => {
-  e.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  if (new URL(req.url).origin !== self.location.origin) return;
-  e.respondWith((async () => {
-    const cache = await caches.open(VERSION);
-    const hit = await cache.match(req, {ignoreSearch: true});
-    if (hit) return hit;
+/* sw-kill.js — خاموش‌کنندهٔ سرویس‌ورکر قدیمی (نسخهٔ ۲٫۶)
+   این فایل را با همین نام و همین مسیر (کنار index.html) به‌عنوان sw.js آپلود کن.
+   کارش: پاک‌کردن کش قدیمی + حذف خودش. بعد از دو بار باز کردن سایت، دیگر هیچ کشی جلوی نسخهٔ تازه را نمی‌گیرد. */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
     try {
-      const res = await fetch(req);
-      if (res && res.ok) cache.put(req, res.clone());
-      return res;
-    } catch (err) {
-      const shell = await cache.match(new URL('./index.html', self.location).href);
-      if (shell) return shell;
-      throw err;
-    }
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    } catch (e) {}
+    try { await self.registration.unregister(); } catch (e) {}
+    try {
+      const clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach((c) => { try { c.navigate(c.url); } catch (e) {} });
+    } catch (e) {}
   })());
 });
+self.addEventListener('fetch', () => { /* بدون کش: همهٔ درخواست‌ها مستقیم از شبکه */ });
