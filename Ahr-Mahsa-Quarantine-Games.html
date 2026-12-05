@@ -2,6 +2,15 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0c17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ماه‌وخورشید">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070914"><style id="boothelp">
 #boot-note{display:grid;place-items:center;min-height:100svh;min-height:100vh;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px))}
@@ -1252,6 +1261,225 @@ body.is-ready .ready-panel{padding:14px}
   .offline-pill{display:none}
 }
 </style>
+
+<style id="v37pwa">
+.install-fab{position:fixed;right:14px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:46;display:flex;align-items:center;gap:6px;
+  padding:9px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);font-family:inherit;font-size:10.5px;font-weight:700;
+  color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 70%,#241b3d),#1a1530);box-shadow:0 12px 30px -12px var(--accent);cursor:pointer}
+.install-fab .gi{width:15px;height:15px}
+body.in-battle .install-fab{display:none}
+.install-panel .install-steps{display:grid;gap:8px;margin:10px 0 4px}
+.install-step{display:grid;gap:2px;padding:9px 11px;border-radius:12px;border:1px solid #ffffff14;background:#ffffff08}
+.install-step b{font-size:10.5px;color:var(--accent2)}
+.install-step span{font-size:9px;line-height:1.8;color:#a9a3c0}
+.install-cta{width:100%;justify-content:center;margin-top:8px}
+.install-panel.is-installed{border-color:#8fe2d44d}
+</style>
+
+<style id="v40journey-css">
+.journey-page{display:flex;flex-direction:column;gap:9px;padding:0 0 84px;max-width:1080px;margin:0 auto}
+body.on-journey .safe-footer{display:none}
+body.on-journey .journey-page{height:100dvh;height:100svh;min-height:0;overflow:hidden;box-sizing:border-box;padding:0;gap:0;max-width:none;margin:0}
+body.on-journey .topbar,body.on-journey .mobile-nav,body.on-journey .safe-footer,body.on-journey .install-fab,body.on-journey .companion-fab,body.on-journey .av-power,body.on-journey .power-orb,body.on-journey .player-switch,body.on-journey .stage-fab,body.on-journey #guide-fab{display:none!important}
+body.on-journey .app-shell{padding:0!important;max-width:none}
+body.on-journey{overscroll-behavior:none}
+body.on-journey .app-shell{padding-bottom:0}
+@media(min-width:761px){
+  body.on-journey .journey-page{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);grid-template-rows:1fr;gap:0;height:100dvh}
+  body.on-journey .j-stage{align-self:center;justify-self:center;height:auto;aspect-ratio:16/9;max-height:none;width:min(100%,calc((100dvh - 48px) * 1.7778));padding:0;background:#070914;border-radius:14px;box-shadow:0 30px 70px -34px #000,0 0 0 1px #ffffff14}
+  body.on-journey #j-canvas{border-radius:14px}
+  body.on-journey .j-hud{inset:auto 0 0 0;border-radius:0 0 14px 14px}
+  .j-panel{border-radius:0;border-inline-start:1px solid #ffffff1a;border-top:0;margin-top:0;padding:18px 20px;max-height:100dvh;justify-content:center}
+  .j-panel.is-list{justify-content:center;padding-top:18px}
+  body.on-journey .j-panel{align-items:center}
+  body.on-journey .j-panel > *{width:100%;max-width:470px}
+  body.on-journey .j-panel > .j-scene,body.on-journey .j-panel > .j-histwrap{max-width:470px}
+  .j-line{font-size:14px;line-height:2.15}
+}
+body.on-journey .main-content{padding-top:6px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.j-top-l{display:flex;align-items:center;gap:9px;min-width:0}
+.j-top-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;display:block;border:1.5px solid #ffffff2e}
+.j-top-l small{display:block;font-size:9px;color:var(--muted);letter-spacing:.06em}
+.j-top-l strong{display:block;font-size:12.5px;color:#fff}
+.j-stage{position:relative;flex:0 0 auto;overflow:hidden;background:#070914;aspect-ratio:16/9;width:100%;max-height:56vh}
+#j-canvas{display:block;width:100%;height:100%}
+.j-top{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 14px;background:linear-gradient(to bottom,#070914d9,#07091400);z-index:3}
+.j-exit{width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid #ffffff2b;background:#0b0e1acc;color:#e8e4f4;font-size:12px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.j-top-title{flex:1;min-width:0;text-align:center;line-height:1.25}
+.j-top-title small{display:block;font-size:8px;color:#a8a3c0;letter-spacing:.08em}
+.j-top-title strong{display:block;font-size:11px;color:#f4f0ff;font-weight:600}
+.j-avbtn{width:30px;height:30px;flex:0 0 30px;padding:0;border-radius:50%;overflow:hidden;border:1.5px solid #ffffff2b;background:#0b0e1a;cursor:pointer}
+.j-avbtn svg,.j-avbtn .j-top-avatar{width:100%;height:100%;display:block}
+#j-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.j-hud{position:absolute;inset:auto 0 0 0;z-index:2;display:flex;flex-direction:column;gap:3px;padding:22px 9px 10px;background:linear-gradient(to top,#070914f2 32%,#07091400);pointer-events:none}
+.j-hud-row{gap:9px}
+.j-hud-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:9px;color:#dcd8ea}
+.j-chip{background:#0c0e1acc;border:1px solid #ffffff1c;border-radius:999px;padding:2px 7px;font-size:8.5px}
+.j-hp{display:flex;align-items:center;gap:5px;min-width:110px;flex:1}
+.j-hp small{font-size:8px;color:#c6c1d8;white-space:nowrap;max-width:58px;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
+.j-bar{position:relative;flex:1;height:12px;border-radius:7px;background:#0b0d18d9;border:1px solid #ffffff24;overflow:hidden;min-width:76px;box-shadow:inset 0 1px 3px #00000066}
+.j-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#67d7ab,#8fe2b0);transition:width .25s}
+.j-bar.alt i{background:linear-gradient(90deg,#8c7cf0,#c5a2ff)}
+.j-bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:8px;font-weight:600;color:#f6f3ff;text-shadow:0 1px 2px #000,0 0 4px #000}
+.j-charge{display:flex;align-items:center;gap:3px}
+.j-charge i{width:9px;height:9px;border-radius:50%;background:#ffffff26;border:1px solid #ffffff38}
+.j-charge i.on{background:var(--accent,#c5a2ff);box-shadow:0 0 7px var(--accent,#c5a2ff)}
+.j-charge em{font-size:8.5px;color:#b9b4cc;font-style:normal}
+.j-intents{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.j-intent{display:flex;align-items:center;gap:3px;font-size:8.5px;color:var(--c,#ffb3a1);background:#0b0d1899;border:1px solid var(--c,#ffb3a1)44;border-radius:999px;padding:1px 6px}
+.j-intent b{font-size:9px}
+.j-relics{display:flex;gap:3px}
+.j-relic{width:15px;height:15px;display:grid;place-items:center;border-radius:5px;background:#ffffff12;border:1px solid #ffffff22;font-size:9px;color:var(--accent2,#f3c979)}
+.j-dim{color:#7f7b95;font-size:8.5px;font-style:normal}
+.j-panel{position:relative;flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:2px;background:linear-gradient(180deg,#131728,#0c0f1c);border:0;border-top:1px solid #ffffff1a;border-radius:16px 16px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 34px -20px #000;margin-top:-4px;z-index:4}
+.j-panel.is-list{justify-content:flex-start}
+.j-panel::before{content:attr(data-glyph);position:absolute;inset:6% 0 auto;height:78%;display:grid;place-items:center;font-size:min(38vw,150px);line-height:1;color:#ffffff09;filter:blur(.4px);pointer-events:none;user-select:none}
+.j-panel::after{content:'';position:absolute;left:50%;top:-44px;width:min(80%,460px);height:180px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(150,110,235,.16),transparent 72%);pointer-events:none}
+.j-panel > *{position:relative;z-index:1}
+
+.j-battle{display:flex;flex-direction:column;gap:10px;width:100%;flex:1 1 auto;justify-content:flex-start}
+.j-panel.is-battle{justify-content:center}
+.j-panel.is-battle .j-battle{max-height:min(100%,600px)}
+.j-panel.is-battle .jb-3{margin-top:auto}
+.j-panel.is-battle .jb-log{margin-bottom:auto}
+.jb-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.jb-round{font-size:11px;font-weight:700;color:#f0ecff;background:#ffffff12;border:1px solid #ffffff1f;border-radius:999px;padding:4px 10px}
+.jb-turn{font-size:10.5px;border-radius:999px;padding:4px 10px;border:1px solid}
+.jb-turn.me{color:#ffe6a8;border-color:#ffe6a84d;background:#ffe6a814}
+.jb-turn.foe{color:#ffb1a6;border-color:#ffb1a64d;background:#ffb1a614}
+.jb-mods{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:9.5px}
+.jb-guard{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:13px;background:#0e1222;border:1px solid #ffffff1a;color:#d8d3e8}
+.jb-guard b{display:block;font-size:11.5px;color:#f2eeff}
+.jb-guard small{display:block;font-size:9.5px;color:#a49fb8;line-height:1.7;margin-top:2px}
+.jb-guard-ic{font-size:17px;line-height:1;filter:drop-shadow(0 0 6px #83e5dd66)}
+.jb-guard.on{background:linear-gradient(90deg,#0d2a2a,#0e1222);border-color:#83e5dd73;box-shadow:0 0 0 1px #83e5dd33,0 8px 26px -18px #83e5dd}
+.jb-guard.on b{color:#a9f5ea}
+.jb-guard-pips{display:flex;gap:4px;margin-inline-start:auto}
+.jb-guard-pips i{width:8px;height:8px;border-radius:50%;background:#ffffff1f;border:1px solid #ffffff2e}
+.jb-guard-pips i.on{background:#83e5dd;border-color:#c7fff8;box-shadow:0 0 7px #83e5ddaa}
+.jb-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.jb-3 .j-cmd{flex-direction:column;gap:2px;min-height:52px;padding:8px 6px;line-height:1.35}
+.jb-3 .j-cmd b{font-size:12px;font-weight:700}
+.jb-3 .j-cmd small{font-size:8.5px;opacity:.72;font-weight:500}
+.jb-3 .j-guardbtn:not(:disabled){border-color:#83e5dd59;color:#bff3ee}
+
+.jb-foes{display:flex;flex-direction:column;gap:6px}
+.jb-foe{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 10px;border-radius:12px;background:#0d1120;border:1px solid #ffffff14;overflow:hidden}
+.jb-foe::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--c)}
+.jb-foe-name{font-size:11px;font-weight:700;color:#f0ecff}
+.jb-foe-intent{font-size:9.5px;color:var(--c);text-align:end;grid-column:2;grid-row:1}
+.jb-foe-hp{grid-column:1/-1;position:relative;height:8px;border-radius:5px;background:#1c2033;overflow:hidden;margin-top:3px}
+.jb-foe-hp i{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(90deg,#ff7a8a,#ffb3a1);border-radius:5px}
+.jb-foe-hp em{position:absolute;inset:0;display:grid;place-items:center;font-size:7.5px;font-style:normal;color:#fff;text-shadow:0 1px 2px #000}
+.jb-log{display:flex;flex-direction:column;gap:3px;border-top:1px dashed #ffffff1a;padding-top:7px;min-height:34px}
+.jb-line{margin:0;font-size:10.5px;line-height:1.75;color:#cfc9e2}
+.jb-line.new{color:#fff2cf}
+.jb-line.old{color:#9d97b3;font-size:9.5px}
+@media(min-width:761px){.jb-3 .j-cmd{min-height:62px}.jb-line{font-size:12px}}
+
+.j-copy h2,.j-event h2,.j-codex h2,.j-result h2{margin:3px 0 5px;font-size:16px}
+.j-copy p,.j-event p{font-size:11px;line-height:1.95;margin:0 0 9px}
+.j-rows{display:grid;gap:5px;margin:8px 0}
+.j-row{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:12px;background:#ffffff07;border:1px solid #ffffff14}
+.j-row i{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:8px;background:#ffffff0d;font-style:normal;font-size:12px;color:#a9a3c0}
+.j-row span{flex:1;min-width:0;display:grid;gap:1px}
+.j-row b{font-size:11px;color:#e8e3f5;font-weight:600}
+.j-row small{font-size:8.5px;color:#8b87a0}
+.j-row em{font-size:8.5px;color:#8b87a0;font-style:normal}
+.j-row.done{opacity:.6}.j-row.done i{color:#8fe2b0}
+.j-row.now{border-color:var(--accent,#c5a2ff);background:#c5a2ff1a}
+.j-row.now i{background:var(--accent,#c5a2ff)33;color:var(--accent2,#f3c979)}
+.j-row.now em{color:var(--accent2,#f3c979)}
+.j-relic-row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.j-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.j-stats span{display:grid;place-items:center;gap:1px;padding:7px 4px;border-radius:11px;background:#ffffff07;border:1px solid #ffffff12;font-size:8px;color:#8b87a0}
+.j-stats b{font-size:13px;color:#efe9ff}
+.j-relic-big{font-size:9px;padding:3px 8px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1c;color:#cfc9e4}
+.j-steps{display:flex;gap:5px;margin:9px 0}
+.j-step{flex:1;display:grid;place-items:center;gap:2px;padding:6px 2px;border-radius:11px;border:1px solid #ffffff16;background:#ffffff06;font-size:9px}
+.j-step i{font-size:12px;color:#a49fb8;font-style:normal}
+.j-step small{font-size:7.5px;color:#8d88a4}
+.j-step.done{border-color:#67d7ab44;background:#67d7ab12}.j-step.done i{color:#8fe2b0}
+.j-step.now{border-color:var(--accent,#c5a2ff);background:#c5a2ff18;box-shadow:0 0 0 1px var(--accent,#c5a2ff) 33 inset}
+.j-step.now i{color:var(--accent2,#f3c979)}
+.j-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.j-actions .btn{flex:1 1 auto;justify-content:center}
+.j-note{margin:9px 0 0;font-size:9px;color:#8b87a0;line-height:1.9}
+.j-scene{display:flex;gap:11px;align-items:flex-start;flex-wrap:wrap}
+.j-histwrap{flex:1 0 100%;display:grid;gap:3px;margin-bottom:2px;padding-inline-start:2px}
+.j-hist{margin:0;font-size:9.5px;line-height:1.85;color:#8f8aa6}
+.j-hist b{color:#b6b0ca;font-weight:600}
+.j-portrait{width:64px;height:64px;flex:0 0 64px;border-radius:16px;overflow:hidden;border:1px solid #ffffff22;background:#0d0f1c;display:grid;place-items:center}
+.j-portrait svg,.j-portrait.j-av{width:100%;height:100%}
+.j-portrait.ghost{font-size:22px;color:#a49fb8}
+.j-say{flex:1;min-width:0}
+.j-who{display:inline-block;font-size:9px;color:var(--accent2,#f3c979);letter-spacing:.08em;margin-bottom:3px}
+.j-line{font-size:12.5px;line-height:2.05;margin:0;color:#f2eefc;min-height:3.4em}
+.j-scene.nova .j-who{color:#8fe2b0}.j-scene.foe .j-who{color:#ff8e7a}
+.j-commands{display:flex;flex-direction:column;gap:7px}
+.j-mods{display:flex;gap:5px;flex-wrap:wrap}
+.j-mod{font-size:8.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--c,#9aa7c7)55;color:var(--c,#9aa7c7);background:var(--c,#9aa7c7)14}
+.j-btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.j-cmd{padding:11px 6px;font-size:11.5px;justify-content:center}
+.j-power.ready{background:linear-gradient(140deg,var(--accent,#c5a2ff),#6c53a8);color:#fff;border-color:transparent;box-shadow:0 8px 22px -10px var(--accent,#c5a2ff);animation:jpulse 1.7s ease-in-out infinite}
+@keyframes jpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.j-power:disabled{opacity:.5}
+.j-powerhint{margin:0;font-size:9px;color:#8b87a0;line-height:1.85}
+.j-log{margin:2px 0 0;font-size:10px;color:#cfc9e4;min-height:1.6em;border-top:1px dashed #ffffff14;padding-top:6px}
+.j-result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.j-badge{font-size:26px;color:var(--accent2,#f3c979)}
+.j-result.lose .j-badge{color:#ff8e7a}
+.j-result p{font-size:11px;line-height:1.9;margin:0}
+.j-rewards{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:7px 0 2px;font-size:9px}
+.j-rewards span{background:#ffffff10;border:1px solid #ffffff1c;border-radius:999px;padding:2px 8px;color:#cfc9e4}
+.j-options{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.j-opt{justify-content:flex-start;text-align:right;font-size:11px;padding:10px 12px}
+.j-event-out{margin-top:9px;padding:9px 11px;border-radius:12px;background:#8fe2b014;border:1px solid #8fe2b033;font-size:11px;color:#d8f5e6;line-height:1.9}
+.j-codex-list{display:grid;gap:6px;margin:8px 0}
+.j-codex-item{padding:8px 10px;border-radius:11px;background:#ffffff07;border:1px solid #ffffff14}
+.j-codex-item b{font-size:10.5px;color:var(--accent2,#f3c979)}
+.j-codex-item p{margin:2px 0 0;font-size:9.5px;line-height:1.9;color:#a9a3c0}
+.j-codex-item.locked{opacity:.55}
+.story-card{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 190px;gap:12px;margin:14px 0 16px;padding:16px 18px;border-radius:22px;overflow:hidden;
+  border:1px solid #c5a2ff33;background:linear-gradient(135deg,#221a3d 0%,#141a2e 55%,#101425 100%);box-shadow:0 22px 48px -28px #c5a2ff55}
+.story-card-glow{position:absolute;inset:-40% -10% auto auto;width:280px;height:280px;background:radial-gradient(circle,#c5a2ff55,transparent 68%);filter:blur(6px);z-index:-1}
+.story-eyebrow{font-size:9px;letter-spacing:.12em;color:#c5a2ff}
+.story-card h2{margin:4px 0 6px;font-size:19px;color:#fff}
+.story-card p{margin:0 0 9px;font-size:10.5px;line-height:1.95;color:#bdb6d4;max-width:46ch}
+.story-card-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.story-card-meta span{font-size:8.5px;padding:2px 8px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff1c;color:#cfc9e4}
+.btn-story{background:linear-gradient(140deg,#c5a2ff,#7a5fc4);color:#fff;border:none;box-shadow:0 10px 26px -12px #c5a2ff;font-weight:700}
+.btn-story b{font-weight:400}
+.story-card-art{position:relative;min-height:130px}
+.sc-moon{position:absolute;right:14px;top:6px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7dc,#f0d9a2);box-shadow:0 0 28px #f3c97966}
+.sc-hill{position:absolute;left:-10px;right:-10px;bottom:0;height:58px;background:linear-gradient(180deg,#1c1633,#0e0b1c);border-radius:50% 50% 0 0/60% 60% 0 0}
+.sc-hero{position:absolute;left:50%;bottom:16px;width:16px;height:34px;transform:translateX(-50%);background:linear-gradient(180deg,#dcc9ff,#7a5fc4);border-radius:6px 6px 3px 3px;box-shadow:0 0 16px #c5a2ff88}
+.sc-hero:before{content:'';position:absolute;top:-9px;left:3px;width:10px;height:10px;border-radius:50%;background:#f2cdae}
+.sc-hero:after{content:'';position:absolute;left:13px;top:6px;width:3px;height:20px;background:#e8eefc;border-radius:2px}
+.sc-spark{position:absolute;left:16px;top:12px;color:#fff3b8;font-size:11px;opacity:.8}
+.sc-spark.b{left:auto;right:8px;bottom:44px;top:auto;color:#8fe2b0;font-size:9px}
+@media (max-width:760px){
+  .story-card{grid-template-columns:minmax(0,1fr) 82px;padding:13px 14px;gap:8px}
+  .story-card-art{min-height:104px}
+  .story-card h2{font-size:16.5px}
+  .story-card p{font-size:10px;line-height:1.85}
+  .sc-moon{width:30px;height:30px;right:4px;top:2px}
+  .sc-hero{width:12px;height:26px;bottom:14px}
+  .sc-hill{height:44px}
+  .mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .j-stage{max-height:26vh}
+  .j-portrait{width:52px;height:52px;flex-basis:52px;border-radius:14px}
+  .j-line{font-size:11.5px;line-height:1.95}
+  .j-panel{padding:11px 12px}
+  .j-cmd{font-size:10.5px;padding:10px 4px}
+  .journey-page{padding-bottom:82px}
+}
+@media (max-height:700px){
+  .j-stage{max-height:22vh}
+  .j-panel{padding:9px 11px}
+}
+</style>
 </head>
 <body>
 <div class="fx-ambient"></div><div class="fx-stars"></div><div class="fx-vignette"></div>
@@ -1561,12 +1789,12 @@ function completeGameCore(id,outcome,detail){const g=getGame(id);if(g.recorded)r
 function outcomeText(g){const multi=g.id==='ludo'||g.id==='hokm';if(g.outcome==='win')return multi?'پیروزی! این میز را بردی.':'پیروزی! نُوا را شکست دادی.';if(multi)return g.outcome==='draw'?'مساوی شد؛ میز را نصف کردید.':'این میز به رقیب رسید؛ دوباره امتحان کن.';if(g.outcome==='draw')return'مساوی؛ هیچ‌کدام کم نیاوردید.';return'این دور را نُوا برد؛ یک دور دیگر؟'}
 function stageResultPanel(id,g){const won=g.outcome==='win',cls=won?'result-win':g.outcome==='draw'?'result-draw':'result-loss';return `<section class="result-box ${cls} stage-result-box" role="status"><span class="result-orb">${won?gi('trophy'):g.outcome==='draw'?gi('scales'):gi('moon')}</span><div><span class="eyebrow">${won?'مرحله پاک شد':'پایان مرحله'} · مرحلهٔ ${fmt(g.stageNo||data.stage.number)}</span><h2>${won?'پیروزی؛ راه باز شد!':g.outcome==='draw'?'این مرحله مساوی شد.':'این مرحله هنوز باقی است.'}</h2><p>${esc(g.detail||'')}</p><strong class="result-points">${won?'+۸ سکهٔ مسیر':'بدون پاداش؛ برد لازم است'}</strong><p class="muted">موجودی مسیر: ${fmt(data.stage.coins)} سکه · بردهای مرحله‌ای: ${fmt(data.stage.wins)}</p></div><div class="button-row result-actions">${won?`<button class="btn btn-primary" data-action="continue-stage">مرحلهٔ بعد ←</button>`:`<button class="btn btn-primary" data-action="retry-stage">تلاش دوباره</button>`}<button class="btn btn-quiet" data-action="go-stage">دیدن مسیر</button></div></section>`}
 function resultPanel(id,g){if(g.mode==='stage')return stageResultPanel(id,g);const label=g.outcome==='win'?'پیروزی':'نتیجهٔ دور',cls=g.outcome==='win'?'result-win':g.outcome==='draw'?'result-draw':'result-loss';return `<section class="result-box ${cls}" role="status"><span class="result-orb">${g.outcome==='win'?gi('trophy'):g.outcome==='draw'?gi('scales'):gi('moon')}</span><div><span class="eyebrow">${label} · ${esc(g.ownerName)}</span><h2>${esc(outcomeText(g))}</h2><p>${esc(g.detail||'')}</p><strong class="result-points">${g.points===3?'+۳':g.points===1?'+۱':'۰'} امتیاز این گوشی</strong></div>${chainStore().on?`<div class="chain-card"><span class="chain-glyph">✦</span><div class="chain-copy"><strong>زنجیرهٔ شانسیِ ادامه‌دار</strong><p>${fmt(chainStore().count)} بازی پشتِ‌هم · ${fmt(chainStore().wins)} برد · رکورد ${fmt(chainStore().best)}</p></div><span class="chain-spark">✧</span></div>`:''}<div class="result-stats"><span><b>${fmt(gfSafe(()=>data.stats[data.myPlayer].wins,0))}</b>برد</span><span><b>${fmt(gfSafe(()=>data.stats[data.myPlayer].draws,0))}</b>مساوی</span><span><b>${fmt(gfSafe(()=>data.stats[data.myPlayer].losses,0))}</b>باخت</span><span><b>${fmt(gfSafe(()=>data.stage.coins,0))}</b>سکه</span></div><div class="button-row result-actions">${chainStore().on?`<button class="btn btn-primary" data-action="chain-next">بازیِ شانسیِ بعدی ←</button><button class="btn btn-quiet" data-action="restart-game" data-game="${esc(id)}">همین بازی دوباره</button><button class="btn btn-quiet" data-action="go-scores">امتیازها</button>`:`<button class="btn btn-primary" data-action="restart-game" data-game="${esc(id)}">${meta(id).icon} دور تازه</button><button class="btn btn-quiet" data-action="chain-next">بازیِ شانسیِ بعدی ←</button><button class="btn btn-quiet" data-action="go-scores">دیدن امتیازها</button>`}</div><div class="result-next"><span class="eyebrow">بعدی را امتحان کن</span><div class="result-next-row">${GAMES.filter(x=>x.id!==id).sort(()=>Math.random()-.5).slice(0,3).map(x=>`<button class="next-chip" data-action="open-game" data-game="${x.id}">${x.icon}<span>${esc(x.title)}</span></button>`).join('')}</div></div></section>`}
-function navigate(next,id,fromHistory=false){if(next!=='game'&&typeof chainStore==='function')chainEnd();if(!['home','games','scores','settings','game','stage'].includes(next))next='home';if(next==='game'&&!GAMES.some(g=>g.id===id))next='games';if(next==='stage'&&id&&!STAGE_ORDER.includes(id))id=null;modal=null;page=next;runMode=next==='stage'?'stage':'duel';gameId=next==='game'||next==='stage'&&id?id:null;const hash='#'+next+(gameId?'/'+gameId:'');if(!fromHistory)try{if(location.hash!==hash)history.pushState(null,'',hash)}catch(_){}render();window.scrollTo({top:0,left:0,behavior:'auto'});const main=$('#main-content');if(main)main.focus({preventScroll:true})}
-function parseRoute(){const p=location.hash.slice(1).split('/');if(p[0]==='game'&&GAMES.some(g=>g.id===p[1]))return{page:'game',id:p[1]};if(p[0]==='stage'&&(!p[1]||STAGE_ORDER.includes(p[1])))return{page:'stage',id:p[1]||null};if(['home','games','scores','settings'].includes(p[0]))return{page:p[0]};return null}
+function navigate(next,id,fromHistory=false){if(next!=='game'&&typeof chainStore==='function')chainEnd();if(!['home','games','scores','settings','game','stage','journey'].includes(next))next='home';if(next==='game'&&!GAMES.some(g=>g.id===id))next='games';if(next==='stage'&&id&&!STAGE_ORDER.includes(id))id=null;modal=null;page=next;runMode=next==='stage'?'stage':'duel';gameId=next==='game'||next==='stage'&&id?id:null;const hash='#'+next+(gameId?'/'+gameId:'');if(!fromHistory)try{if(location.hash!==hash)history.pushState(null,'',hash)}catch(_){}render();window.scrollTo({top:0,left:0,behavior:'auto'});const main=$('#main-content');if(main)main.focus({preventScroll:true})}
+function parseRoute(){const p=location.hash.slice(1).split('/');if(p[0]==='game'&&GAMES.some(g=>g.id===p[1]))return{page:'game',id:p[1]};if(p[0]==='stage'&&(!p[1]||STAGE_ORDER.includes(p[1])))return{page:'stage',id:p[1]||null};if(['home','games','scores','settings','journey'].includes(p[0]))return{page:p[0]};return null}
 function applyRoute(){const r=parseRoute();if(r&&(page!==r.page||gameId!==(r.id||null))){page=r.page;runMode=r.page==='stage'?'stage':'duel';gameId=r.id||null;modal=null;render()}}
 window.addEventListener('popstate',applyRoute);window.addEventListener('hashchange',applyRoute);
-const ICON={home:'⌂',games:'✧',stage:gi('compass'),scores:gi('trophy'),settings:gi('gear')};
-const NAV=[['home','خانه'],['games','بازی‌ها'],['stage','مسیر'],['scores','امتیازها'],['settings','تنظیمات']];
+const ICON={home:'⌂',games:'✧',journey:'✦',stage:gi('compass'),scores:gi('trophy'),settings:gi('gear')};
+const NAV=[['home','خانه'],['games','بازی‌ها'],['journey','سفر'],['stage','مسیر'],['scores','امتیازها'],['settings','تنظیمات']];
 function header(){return `<header class="topbar"><button class="brand" data-action="go-home" aria-label="رفتن به خانه"><span class="brand-mark">✦<i class="brand-ring"></i></span><span class="brand-copy"><strong>${nameHTML(0)} <i>×</i> ${nameHTML(1)}</strong><small>REALM OF AHR &amp; MAHSA</small></span></button><nav class="desktop-nav" aria-label="منوی اصلی">${NAV.map(([id,label])=>`<button class="nav-link ${page===id||(page==='game'&&id==='games')?'active':''}" data-action="go-${id}" ${page===id?'aria-current="page"':''}><span aria-hidden="true">${ICON[id]}</span>${label}</button>`).join('')}</nav><div class="top-actions"><span class="offline-pill"><i></i>بات آفلاین</span><button class="owner-switch" data-action="go-settings" aria-label="تنظیمات؛ پروفایل ${esc(player(data.myPlayer))}">${playerAvatar(data.myPlayer,'owner-avatar')}<span class="owner-copy"><b>${nameHTML(data.myPlayer)}</b><small>سطح ${fmt(levelInfo().level)} · ${fmt(gfSafe(()=>data.stage.coins,0))} سکه</small></span><span class="owner-level">${fmt(levelInfo().level)}</span><span class="owner-chevron">⌄</span></button></div></header>`}
 function mobileNav(){return `<nav class="mobile-nav" aria-label="پیمایش موبایل">${NAV.map(([id,label])=>`<button class="nav-item ${page===id||(page==='game'&&id==='games')?'active':''}" data-action="go-${id}" ${page===id?'aria-current="page"':''}><span aria-hidden="true">${ICON[id]}</span><small>${label}</small></button>`).join('')}</nav>`}
 function warningHTML(){return storageState==='ready'?'':`<div class="storage-warning" role="status">${gi('warn')} ذخیره‌سازی این مرورگر در دسترس نیست؛ امتیازها فقط تا وقتی صفحه باز است باقی می‌مانند.</div>`}
@@ -1587,6 +1815,44 @@ function stageGamePage(id){const g=ensureStageGame(id);if(!g)return stagePathPag
 function scoresPage(){const owner=data.myPlayer,other=1-owner,valid=data.comparison&&data.comparison.owner===owner&&data.comparison.localScore===data.scores[owner];const cmp=valid?`<div class="comparison-result ${data.comparison.result==='tie'?'is-tie':''}" role="status"><strong>${data.comparison.result==='tie'?'امتیازها مساوی‌اند':data.comparison.result==='local'?''+esc(player(owner))+' با مجموع بالاتر برنده است':''+esc(player(other))+' با مجموع بالاتر برنده است'}</strong><p>مجموع این گوشی: ${fmt(data.scores[owner])} · عددی که دستی وارد شد: ${fmt(data.comparison.otherScore)}. این مقایسه محلی است.</p></div>`:'';const history=data.history.slice(0,60);return `<main id="main-content" class="main-content scores-page" tabindex="-1"><span class="eyebrow">دفترچهٔ محلیِ نبردها</span><h1>امتیازها و تاریخچه</h1><p class="muted">هر گوشی جداگانه بردها را می‌شمارد. برد ۳ · مساوی ۱ · باخت ۰. هیچ عددی خودکار از گوشی دیگر دریافت نمی‌شود.</p><div class="scoreboard-grid">${scoreCard(0)}${scoreCard(1)}</div><section class="panel compare-panel"><div class="compare-emblem">${gi('scales')}</div><div class="compare-copy"><span class="eyebrow">مقایسهٔ نهاییِ دستی</span><h2>برندهٔ کل را پیدا کن</h2><p class="muted">مجموع نهایی ${esc(player(other))} را از گوشی خودش بخوان و اینجا وارد کن. امتیاز ${esc(player(owner))} از همین گوشی خوانده می‌شود.</p></div><div class="compare-form"><label for="other-final-score">امتیاز نهایی ${esc(player(other))}</label><div class="compare-input-row"><input class="input" id="other-final-score" type="number" inputmode="numeric" min="0" max="10000000" value="${valid?esc(data.comparison.otherScore):''}" placeholder="مثلاً ۱۲" aria-label="امتیاز نهایی ${esc(player(other))}"><button class="btn btn-primary" data-action="compare-final">مقایسه</button></div></div><p class="compare-fineprint">${gi('lock')} این عدد فقط برای مقایسه است؛ به دفتر امتیاز محلی اضافه یا با گوشی دیگر همگام نمی‌شود.</p>${cmp}</section><div class="section-head"><div><span class="eyebrow">ثبت‌های این دستگاه</span><h2>تاریخچهٔ بازی‌ها</h2></div><span class="tag">${fmt(data.history.length)} نتیجه</span></div><div class="history-list">${history.length?history.map(h=>`<article class="history-row">${playerAvatar(Number.isInteger(h.player)?h.player:0,'history-avatar')}<span class="history-icon">${meta(h.game).icon}</span><div><strong>${esc(h.title||meta(h.game).title)} · ${esc(h.playerName||player(h.player||0))}</strong><small>${esc(h.outcome==='win'?'برد مقابل نُوا':h.outcome==='draw'?'مساوی با نُوا':'باخت مقابل نُوا')} · ${esc(h.detail||'')} · ${new Date(h.time||Date.now()).toLocaleDateString('fa-IR')}</small></div><span class="history-points ${h.points===3?'positive':h.points===1?'neutral':''}">${h.points===3?'+۳':h.points===1?'+۱':'۰'}</span></article>`).join(''):'<div class="empty-state">هنوز نتیجه‌ای ثبت نشده؛ یک بازی با نُوا شروع کن </div>'}</div><div class="button-row"><button class="btn btn-warn" data-action="reset-scores">پاک‌کردن دفتر محلی…</button><button class="btn btn-quiet" data-action="go-games">شروع یک بازی</button></div></main>`}
 
 
+
+/* ---------------- installable web app (v3.7) ---------------- */
+let deferredInstall=null;
+function pwaStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}}
+function pwaIsHttp(){try{return location.protocol==='http:'||location.protocol==='https:'}catch(_){return false}}
+function pwaInstall(){
+  if(deferredInstall){
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(()=>{deferredInstall=null;render()}).catch(()=>{});
+    return;
+  }
+  showToast('در کروم منوی ⋮ ← «Install app» و در آیفون دکمهٔ Share ← «Add to Home Screen».');
+}
+function installBanner(){
+  if(!pwaIsHttp()||pwaStandalone())return '';
+  if(!deferredInstall)return '';
+  return `<button class="install-fab" data-action="pwa-install">${gi('phone')}<span>نصب اپ</span></button>`;
+}
+function installCard(){
+  if(pwaStandalone())return `<section class="panel install-panel is-installed"><div class="section-head"><div><span class="eyebrow">نصب شد</span><h2>اپ روی گوشی نصب است</h2></div><span class="tag">standalone</span></div><p class="muted">بازی از آیکن گوشی و بدون نوار مرورگر باز می‌شود و کامل آفلاین کار می‌کند.</p></section>`;
+  return `<section class="panel install-panel"><div class="section-head"><div><span class="eyebrow">اپلیکیشن تحت وب</span><h2>بازی را روی گوشی نصب کن</h2></div><span class="tag">${deferredInstall?'آمادهٔ نصب':'راهنمای دستی'}</span></div>
+    <p class="muted">نصب فقط وقتی کار می‌کند که صفحه از یک آدرس https (مثل GitHub Pages) باز شده باشد، نه از فایل داخل گوشی و نه از مرورگرِ داخل برنامه‌ها.</p>
+    <div class="install-steps">
+      <div class="install-step"><b>اندروید · کروم</b><span>منوی ⋮ بالا ← «Install app» یا «نصب برنامه». اگر نبود: منوی ⋮ ← «Add to Home screen».</span></div>
+      <div class="install-step"><b>آیفون · سفاری</b><span>دکمهٔ Share (مربع با فلش) ← «Add to Home Screen» سپس Add. سفاری گزینهٔ Install جدا ندارد؛ همین کار نصب است.</span></div>
+      <div class="install-step"><b>چرا فقط Add shortcut می‌بینی؟</b><span>یعنی مرورگر نتوانسته اپ را کامل تشخیص بدهد؛ معمولاً چون صفحه از لینکِ داخل تلگرام/اینستاگرام یا از فایل باز شده. آدرس را در کروم/سفاری خودش باز کن.</span></div>
+    </div>
+    ${deferredInstall?`<button class="btn btn-primary install-cta" data-action="pwa-install">${gi('phone')} نصب روی همین گوشی</button>`:''}</section>`;
+}
+if(typeof window!=='undefined'&&typeof window.addEventListener==='function'){
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;try{render()}catch(_){}});
+  window.addEventListener('appinstalled',()=>{deferredInstall=null;try{render();showToast('اپ نصب شد؛ از آیکن گوشی بازش کن.')}catch(_){}});
+  try{
+    if(typeof navigator!=='undefined'&&navigator&&'serviceWorker' in navigator&&(location.protocol==='http:'||location.protocol==='https:')){
+      window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+    }
+  }catch(_){}
+}
 /* ---------------- per-avatar colour themes (v3.6) ---------------- */
 const AVATAR_THEMES={
  'moon-guardian':{a:'#b06cf0',b:'#dcc9ff',hue:0,glow:'#b06cf0'},
@@ -1667,13 +1933,25 @@ function avatarModal(){
 function avatarChooserOld(i){const selected=data.avatars[i];return `<section class="avatar-player"><div class="avatar-player-head">${playerAvatar(i,'avatar-current')}<div><span class="eyebrow">پروفایل ${i===0?'اول':'دوم'}</span><strong>${nameHTML(i)}</strong><small>یک همراهِ افسانه‌ای انتخاب کن</small></div></div><div class="avatar-choice-grid" role="group" aria-label="شخصیت‌های آماده برای ${esc(player(i))}">${PLAYER_AVATARS.map(a=>`<button type="button" class="avatar-choice ${selected===a.id?'is-selected':''}" data-action="select-avatar" data-player="${i}" data-avatar-id="${a.id}" aria-pressed="${selected===a.id}" title="${esc(a.name)}">${avatarMarkup(a.id,'choice-avatar')}<span class="avatar-choice-name">${esc(a.name)}</span></button>`).join('')}</div></section>`}
 function novaLevelCard(level){const f=NOVA_FORMS[level],selected=data.botLevel===level;return `<button type="button" class="nova-level-card ${selected?'is-selected':''}" data-action="set-level" data-level="${level}" aria-pressed="${selected}"><span class="nova-level-label">${LEVELS[level].icon} ${esc(LEVELS[level].label)}</span>${novaAvatar(level,'card')}<strong>${esc(f.name)}</strong><small>${esc(f.detail)}</small><span class="nova-level-choice">${selected?gi('check')+' چهرهٔ فعال':'انتخاب این چهره'}</span></button>`}
 function novaLoreSection(){return `<section class="panel nova-lore" aria-labelledby="nova-lore-title"><div class="nova-lore-heading"><div><span class="eyebrow">${gi('scroll')} افسانهٔ میدان</span><h2 id="nova-lore-title">نُوا کیست؟</h2></div><span class="lore-seal" aria-hidden="true">✦</span></div><p class="nova-lore-intro">می‌گویند در شبِ نخست، ستاره‌ای میان ماه و خورشید شکافت و نُوا از نورش زاده شد؛ نگهبانِ میدان، نه برای خاموش‌کردن قهرمانان، که برای محک‌زدن آن‌ها. هرچه بازیکنان دلیرتر شدند، نُوا چهره‌ای نیرومندتر پوشید. پس سه چهره‌اش سه درجه از چالش‌اند؛ هر بازی هم این نیرو را با قانون‌های خودش به میدان می‌آورد.</p><div class="nova-lore-grid">${Object.keys(LEVELS).map(level=>{const f=NOVA_FORMS[level],selected=data.botLevel===level;return `<article class="nova-lore-card lore-${level} ${selected?'is-selected':''}"><div class="nova-lore-art">${novaAvatar(level,'lore')}</div><div class="nova-lore-copy"><span class="nova-lore-level">${LEVELS[level].icon} ${esc(LEVELS[level].label)}</span><h3>${esc(f.name)}</h3><p>${esc(f.lore)}</p></div><button type="button" class="lore-level-select" data-action="set-level" data-level="${level}" aria-pressed="${selected}">${selected?'درجهٔ فعال':'انتخاب این چهره'}</button></article>`}).join('')}</div></section>`}
-function settingsPage(){return `<main id="main-content" class="main-content settings-page" tabindex="-1"><span class="eyebrow">هویت، دشواری و حریم خصوصی</span><h1>تنظیمات میدان</h1><div class="two-col"><section class="panel"><h2>نام بازیکنان</h2><div class="field"><label for="p0">بازیکن اول</label><input class="input" id="p0" data-player="0" maxlength="24" value="${esc(player(0))}" autocomplete="off"></div><div class="field"><label for="p1">بازیکن دوم</label><input class="input" id="p1" data-player="1" maxlength="24" value="${esc(player(1))}" autocomplete="off"></div><div class="field"><label for="my-player">این گوشی متعلق به</label><select class="select" id="my-player">${[0,1].map(i=>`<option value="${i}" ${data.myPlayer===i?'selected':''}>${esc(player(i))} هستم</option>`).join('')}</select></div><p class="muted">نام، پروفایل و صاحب گوشی فقط در همین دستگاه ذخیره می‌شوند.</p></section><section class="panel"><h2>قواعد امتیاز</h2><div class="point-row"><b>۳</b><span>بردِ بازیکن مقابل نُوا</span></div><div class="point-row"><b>۱</b><span>مساوی</span></div><div class="point-row"><b>۰</b><span>باخت</span></div><p class="muted">امتیاز به بازیکنی می‌رسد که صاحب این گوشی است. نتایجِ برد و باخت هر دو در تاریخچه می‌مانند.</p><div class="note-box">${gi('phone')} هر نفر روی گوشی خودش بازی می‌کند. برای برندهٔ نهایی، دو مجموع را دستی مقایسه کنید؛ این اپ سرور، تماس، همگام‌سازی یا انتقال امتیاز ندارد.</div></section></div><section class="panel avatar-settings"><div class="section-head"><div><span class="eyebrow">گالری همراهان</span><h2>کارتِ همراهت را انتخاب کن</h2></div><span class="tag">${PLAYER_AVATARS.length} شخصیت · سطح ${fmt(levelInfo().level)}</span></div><div class="gallery-level"><div><b>سطح ${fmt(levelInfo().level)}</b><small>${fmt(levelInfo().into)} از ${fmt(levelInfo().need)} تجربه تا سطح بعد</small></div>${levelBar()}</div><p class="muted">هر همراه یک قدرتِ اختصاصی دارد که با هر مسابقهٔ تمام‌شده شارژ می‌شود. همراهان تازه با بالا رفتنِ سطح باز می‌شوند.</p><div class="avatar-player-grid">${avatarChooser(0)}${avatarChooser(1)}</div></section><section class="panel nova-level-settings"><div class="section-head"><div><span class="eyebrow">سه درجه، سه چهره</span><h2>کدام نُوا روبه‌رویت باشد؟</h2></div><span class="tag">${esc(gameLevelName())}</span></div><p class="muted">هر سطح هم ظاهر و حالت چهرهٔ ویژه دارد، هم سبکِ بازیِ متفاوت.</p><div class="nova-level-grid">${Object.keys(LEVELS).map(novaLevelCard).join('')}</div></section><section class="panel sfx-settings"><div class="section-head"><div><span class="eyebrow">حسِ میدان</span><h2>صدا و لرزش</h2></div><span class="tag">${sfxOn()?'صدا روشن':'صدا خاموش'}</span></div>
+function settingsPage(){return `<main id="main-content" class="main-content settings-page" tabindex="-1"><span class="eyebrow">هویت، دشواری و حریم خصوصی</span><h1>تنظیمات میدان</h1><div class="two-col"><section class="panel"><h2>نام بازیکنان</h2><div class="field"><label for="p0">بازیکن اول</label><input class="input" id="p0" data-player="0" maxlength="24" value="${esc(player(0))}" autocomplete="off"></div><div class="field"><label for="p1">بازیکن دوم</label><input class="input" id="p1" data-player="1" maxlength="24" value="${esc(player(1))}" autocomplete="off"></div><div class="field"><label for="my-player">این گوشی متعلق به</label><select class="select" id="my-player">${[0,1].map(i=>`<option value="${i}" ${data.myPlayer===i?'selected':''}>${esc(player(i))} هستم</option>`).join('')}</select></div><p class="muted">نام، پروفایل و صاحب گوشی فقط در همین دستگاه ذخیره می‌شوند.</p></section><section class="panel"><h2>قواعد امتیاز</h2><div class="point-row"><b>۳</b><span>بردِ بازیکن مقابل نُوا</span></div><div class="point-row"><b>۱</b><span>مساوی</span></div><div class="point-row"><b>۰</b><span>باخت</span></div><p class="muted">امتیاز به بازیکنی می‌رسد که صاحب این گوشی است. نتایجِ برد و باخت هر دو در تاریخچه می‌مانند.</p><div class="note-box">${gi('phone')} هر نفر روی گوشی خودش بازی می‌کند. برای برندهٔ نهایی، دو مجموع را دستی مقایسه کنید؛ این اپ سرور، تماس، همگام‌سازی یا انتقال امتیاز ندارد.</div></section></div><section class="panel avatar-settings"><div class="section-head"><div><span class="eyebrow">گالری همراهان</span><h2>کارتِ همراهت را انتخاب کن</h2></div><span class="tag">${PLAYER_AVATARS.length} شخصیت · سطح ${fmt(levelInfo().level)}</span></div><div class="gallery-level"><div><b>سطح ${fmt(levelInfo().level)}</b><small>${fmt(levelInfo().into)} از ${fmt(levelInfo().need)} تجربه تا سطح بعد</small></div>${levelBar()}</div><p class="muted">هر همراه یک قدرتِ اختصاصی دارد که با هر مسابقهٔ تمام‌شده شارژ می‌شود. همراهان تازه با بالا رفتنِ سطح باز می‌شوند.</p><div class="avatar-player-grid">${avatarChooser(0)}${avatarChooser(1)}</div></section><section class="panel nova-level-settings"><div class="section-head"><div><span class="eyebrow">سه درجه، سه چهره</span><h2>کدام نُوا روبه‌رویت باشد؟</h2></div><span class="tag">${esc(gameLevelName())}</span></div><p class="muted">هر سطح هم ظاهر و حالت چهرهٔ ویژه دارد، هم سبکِ بازیِ متفاوت.</p><div class="nova-level-grid">${Object.keys(LEVELS).map(novaLevelCard).join('')}</div></section>${installCard()}<section class="panel sfx-settings"><div class="section-head"><div><span class="eyebrow">حسِ میدان</span><h2>صدا و لرزش</h2></div><span class="tag">${sfxOn()?'صدا روشن':'صدا خاموش'}</span></div>
 <p class="muted">صداها در همین مرورگر ساخته می‌شوند؛ هیچ فایل صوتی بیرونی لازم نیست. روی آیفون لرزش در دسترس نیست و فقط صدا کار می‌کند.</p>
 <div class="sfx-rows"><button class="sfx-toggle ${sfxOn()?'on':''}" data-action="toggle-sfx"><span class="sfx-ic">${gi('bolt')}</span><span><b>صداهای بازی</b><small>تاس، کارت، برد و باخت</small></span><i class="sfx-switch"></i></button>
 <button class="sfx-toggle ${hapticsOn()?'on':''}" data-action="toggle-haptics"><span class="sfx-ic">${gi('phone')}</span><span><b>لرزش کوتاه</b><small>روی اندروید و مرورگرهای سازگار</small></span><i class="sfx-switch"></i></button></div></section><section class="panel privacy-panel"><h2>آفلاین و خصوصی</h2><p class="muted">تمام بات‌ها، کلمه‌ها، رمزها، چهره‌های نُوا و پروفایل‌های آماده در همین فایل هستند. نام‌ها، آواتارها، سطح بات، امتیازها و تاریخچه فقط در حافظهٔ محلی همین مرورگر ذخیره می‌شوند. به فونت، تصویر، کتابخانه یا سرویس بیرونی نیازی نیست. پاک‌کردن داده‌های مرورگر ممکن است دفتر امتیاز را حذف کند؛ نتیجهٔ مهم را جداگانه یادداشت کنید.</p></section></main>`}
 function modalHTML(){if(modal!=='reset')return'';return `<div class="modal-backdrop" data-action="close-modal"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><span class="eyebrow">پاک‌سازی محلی</span><h2 id="dialog-title">دفتر امتیاز پاک شود؟</h2><p class="muted">مجموع‌ها، آمار و تاریخچهٔ همین گوشی حذف می‌شوند. نام‌ها و تنظیم دشواری باقی می‌مانند.</p><div class="modal-actions"><button class="btn btn-quiet" data-action="close-modal">انصراف</button><button class="btn btn-warn" data-action="confirm-reset">بله، پاک شود</button></div></section></div>`}
-function shell(content){return `<a class="skip-link" href="#main-content">رفتن به محتوای صفحه</a><div class="app-shell">${header()}${warningHTML()}${content}<footer class="safe-footer"><span>یک میدان، دو قهرمان، بیست بازیِ آفلاین · نسخهٔ ۳٫۶</span><b>LOCAL SCORES · NO SERVER · NO SYNC</b><small class="app-version" id="app-version">v3.6 · 2026-12</small></footer></div>${mobileNav()}${modalHTML()}${guideHTML()}`}
-function renderCore(){clearInterval(clockTimer);document.body.classList.toggle('modal-open',!!modal);let content=page==='home'?homePage():page==='games'?gamesPage():page==='scores'?scoresPage():page==='settings'?settingsPage():page==='game'?gamePage(gameId):page==='stage'?(gameId?stageGamePage(gameId):stagePathPage()):homePage();root.innerHTML=shell(content);if(isOpen('mathbot'))startClock();if(modal){const d=$('.modal-card');if(d)d.querySelector('[data-action="close-modal"]')?.focus({preventScroll:true})}}
+
+function journeyPage(){
+  const av=avatarInfo((data.avatars||[])[data.myPlayer]);
+  return `<main id="main-content" class="main-content journey-page" tabindex="-1">
+    <div class="j-stage">
+      <canvas id="j-canvas" width="320" height="180" aria-label="دنیای داستانی؛ نمای پیکسلی"></canvas>
+      <div class="j-top"><button class="j-exit" data-action="j-exit" aria-label="خروج از سفر">✕</button>
+        <span class="j-top-title"><small>سفرِ ماه‌وخورشید</small><strong>${esc(av.name)}</strong></span>
+        <button class="j-avbtn" data-action="go-settings" aria-label="پروفایل">${playerAvatar(data.myPlayer,'j-top-avatar')}</button></div>
+      <div class="j-hud" id="j-hud"></div>
+    </div>
+    <section class="j-panel" id="j-ui" aria-live="polite"></section></main>`}
+function shell(content){return `<a class="skip-link" href="#main-content">رفتن به محتوای صفحه</a><div class="app-shell">${header()}${warningHTML()}${content}<footer class="safe-footer"><span>یک میدان، دو قهرمان، بیست بازی و یک سفرِ داستانی · نسخهٔ ۴٫۰</span><b>LOCAL SCORES · NO SERVER · NO SYNC</b><small class="app-version" id="app-version">v4.0 · 2026-12</small></footer></div>${installBanner()}${mobileNav()}${modalHTML()}${guideHTML()}`}
+function renderCore(){clearInterval(clockTimer);document.body.classList.toggle('modal-open',!!modal);let content=page==='journey'?journeyPage():page==='home'?homePage():page==='games'?gamesPage():page==='scores'?scoresPage():page==='settings'?settingsPage():page==='game'?gamePage(gameId):page==='stage'?(gameId?stageGamePage(gameId):stagePathPage()):homePage();root.innerHTML=shell(content);if(isOpen('mathbot'))startClock();if(modal){const d=$('.modal-card');if(d)d.querySelector('[data-action="close-modal"]')?.focus({preventScroll:true})}}
 function gameHead(id){const m=meta(id),g=getGame(id),locked=g.phase!=='ready',level=locked?(g.level||data.botLevel):data.botLevel,stageMode=page==='stage';return `<div class="game-head"><button class="btn btn-quiet game-back" data-action="${stageMode?'go-stage':'go-games'}" aria-label="${stageMode?'بازگشت به مسیر مرحله‌ای':'بازگشت به بازی‌ها'}">←<small>${stageMode?'مسیر':'بازی‌ها'}</small></button><div class="game-head-main"><span class="eyebrow">${stageMode?'مسیر مرحله‌ای · مرحلهٔ '+fmt(g.stageNo||data.stage.number):esc(m.cat)+' · نبرد با باتِ آفلاین'}</span><h1>${m.icon} ${esc(m.title)}</h1><p class="muted">${esc(m.desc)}</p></div><div class="game-head-side">${levelChip()}<span class="player-pill">${playerAvatar(data.myPlayer,'game-owner-avatar')}<span class="player-pill-copy"><small>تو</small><b>${nameHTML(data.myPlayer)}</b></span></span><span class="bot-pill">${novaAvatar(level,'tiny')}<span>نُوا · رقیب</span></span>${stageMode?'':`<label class="level-control"><span>دشواری</span><select class="select" id="game-level" ${locked?'disabled':''}>${Object.entries(LEVELS).map(([id,l])=>`<option value="${id}" ${level===id?'selected':''}>${l.label}</option>`).join('')}</select></label>`}</div></div>`}
 function duelStage(active,level){const f=NOVA_FORMS[level]||NOVA_FORMS.competitive,mode=active.phase==='ready'?'ready':active.phase==='done'?'done':'playing',outcome=active.outcome||'',caption=mode==='ready'?'دو همراه، یک میدان؛ آماده‌ای قصهٔ این دور را بسازی؟':mode==='done'?(outcome==='win'?'با شجاعت از آزمونِ نُوا گذشتی.':outcome==='draw'?'نیروها برابر شدند؛ میدان هنوز پر از رمز است.':'این بار نُوا دستِ بالا را داشت؛ افسانه با یک دور تمام نمی‌شود.'):'نگاه‌تان به یک میدان است؛ جرقه‌ها به‌زودی سرنوشت را روشن می‌کنند.';return `<section class="duel-stage duel-${mode} ${outcome?'outcome-'+outcome:''}" aria-label="رویارویی ${esc(active.ownerName||player(active.owner))} با نُوا"><span class="duel-star duel-star-a" aria-hidden="true">✦</span><span class="duel-star duel-star-b" aria-hidden="true">✧</span><div class="duel-contender duel-player"><span class="duel-role">قهرمانِ این دستگاه</span><div class="duel-portrait">${playerAvatar(active.owner,'duel-avatar')}<span class="portrait-glint" aria-hidden="true">✦</span></div><strong>${nameHTML(active.owner)}</strong><small>${esc(avatarInfo((data.avatars||[])[active.owner]).name)}</small></div><div class="duel-versus"><span class="versus-line"></span><span class="versus-rune" aria-hidden="true">✧</span><b>در برابر</b><span class="versus-mark">VS</span><span class="versus-rune" aria-hidden="true">✦</span><span class="versus-line"></span></div><div class="duel-contender duel-nova"><span class="duel-role">نگهبانِ میدان</span><div class="duel-portrait">${novaAvatar(level,'duel')}<span class="portrait-glint" aria-hidden="true">✦</span></div><strong>نُوا</strong><small>${esc(f.name)} · ${esc(LEVELS[level].label)}</small></div><p class="duel-caption">${esc(caption)}</p></section>`}
 function gameShell(id,stage,tips){const active=getGame(id),level=active.phase==='ready'?data.botLevel:(active.level||data.botLevel),levelInfo=LEVELS[level]||LEVELS.competitive,objective=GAME_OBJECTIVES[id]||meta(id).desc,mode=active.mode==='stage'?'مأموریتِ مرحله‌ای':'دوئلِ آفلاین';const hud=`<section class="encounter-hud" aria-label="وضعیت میدان"><div class="encounter-hud-brand"><span class="encounter-hud-sigil">${meta(id).icon}</span><span><small>${esc(mode)}</small><strong>${esc(meta(id).title)}</strong></span></div><div class="encounter-hud-objective"><small>هدفِ این نبرد</small><strong>${esc(objective)}</strong></div><div class="encounter-hud-progress"><small>پیشرفت</small><strong>${esc(gameHudProgress(id,active))}</strong></div><span class="encounter-hud-level">${levelInfo.icon} ${esc(levelInfo.label)}</span></section>`;return `${gameHead(id)}${duelStage(active,level)}${hud}${versusStrip(id,active)}<div class="game-layout"><div class="play-area">${turnBanner(id,active)}${stage}</div><aside class="side-area"><section class="panel bot-panel">${novaAvatar(level,'panel')}<span class="eyebrow">رقیبِ این میدان</span><h2>نُوا</h2><strong class="nova-form-name">${esc(NOVA_FORMS[level].name)}</strong><span class="tag">${LEVELS[level].icon} ${LEVELS[level].label}</span><p class="muted">نُوا داخل همین فایل اجرا می‌شود؛ اتصال اینترنت یا بازیکن دوم لازم نیست.</p></section><section class="panel tip-panel"><span class="eyebrow">راهنمای کوتاه</span>${tips}</section><section class="panel streak-panel"><span>${gi('trophy')}</span><div><small>دفتر همین گوشی</small><strong>${fmt(data.scores[data.myPlayer])} امتیاز</strong></div></section></aside></div>`}
@@ -2144,7 +2422,7 @@ function randomGame(){
 }
 function chainBadge(){const c=chainStore();if(!c.on)return '';return `<span class="chain-badge" title="زنجیرهٔ بازی‌های شانسی">✦ زنجیره: ${fmt(c.count)} · برد ${fmt(c.wins)}</span>`}
 
-function handleClick(e){const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;if(b.disabled)return;if(a!=='random-game'){sfx('tap');haptic(8)}switch(a){case'go-home':navigate('home');break;case'go-games':gamesCategory='همه';navigate('games');break;case'go-stage':navigate('stage');break;case'go-scores':navigate('scores');break;case'go-settings':navigate('settings');break;case'open-game':navigate('game',b.dataset.game);break;case'random-game':randomGame();break;case'toggle-sfx':data.sfx=!(data.sfx!==false);save();render();sfx('tap');break;case'toggle-haptics':data.haptics=!(data.haptics!==false);save();render();haptic(20);break;case'avatar-card':avatarPreview={player:Number(b.dataset.player)||0,id:b.dataset.avatarId};render();break;case'avatar-close':avatarPreview=null;render();break;case'avatar-pick':{const p=avatarPreview;if(p&&!avatarLocked(p.id)){data.avatars[p.player]=p.id;avatarPreview=null;save();render();sfx('charge');showToast('همراهِ تازه انتخاب شد.')}else showToast('این همراه هنوز قفل است؛ با بازی‌کردن سطح بگیر.');break}case'ludo-seats':data.ludoHumans=clamp(Number(b.dataset.h)||1,1,4);save();render();break;case'ludo-roll':ludoRoll(gameId);break;case'ludo-token':ludoMove(gameId,Number(b.dataset.t));break;case'hokm-choose':hokmChooseTrump(gameId,b.dataset.suit);break;case'hokm-play':hokmPlay(gameId,Number(b.dataset.card));break;case'hokm-next':hokmNextRound(gameId);break;case'chain-next':randomGame();break;case'choose-category':gamesCategory=b.dataset.category;navigate('games');break;case'filter-games':gamesCategory=b.dataset.category;render();break;case'continue-stage':openCurrentStage();break;case'retry-stage':openCurrentStage(true);break;case'start-stage-game':runMode='stage';startGame(b.dataset.game);break;case'buy-stage-hint':buyStageHint();break;case'toggle-guide':guideOpen=!guideOpen;render();if(guideOpen)$('#guide-question')?.focus({preventScroll:true});break;case'close-guide':guideOpen=false;render();break;case'ask-guide':askGuide();break;case'ask-guide-prompt':askGuide(b.dataset.question);break;case'select-avatar':{const i=Number(b.dataset.player),a=PLAYER_AVATARS.find(x=>x.id===b.dataset.avatarId);if((i===0||i===1)&&a){data.avatars[i]=a.id;save();showToast(a.name+' برای '+player(i)+' انتخاب شد.');render()}break}case'set-level':if(Object.prototype.hasOwnProperty.call(LEVELS,b.dataset.level)){data.botLevel=b.dataset.level;if(page==='game'&&getGame(gameId).phase==='ready')getGame(gameId).level=data.botLevel;save();showToast('نُوا حالا در چهرهٔ «'+NOVA_FORMS[data.botLevel].name+'» ظاهر می‌شود.');render()}break;case'start-game':startGame(b.dataset.game);break;case'restart-game':restartGame(b.dataset.game);break;case'move-ttt':moveTTT(Number(b.dataset.cell));break;case'move-c4':moveC4(Number(b.dataset.col));break;case'take-nim':takeNim(Number(b.dataset.count));break;case'answer-twenty':answerTwenty(b.dataset.answer);break;case'answer-guess':answerTwentyGuess(b.dataset.answer);break;case'submit-mastermind':submitMastermind();break;case'submit-wordle':submitWordle();break;case'submit-number':submitNumber();break;case'memory-card':memoryClick(Number(b.dataset.card));break;case'choose-rps':rpsRound(b.dataset.move);break;case'hit-blackjack':hitBlackjack();break;case'stand-blackjack':standBlackjack();break;case'submit-math':submitMath();break;case'reaction-hit':reactionHit();break;case'sequence-answer':sequenceAnswer(b.dataset.value);break;case'next-sequence':nextSequenceRound();break;case'submit-anagram':submitAnagram();break;case'next-anagram':nextAnagramRound();break;case'maze-step':mazeMove(b.dataset.direction);break;case'dice-roll':diceRoll();break;case'dice-bank':diceBank();break;case'riddle-answer':answerRiddle(Number(b.dataset.index));break;case'next-riddle':nextRiddleRound();break;case'oddone-answer':answerOddone(Number(b.dataset.index));break;case'next-oddone':nextOddoneRound();break;case'compare-final':compareFinal();break;case'reset-scores':modal='reset';render();break;case'confirm-reset':resetScores();break;case'close-modal':if(e.target===b||b.classList.contains('btn')){modal=null;render()}break;}}
+function handleClick(e){const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;if(b.disabled)return;if(a&&a.slice(0,2)==='j-'){if(window.__NOVA_JOURNEY__)window.__NOVA_JOURNEY__.act(a.slice(2),b.dataset);return}if(a!=='random-game'){sfx('tap');haptic(8)}switch(a){case'go-journey':navigate('journey');break;case'go-home':navigate('home');break;case'go-games':gamesCategory='همه';navigate('games');break;case'go-stage':navigate('stage');break;case'go-scores':navigate('scores');break;case'go-settings':navigate('settings');break;case'open-game':navigate('game',b.dataset.game);break;case'random-game':randomGame();break;case'toggle-sfx':data.sfx=!(data.sfx!==false);save();render();sfx('tap');break;case'toggle-haptics':data.haptics=!(data.haptics!==false);save();render();haptic(20);break;case'pwa-install':pwaInstall();break;case'avatar-card':avatarPreview={player:Number(b.dataset.player)||0,id:b.dataset.avatarId};render();break;case'avatar-close':avatarPreview=null;render();break;case'avatar-pick':{const p=avatarPreview;if(p&&!avatarLocked(p.id)){data.avatars[p.player]=p.id;avatarPreview=null;save();render();sfx('charge');showToast('همراهِ تازه انتخاب شد.')}else showToast('این همراه هنوز قفل است؛ با بازی‌کردن سطح بگیر.');break}case'ludo-seats':data.ludoHumans=clamp(Number(b.dataset.h)||1,1,4);save();render();break;case'ludo-roll':ludoRoll(gameId);break;case'ludo-token':ludoMove(gameId,Number(b.dataset.t));break;case'hokm-choose':hokmChooseTrump(gameId,b.dataset.suit);break;case'hokm-play':hokmPlay(gameId,Number(b.dataset.card));break;case'hokm-next':hokmNextRound(gameId);break;case'chain-next':randomGame();break;case'choose-category':gamesCategory=b.dataset.category;navigate('games');break;case'filter-games':gamesCategory=b.dataset.category;render();break;case'continue-stage':openCurrentStage();break;case'retry-stage':openCurrentStage(true);break;case'start-stage-game':runMode='stage';startGame(b.dataset.game);break;case'buy-stage-hint':buyStageHint();break;case'toggle-guide':guideOpen=!guideOpen;render();if(guideOpen)$('#guide-question')?.focus({preventScroll:true});break;case'close-guide':guideOpen=false;render();break;case'ask-guide':askGuide();break;case'ask-guide-prompt':askGuide(b.dataset.question);break;case'select-avatar':{const i=Number(b.dataset.player),a=PLAYER_AVATARS.find(x=>x.id===b.dataset.avatarId);if((i===0||i===1)&&a){data.avatars[i]=a.id;save();showToast(a.name+' برای '+player(i)+' انتخاب شد.');render()}break}case'set-level':if(Object.prototype.hasOwnProperty.call(LEVELS,b.dataset.level)){data.botLevel=b.dataset.level;if(page==='game'&&getGame(gameId).phase==='ready')getGame(gameId).level=data.botLevel;save();showToast('نُوا حالا در چهرهٔ «'+NOVA_FORMS[data.botLevel].name+'» ظاهر می‌شود.');render()}break;case'start-game':startGame(b.dataset.game);break;case'restart-game':restartGame(b.dataset.game);break;case'move-ttt':moveTTT(Number(b.dataset.cell));break;case'move-c4':moveC4(Number(b.dataset.col));break;case'take-nim':takeNim(Number(b.dataset.count));break;case'answer-twenty':answerTwenty(b.dataset.answer);break;case'answer-guess':answerTwentyGuess(b.dataset.answer);break;case'submit-mastermind':submitMastermind();break;case'submit-wordle':submitWordle();break;case'submit-number':submitNumber();break;case'memory-card':memoryClick(Number(b.dataset.card));break;case'choose-rps':rpsRound(b.dataset.move);break;case'hit-blackjack':hitBlackjack();break;case'stand-blackjack':standBlackjack();break;case'submit-math':submitMath();break;case'reaction-hit':reactionHit();break;case'sequence-answer':sequenceAnswer(b.dataset.value);break;case'next-sequence':nextSequenceRound();break;case'submit-anagram':submitAnagram();break;case'next-anagram':nextAnagramRound();break;case'maze-step':mazeMove(b.dataset.direction);break;case'dice-roll':diceRoll();break;case'dice-bank':diceBank();break;case'riddle-answer':answerRiddle(Number(b.dataset.index));break;case'next-riddle':nextRiddleRound();break;case'oddone-answer':answerOddone(Number(b.dataset.index));break;case'next-oddone':nextOddoneRound();break;case'compare-final':compareFinal();break;case'reset-scores':modal='reset';render();break;case'confirm-reset':resetScores();break;case'close-modal':if(e.target===b||b.classList.contains('btn')){modal=null;render()}break;}}
 root.addEventListener('click',handleClick);
 root.addEventListener('change',e=>{const el=e.target;if(el.id==='my-player'){data.myPlayer=el.value==='1'?1:0;data.comparison=null;guideMessages=[];save();render();return}if(el.id==='bot-level'||el.id==='game-level'){data.botLevel=Object.prototype.hasOwnProperty.call(LEVELS,el.value)?el.value:'competitive';if(el.id==='game-level'&&page==='game'&&getGame(gameId).phase==='ready')getGame(gameId).level=data.botLevel;save();render();return}if(el.dataset.player!==undefined){const i=Number(el.dataset.player);data.players[i]=String(el.value||('بازیکن '+(i+1))).trim().slice(0,24)||('بازیکن '+(i+1));save();render()}});
 root.addEventListener('input',e=>{const el=e.target;if(el.dataset.player!==undefined){const i=Number(el.dataset.player);data.players[i]=String(el.value||'').trim().slice(0,24);saveSoon()}});
@@ -2251,15 +2529,45 @@ function showVerdict(outcome,title,sub){if(outcome==='win'){sfx('win');haptic([1
 function gfSpark(x,y,count=9,icons=['✦','✧','✶']){if(!document.body)return;if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<count;i++){const s=document.createElement('span');s.className='gf-spark';s.textContent=icons[i%icons.length];if(s.style&&typeof s.style.setProperty==='function'){s.style.left=(x-6)+'px';s.style.top=(y-6)+'px';s.style.setProperty('--dx',(Math.random()*150-75).toFixed(0)+'px');s.style.setProperty('--dy',(-40-Math.random()*90).toFixed(0)+'px');s.style.animationDelay=(i*22)+'ms'}document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 function gfShake(){document.body.classList.add('is-shaking');setTimeout(()=>document.body.classList.remove('is-shaking'),470)}
 function gfVerdict(outcome,extra={}){if(!document.body)return;const info=GF_VERDICT[outcome]||GF_VERDICT.draw;const card=document.createElement('div');card.className='gf-verdict '+outcome;card.innerHTML=`<div class="gf-verdict-card"><span class="gf-verdict-icon">${info.icon}</span><strong class="gf-verdict-title">${info.title}</strong><span class="gf-verdict-sub">${esc(extra.sub||info.sub)}</span>${extra.coins?`<span class="gf-verdict-coins">${gi('coin')} ${esc(extra.coins)}</span>`:''}</div>`;document.body.appendChild(card);gfSpark(window.innerWidth/2,window.innerHeight/2.4,outcome==='win'?18:10,outcome==='win'?['✦','✧',gi('trophy'),'✶']:['✦','✧']);if(outcome==='loss')gfShake();if(typeof navigator!=='undefined'&&navigator&&navigator.vibrate)gfSafe(()=>navigator.vibrate(outcome==='win'?[18,40,22]:14));setTimeout(()=>{card.style.transition='opacity .32s';card.style.opacity='0';setTimeout(()=>card.remove(),340)},outcome==='win'?1750:1350)}
-function missionBoard(){const p=stagePlan(),progress=Math.round(p.position/STAGE_ORDER.length*100),owner=data.myPlayer,wins=gfSafe(()=>data.stats[owner].wins,0),played=gfSafe(()=>data.stats[owner].played,0);return `<section class="mission-board" aria-labelledby="mission-board-title"><div class="mission-board-head"><div><span class="eyebrow">تختهٔ مأموریت‌های امروز</span><h2 id="mission-board-title">قدم بعدی‌ات چیست؟</h2></div><button class="btn btn-cyan btn-small" data-action="go-stage">مسیر بی‌پایان ←</button></div><div class="mission-grid"><button class="mission-tile" data-action="continue-stage"><span class="mt-icon">${gi('compass')}</span><strong>مرحلهٔ ${fmt(p.number)}</strong><small>${esc(meta(p.id).title)} · ${esc(LEVELS[p.level].label)}</small><span class="mt-meter"><i style="width:${progress}%"></i></span></button><button class="mission-tile gold" data-action="go-games"><span class="mt-icon">${gi('coin')}</span><strong>${fmt(data.stage.coins)} سکه</strong><small>بردِ مرحله ۸ سکه، سرنخ ویژه ۴ سکه می‌گیرد.</small></button><button class="mission-tile" data-action="go-scores"><span class="mt-icon">${gi('trophy')}</span><strong>${fmt(wins)} برد</strong><small>${fmt(played)} رقابت در دفتر همین گوشی</small></button></div></section>`}
+function missionBoard(){const p=stagePlan(),progress=Math.round(p.position/STAGE_ORDER.length*100),owner=data.myPlayer,wins=gfSafe(()=>data.stats[owner].wins,0),played=gfSafe(()=>data.stats[owner].played,0);return `<section class="story-card" aria-labelledby="story-card-title">
+  <div class="story-card-glow" aria-hidden="true"></div>
+  <div class="story-card-body">
+    <span class="story-eyebrow">✧ حالت تازه · دنیای داستانی</span>
+    <h2 id="story-card-title">سفرِ ماه‌وخورشید</h2>
+    <p>سه منطقه، سه چراغ، یک پادشاهِ غبار. با آواتار خودت وارد دنیای پیکسلی شو، با نُوا جلو برو و باس‌های چندفازی را بشکن.</p>
+    <div class="story-card-meta"><span>نبرد نوبتی</span><span>داستانِ ادامه‌دار</span><span>کاملاً آفلاین</span></div>
+    <button class="btn btn-story" data-action="go-journey">وارد سفر شو <b>←</b></button>
+  </div>
+  <div class="story-card-art" aria-hidden="true">
+    <span class="sc-moon"></span><span class="sc-hill"></span><span class="sc-hero"></span><span class="sc-spark">✦</span><span class="sc-spark b">✧</span>
+  </div>
+</section>
+<section class="mission-board" aria-labelledby="mission-board-title"><div class="mission-board-head"><div><span class="eyebrow">تختهٔ مأموریت‌های امروز</span><h2 id="mission-board-title">قدم بعدی‌ات چیست؟</h2></div><button class="btn btn-cyan btn-small" data-action="go-stage">مسیر بی‌پایان ←</button></div><div class="mission-grid"><button class="mission-tile" data-action="continue-stage"><span class="mt-icon">${gi('compass')}</span><strong>مرحلهٔ ${fmt(p.number)}</strong><small>${esc(meta(p.id).title)} · ${esc(LEVELS[p.level].label)}</small><span class="mt-meter"><i style="width:${progress}%"></i></span></button><button class="mission-tile gold" data-action="go-games"><span class="mt-icon">${gi('coin')}</span><strong>${fmt(data.stage.coins)} سکه</strong><small>بردِ مرحله ۸ سکه، سرنخ ویژه ۴ سکه می‌گیرد.</small></button><button class="mission-tile" data-action="go-scores"><span class="mt-icon">${gi('trophy')}</span><strong>${fmt(wins)} برد</strong><small>${fmt(played)} رقابت در دفتر همین گوشی</small></button></div></section>`}
 
 function completeGame(id,outcome,detail){completeGameCore(id,outcome,detail);const g=getGame(id);if(g&&g.mode==='stage'&&page==='stage'){gfVerdict(outcome,{sub:outcome==='win'?'مرحله را پشت سر گذاشتی و مسیر یک پله جلو رفت؛ حالا مرحلهٔ بعد باز است.':undefined,coins:outcome==='win'?'+۸ سکهٔ مسیر':null})}else if(page==='game'){gfVerdict(outcome)}}
 function render(){renderCore();try{document.querySelectorAll('body>.av-modal').forEach(n=>n.remove())}catch(_){}if(typeof avatarPreview!=='undefined'&&avatarPreview){document.body.insertAdjacentHTML('beforeend',avatarModal())}document.body.classList.toggle('in-battle',page==='game'&&!!gameId&&getGame(gameId).phase!=='ready');document.body.classList.toggle('is-ready',page==='game'&&!!gameId&&getGame(gameId).phase==='ready');document.body.classList.toggle('on-play-screen',page==='game'||!!document.querySelector('.stage-game-page'))
-applyAvatarTheme();if(typeof window!=='undefined'&&window.dispatchEvent)window.dispatchEvent(new Event('nova-power'));dropBootNote()}
+document.body.classList.toggle('on-journey',page==='journey')
+applyAvatarTheme();if(typeof window!=='undefined'&&window.dispatchEvent)window.dispatchEvent(new Event('nova-power'));dropBootNote();try{if(typeof window!=='undefined'&&window.dispatchEvent)window.dispatchEvent(new Event('nova-render'))}catch(_){}}
 if(typeof document!=='undefined'&&document&&typeof document.addEventListener==='function')document.addEventListener('click',e=>{if(e.target.closest('#app'))return;if(!e.target.closest('.av-modal'))return;handleClick(e)});
 root.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;if(!GF_MOVE_ACTIONS.has(b.dataset.action))return;gfSpark(e.clientX,e.clientY,b.dataset.action==='reaction-hit'?14:8)});
 
 const route=parseRoute();if(route){page=route.page;runMode=route.page==='stage'?'stage':'duel';gameId=route.id||null}else try{history.replaceState(null,'','#home')}catch(_){}
+
+if(typeof window!=='undefined'){window.__NOVA_HOOK__={
+  avatar:()=>(data.avatars||[])[data.myPlayer],
+  novaForm:()=>data.botLevel||'competitive',
+  level:()=>levelInfo().level,
+  me:()=>player(data.myPlayer),
+  avatarName:()=>avatarInfo((data.avatars||[])[data.myPlayer]).name,
+  heroSvg:()=>playerAvatar(data.myPlayer,'j-av'),
+  avatarSvg:(id)=>{const a=PLAYER_AVATARS.find(x=>x.id===id)||PLAYER_AVATARS[0];return a.svg;},
+  avatarSvgAll:()=>PLAYER_AVATARS.map(a=>a.svg),
+  novaSvg:()=>novaAvatar(data.botLevel||'competitive','j-nv'),
+  grantXp:(n)=>{data.xp=clamp((Number(data.xp)||0)+Math.max(0,Math.trunc(Number(n)||0)),0,10000000);save();},
+  grantCoins:(n)=>{data.stage.coins=clamp((Number(data.stage.coins)||0)+Math.max(0,Math.trunc(Number(n)||0)),0,10000000);save();},
+  sfxOn:()=>data.sfx!==false,
+  nav:(p)=>{navigate(p)}
+};}
 if(typeof window!=='undefined'){window.__NOVA_PROFILE__={info:()=>levelInfo(),setXp:(v)=>{data.xp=Math.max(0,Number(v)||0);save();render()}};}
 if(typeof window!=='undefined'){window.__NOVA_HOKM__={play:hokmPlay,trump:hokmChooseTrump,state:(id)=>JSON.parse(JSON.stringify(getGame(id).hokm)),legal:(id)=>hokmLegal(getGame(id).hokm,getGame(id).hokm.turn)};}
 if(typeof window!=='undefined'){window.__NOVA_LUDO__={roll:ludoRoll,move:ludoMove,legal:(id)=>ludoLegal(getGame(id).ludo,getGame(id).ludo.turn,getGame(id).ludo.dice),state:(id)=>JSON.parse(JSON.stringify(getGame(id).ludo))};}
@@ -2346,6 +2654,1814 @@ render();
   var host=document.getElementById('app');
   if(host) new MutationObserver(function(){paint();}).observe(host,{childList:true,subtree:true});
 })();
+</script>
+
+<script id="v40journey">
+/* ============================================================
+   سفرِ ماه‌وخورشید — حالت داستانی v4.0
+   دنیای دو‌بعدی پیکسلی + نبرد نوبتی + باس‌های چندفازی
+   آفلاین کامل: نه تصویر بیرونی، نه کتابخانه، نه شبکه.
+   ============================================================ */
+(function () {
+  'use strict';
+  if (window.__NOVA_JOURNEY__ && window.__NOVA_JOURNEY__._ready) return;
+
+  /* ---------- 0. پایه ---------- */
+  const JKEY = 'ahr-mahsa-journey-v1';
+  const W = 320, H = 180;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rnd = (n) => Math.floor(Math.random() * n);
+  const pick = (a) => a[rnd(a.length)];
+  const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const HOOK = () => (window.__NOVA_HOOK__ || {});
+  const call = (n, d, ...a) => { try { const f = HOOK()[n]; return f ? f.apply(null, a) : d; } catch (_) { return d; } };
+  const avatarId = () => call('avatar', 'moon-guardian');
+  const novaFormId = () => call('novaForm', 'competitive');
+  const heroName = () => call('me', 'تو');
+
+  /* ---------- 1. آواتارها و قدرت‌ها ---------- */
+  const AV = {
+    'moon-guardian': { short: 'نگهبان ماه', el: 'moon', body: 'knight', power: { name: 'سپرِ ماه', kind: 'shield', val: 24, text: 'سپر ۲۴ جانی و برگشت ۲۵٪ آسیب برای یک نوبت.' } },
+    'sun-sorceress': { short: 'جادوگر خورشید', el: 'sun', body: 'mage', power: { name: 'شعاعِ خورشید', kind: 'burst', val: 22, text: 'شعاعی که به همهٔ دشمنان آسیب می‌زند.' } },
+    'star-knight': { short: 'شوالیهٔ ستاره', el: 'star', body: 'knight', power: { name: 'ضربهٔ ستاره', kind: 'strike', val: 2.5, text: 'یک ضربهٔ سنگین با ۲٫۵ برابر قدرت.' } },
+    'dawn-fox': { short: 'روباهِ سپیده', el: 'ember', body: 'beast', power: { name: 'چابکیِ سپیده', kind: 'haste', val: 1, text: 'یک نوبت اضافه و گریز از ضربهٔ بعدی.' } },
+    'moon-cat': { short: 'گربهٔ ماه', el: 'moon', body: 'beast', power: { name: 'خرخرِ آرام', kind: 'heal', val: 28, text: 'زخم خودت و نُوا را می‌بندد.' } },
+    'ruby-dragon': { short: 'اژدهای یاقوت', el: 'ember', body: 'knight', power: { name: 'نفسِ یاقوت', kind: 'burn', val: 15, text: 'همه را می‌سوزاند؛ سه نوبت آسیب آتش.' } },
+    'gold-phoenix': { short: 'ققنوسِ زرین', el: 'sun', body: 'mage', power: { name: 'بالِ زرین', kind: 'renew', val: 36, text: 'زخم را می‌بندد و یک بار از افتادن برمی‌گردد.' } },
+    'crystal-sprite': { short: 'پریِ کریستال', el: 'star', body: 'mage', power: { name: 'کندوی کریستال', kind: 'freeze', val: 1, text: 'دشمن را دو نوبت در کریستال حبس می‌کند.' } }
+  };
+  const avOf = (id) => AV[id] || AV['moon-guardian'];
+  const EL_FA = { sun: 'خورشید', moon: 'ماه', star: 'ستاره', ember: 'اخگر' };
+  const EL_COL = { sun: '#f3c979', moon: '#c5a2ff', star: '#83e5dd', ember: '#ff8e7a' };
+
+  /* ---------- 2. دشمنان ---------- */
+  const FOES = {
+    dust: { name: 'غبارِ سرگردان', sprite: 'dust', hp: 26, atk: 7, el: 'moon', line: 'گردبادی از خاطره‌های فراموش‌شده.' },
+    shade: { name: 'سایهٔ پنهان', sprite: 'shade', hp: 32, atk: 8, el: 'star', line: 'سایه‌ای که فقط وقتی پلک می‌زنی حرکت می‌کند.' },
+    moss: { name: 'خزه‌ساعت', sprite: 'moss', hp: 40, atk: 8, el: 'ember', line: 'ساعتی که به‌جای تیک‌تاک برگ می‌رویاند.' },
+    worm: { name: 'کرمِ شب‌تاب', sprite: 'worm', hp: 26, atk: 9, el: 'sun', line: 'نورکی که راه را گم کرده و می‌ترسد.' },
+    rust: { name: 'زنگارِ دروازه‌بان', sprite: 'rust', hp: 58, atk: 11, el: 'star', mini: true, line: 'کلیدی بی‌قفل، دروازه‌ای بی‌دیوار.' },
+    bell: { name: 'مادرِ زنگ‌ها', sprite: 'bell', hp: 72, atk: 11, el: 'ember', mini: true, line: 'هر زنگش یک سال از کسی می‌گیرد.' },
+    king: { name: 'پادشاهِ غبار', sprite: 'king', hp: 104, atk: 10, el: 'moon', boss: true, line: 'تاجی از دوازده ساعتِ دزدیده‌شده.' }
+  };
+
+  /* ---------- 3. یادگارها ---------- */
+  const RELICS = [
+    { id: 'mirror', name: 'آینهٔ کوچک', glyph: '◇', text: 'هر نبرد با یک شارژ آواتار شروع می‌شود.' },
+    { id: 'ruby', name: 'مهرهٔ یاقوت', glyph: '◆', text: 'آسیب حمله‌ات ۱۵٪ بیشتر می‌شود.' },
+    { id: 'feather', name: 'پرِ ققنوس', glyph: '❧', text: 'یک بار در هر نبرد با ۲۵ جان برمی‌خیزی.' },
+    { id: 'bell', name: 'زنگِ نقره‌ای', glyph: '☾', text: 'اولین ضربهٔ هر نبرد تعادل دشمن را می‌شکند.' },
+    { id: 'lantern', name: 'فانوسِ کوچک', glyph: '✦', text: 'جان بیشینه‌ات ۱۲ بیشتر می‌شود.' },
+    { id: 'coin', name: 'سکهٔ کهنه', glyph: '◎', text: 'هر نوبت ۲ جان تازه می‌گیری.' },
+    { id: 'stick', name: 'شمشیرِ چوبی', glyph: '†', text: 'ضربهٔ نُوا ۵ قوی‌تر می‌شود.' },
+    { id: 'key', name: 'کلیدِ شکسته', glyph: '⚿', text: 'یک بار در هر نبرد، قدرت آواتار بی‌شارژ می‌شود.' }
+  ];
+  const relicById = (id) => RELICS.find((r) => r.id === id) || null;
+
+  /* ---------- 4. موج‌های غبار ---------- */
+  const MODS = {
+    mist: { name: 'مهِ غبار', text: '۲۰٪ ضربه‌ها خطا می‌روند — ولی ضربهٔ سالم ۲۵٪ بیشتر می‌زند.', col: '#9aa7c7' },
+    slow: { name: 'ساعتِ کند', text: 'شارژ آواتار هر دو نوبت بالا می‌رود — ولی جان دشمن کمتر است.', col: '#83e5dd' },
+    mirror: { name: 'آینهٔ شکسته', text: '۱۵٪ آسیب به خودت برمی‌گردد — ولی هر برگشت یک شارژ می‌دهد.', col: '#c5a2ff' },
+    slip: { name: 'لغزشِ زمان', text: 'دشمن گاهی دو بار می‌زند — ولی نوبت‌های تو گاهی پشت‌سرهم می‌شوند.', col: '#f3c979' },
+    frost: { name: 'سرمای ماه', text: 'هر ضربه یک لایه سرما می‌گذارد که آسیب را کم می‌کند.', col: '#a9d8ff' },
+    echo: { name: 'پژواکِ نُوا', text: 'نُوا هر نوبت یک جرقهٔ اضافه می‌زند.', col: '#8fe2b0' }
+  };
+
+  /* ---------- 5. مناطق ---------- */
+  const ZONES = [
+    {
+      id: 'village', name: 'دهکدهٔ چراغ‌های خاموش', sub: 'جایی که شب طولانی شد',
+      sky: ['#151129', '#332247', '#6b3f57'], hill: '#241b3a', ground: '#171129', accent: '#f3c979',
+      foes: ['dust', 'shade'], mini: 'rust', lamp: '#f3c979',
+      intro: 'در دهکده هر خانه یک چراغ داشت و هر چراغ یک قصه. غبار آمد و قصه‌ها را با خودش برد.'
+    },
+    {
+      id: 'forest', name: 'جنگلِ ساعت‌های خواب', sub: 'تیک‌تاکی که خفه شد',
+      sky: ['#081c26', '#123c46', '#2c6b63'], hill: '#102a2c', ground: '#08181b', accent: '#83e5dd',
+      foes: ['moss', 'worm'], mini: 'bell', lamp: '#83e5dd',
+      intro: 'درخت‌ها جای عقربه‌ها را گرفتند؛ هر شاخه یک ساعتِ خواب‌رفته است.'
+    },
+    {
+      id: 'tower', name: 'برجِ ماه', sub: 'آخرین پله تا ساعت',
+      sky: ['#0e0a22', '#201648', '#41286f'], hill: '#1a1440', ground: '#0b0819', accent: '#c5a2ff',
+      foes: ['shade', 'dust'], mini: 'king', lamp: '#e9dcff',
+      intro: 'برج پله ندارد؛ فقط کسی بالا می‌رود که نامش را به یاد داشته باشد.'
+    }
+  ];
+
+  /* ---------- 6. روایت ---------- */
+  const NARR = {
+    prologue: [
+      { who: 'راوی', text: 'در میدانِ ماه‌وخورشید، روزها را «ساعتِ ماه» روشن می‌کرد: دوازده ساعت، دوازده چراغ.' },
+      { who: 'راوی', text: 'یک شب پادشاهِ غبار آمد و ساعت‌ها را از جایشان کند. صبح نیامد و کسی یادش نماند چطور بازی کند.' },
+      { who: 'nova', text: 'تو آخرین چراغِ روشنی. اسمت را به من بگو تا راه برگشت را پیدا کنیم.' },
+      { who: 'hero', text: '{intro}' },
+      { who: 'nova', text: 'سه چراغ مانده: دهکده، جنگل، برج. هر کدام را روشن کنی، یک ساعت برمی‌گردد.' },
+      { who: 'nova', text: 'من همراهم؛ هرچه بالاتر بروی، من هم شکلِ تازه‌ای می‌گیرم.' }
+    ],
+    intro: {
+      'moon-guardian': 'شب مرا بزرگ کرد؛ سپر ماه را برای همین روز نگه داشتم. بیا تا چراغ‌ها را برگردانیم.',
+      'sun-sorceress': 'من شعله را از خورشیدِ یادم‌مانده دارم. اگر لازم شد، آسمان را هم روشن می‌کنم.',
+      'star-knight': 'قسم خورده‌ام به ستاره‌ای که ناپدید شد. تا آن ستاره برنگردد، شمشیرم غلاف نمی‌شود.',
+      'dawn-fox': 'من دزدِ سپیده‌ام؛ از هر کوچه‌ای راه کوتاه‌تری می‌شناسم.',
+      'moon-cat': 'من نه جان ندارم، ولی همین یک جان به درد ماه می‌خورد.',
+      'ruby-dragon': 'در رگ‌هایم یاقوت مذاب است. غبار با آتش می‌ترسد، نه با فریاد.',
+      'gold-phoenix': 'یک بار سوختم و برگشتم؛ این بار برای روشن‌کردن چراغ‌ها برگشتم.',
+      'crystal-sprite': 'دلم کریستال است؛ اگر بشکند، نور از شکافش بیرون می‌زند.'
+    },
+    zoneIn: {
+      village: [{ who: 'nova', text: 'ببین؛ هر پنجره اینجا یک قصه داشت. غبار قصه‌ها را خورد و چراغ‌ها را خاموش کرد.' }, { who: 'hero', text: 'پس با قصه‌ها می‌جنگیم، نه فقط با شمشیر.' }],
+      forest: [{ who: 'nova', text: 'اینجا ساعت‌ها خواب‌اند. اگر بیدارشان کنی، شاید راه برج را نشانت بدهند.' }, { who: 'hero', text: 'یک زنگ، هزار سال. باید حساب‌شده بزنم.' }],
+      tower: [{ who: 'nova', text: 'اینجا بوی غبار تازه است. پادشاه منتظر ماست؛ آماده باش.' }, { who: 'hero', text: 'ساعت را برمی‌گردانم، حتی اگر آخرین کارم باشد.' }]
+    },
+    miniBefore: {
+      rust: [{ who: 'foe', text: 'کلید می‌خواهی؟ کلیدِ من شکسته است. تو هم می‌شکنی.' }],
+      bell: [{ who: 'foe', text: 'هر زنگم یک سال از کسی می‌گیرد. تو چند سال داری، کوچک؟' }],
+      king: [
+        { who: 'foe', text: 'آخرین چراغ هم آمد. اسمت را بگو تا در غبارم گم شود.' },
+        { who: 'hero', text: '{name} — و اسمم را برای تو نگه نمی‌دارم.' },
+        { who: 'nova', text: 'فاز اول را با دفاع رد کن، بعد با هم می‌شکنیمش.' }
+      ]
+    },
+    kingPhase2: [{ who: 'foe', text: 'ساعت‌ها را در تنم فرو کردم؛ حالا خودم زمانم!' }, { who: 'nova', text: 'قلبش باز شد — حالا هر ضربه دو برابر می‌شود!' }],
+    win: [{ who: 'nova', text: 'چراغِ این ناحیه روشن شد. یک ساعت از دوازده برگشت.' }],
+    epilogue: [
+      { who: 'nova', text: 'ساعتِ ماه تیک زد. صبح آمد، ولی فقط برای یک روز.' },
+      { who: 'hero', text: 'یک روز کافی است؛ فردا دوباره می‌جنگیم.' },
+      { who: 'nova', text: 'چرخه دوباره شروع شد. این بار غبار سنگین‌تر است — و ما هم.' }
+    ]
+  };
+
+  /* ---------- 7. یادداشت‌های دفتر قصه ---------- */
+  const CODEX = [
+    { id: 'clock', title: 'ساعتِ ماه', text: 'دوازده چراغ، دوازده ساعت. اگر یکی خاموش بماند، یک ساعت از روز گم می‌شود.' },
+    { id: 'dust', title: 'غبار', text: 'غبار از خاطره‌های فراموش‌شده ساخته می‌شود؛ هرچه بیشتر فراموش کنی، سنگین‌تر می‌شود.' },
+    { id: 'nova', title: 'نُوا', text: 'جرقهٔ آخرین چراغ. شکلش با قهرمان عوض می‌شود، ولی هرگز عقب نمی‌ماند.' },
+    { id: 'lantern', title: 'فانوس‌ها', text: 'فانوس‌ها با قصه روشن می‌مانند؛ به همین دلیل پادشاه اول قصه‌ها را خورد.' },
+    { id: 'tower', title: 'برجِ ماه', text: 'برج پله ندارد. هر طبقه‌اش با یادِ یک نام باز می‌شود.' },
+    { id: 'king', title: 'پادشاهِ غبار', text: 'تاجش از ساعت‌های دزدیده‌شده است؛ تا وقتی ساعت‌ها را پس ندهد، سبک نمی‌شود.' }
+  ];
+
+  /* ---------- 8. گره‌های منطقه ---------- */
+  function zoneNodes(zi, ch) {
+    const z = ZONES[zi];
+    const a = z.foes[ch % 2], b = z.foes[(ch + 1) % 2];
+    return [
+      { kind: 'battle', foes: [a] },
+      { kind: 'event' },
+      { kind: 'battle', foes: [a, b] },
+      { kind: 'rest' },
+      { kind: 'boss', foes: [z.mini] }
+    ];
+  }
+
+  /* ---------- 9. رویدادها ---------- */
+  const EVENTS = [
+    {
+      title: 'فانوسی در خاک', text: 'فانوسی نیمه‌شکسته در خاک افتاده؛ نور کمی در آن مانده.',
+      options: [
+        { label: 'شیشه را پاک کن', run: () => { healHero(18); return 'فانوس جانی تازه داد. (+۱۸ جان)'; } },
+        { label: 'آتشش را یادگاربگیر', run: () => gainRelic() }
+      ]
+    },
+    {
+      title: 'ساعتِ ایستاده', text: 'ساعتی روی دیوار است که عقربه‌اش به عقب می‌چرخد.',
+      options: [
+        { label: 'عقربه را جلو بچرخان', run: () => { healHero(-10); addCharge(2); return 'زمان گازت گرفت (−۱۰ جان) ولی شارژ پر شد.'; } },
+        { label: 'به تیک‌تاک گوش بده', run: () => { learn('clock'); healNova(10); return 'معما حل شد؛ نُوا قوی‌تر شد. (دفتر قصه +۱۰)'; } }
+      ]
+    },
+    {
+      title: 'روباهی که راه می‌داند', text: 'روباهی سپیده‌رنگ میان سنگ‌ها منتظر است.',
+      options: [
+        { label: 'دنبالش برو', run: () => { bonusAtk(2); return 'راه کوتاه‌تر شد و دستت قوی‌تر. (+۲ قدرت)'; } },
+        { label: 'برای او نان بگذار', run: () => { healHero(12); healNova(10); return 'روباه برگشت؛ جانی تازه به هر دو. (+۱۲/+۱۰)'; } }
+      ]
+    },
+    {
+      title: 'چاهِ آرزو', text: 'چاهی که ته‌اش ستاره است، نه آب.',
+      options: [
+        { label: 'یک آرزو بگو', run: () => { healHero(9); return 'آرزو شنیده شد؛ آرام شدی. (+۹ جان)'; } },
+        { label: 'به نُوا بده تا آرزو کند', run: () => { healNova(9); addCharge(1); return 'نُوا بزرگ‌تر شد. (+۹ جان نُوا و یک شارژ)'; } }
+      ]
+    },
+    {
+      title: 'پله‌های بی‌پایان', text: 'راه‌پله‌ای که هر بار یک پله بلندتر می‌شود.',
+      options: [
+        { label: 'بالا برو', run: () => { bonusAtk(1); healNova(6); return 'بالا رفتی؛ نفس‌گیر شد ولی نُوا همراهت آمد.'; } },
+        { label: 'برگرد و استراحت کن', run: () => { healHero(20); return 'استراحت کردی. (+۲۰ جان)'; } }
+      ]
+    }
+  ];
+
+  /* ---------- 10. ذخیره ---------- */
+  function defaults() {
+    return { v: 1, chapter: 1, zone: 0, node: 0, hp: 0, maxHp: 0, novaHp: 0, novaMax: 0, relics: [], codex: [], battles: 0, best: 1, bonusAtk: 0, started: false };
+  }
+  let S = (function () {
+    try {
+      const raw = JSON.parse(localStorage.getItem(JKEY) || 'null');
+      if (!raw || typeof raw !== 'object') return defaults();
+      const d = defaults();
+      ['chapter', 'zone', 'node', 'hp', 'maxHp', 'novaHp', 'novaMax', 'battles', 'best', 'bonusAtk'].forEach((k) => { const n = Math.trunc(Number(raw[k])); if (isFinite(n)) d[k] = k === 'chapter' || k === 'best' ? clamp(n, 1, 999) : clamp(n, 0, 99999); });
+      if (Array.isArray(raw.relics)) d.relics = raw.relics.filter((x) => relicById(x)).slice(0, 8);
+      if (Array.isArray(raw.codex)) d.codex = raw.codex.filter((x) => CODEX.some((c) => c.id === x)).slice(0, 40);
+      d.started = !!raw.started;
+      if (!d.maxHp) d.maxHp = 0;
+      return d;
+    } catch (_) { return defaults(); }
+  })();
+  function saveJ() { try { localStorage.setItem(JKEY, JSON.stringify(S)); } catch (_) {} }
+
+  /* ---------- 11. آمار قهرمان ---------- */
+  function heroStats() {
+    const lvl = call('level', 1);
+    const maxHp = 58 + Math.min(60, (lvl - 1) * 4) + (S.relics.indexOf('lantern') >= 0 ? 12 : 0);
+    const atk = 11 + Math.floor((lvl - 1) * 1.2) + (S.bonusAtk || 0);
+    return { maxHp, atk };
+  }
+  function novaStats() {
+    const maxHp = 34 + Math.min(40, (call('level', 1) - 1) * 2);
+    const atk = 7 + Math.floor((call('level', 1) - 1) * 0.9) + (S.relics.indexOf('stick') >= 0 ? 5 : 0);
+    return { maxHp, atk };
+  }
+
+  /* ============================================================
+     12. موتور پیکسلی
+     ============================================================ */
+  const GY = 126;                        // خط زمین
+  let cv = null, g = null, raf = 0, mounted = false, tPrev = 0, mode = 'map';
+  const FX = [];                         // افکت‌ها
+  const MOTE = [];                       // ذرات پس‌زمینه
+  const SHAKE = { t: 0, m: 0 };
+  const FLASH = { t: 0, col: '#fff' };
+  let actT = 0;                          // زمان بیدل کلی
+
+  function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function mix(a, b, t) {
+    const A = hexToRgb(a), B = hexToRgb(b);
+    return 'rgb(' + Math.round(A[0] + (B[0] - A[0]) * t) + ',' + Math.round(A[1] + (B[1] - A[1]) * t) + ',' + Math.round(A[2] + (B[2] - A[2]) * t) + ')';
+  }
+  function shade(h, amt) { // amt -1..1
+    const A = hexToRgb(h);
+    const f = (c) => clamp(Math.round(amt > 0 ? c + (255 - c) * amt : c * (1 + amt)), 0, 255);
+    return 'rgb(' + f(A[0]) + ',' + f(A[1]) + ',' + f(A[2]) + ')';
+  }
+
+  /* پیکسل پایه */
+  function R(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+  function E(x, y, rx, ry, c) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 6.284); g.fill(); }
+  function TRI(p, c) { g.fillStyle = c; g.beginPath(); g.moveTo(p[0][0], p[0][1]); g.lineTo(p[1][0], p[1][1]); g.lineTo(p[2][0], p[2][1]); g.closePath(); g.fill(); }
+
+  /* فونت پیکسلی ۳×۵ */
+  const FONT = {
+    '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010', '010', '111'],
+    '2': ['111', '001', '111', '100', '111'], '3': ['111', '001', '111', '001', '111'],
+    '4': ['101', '101', '111', '001', '001'], '5': ['111', '100', '111', '001', '111'],
+    '6': ['111', '100', '111', '101', '111'], '7': ['111', '001', '010', '010', '010'],
+    '8': ['111', '101', '111', '101', '111'], '9': ['111', '101', '111', '001', '111'],
+    '+': ['000', '010', '111', '010', '000'], '-': ['000', '000', '111', '000', '000'],
+    '!': ['010', '010', '010', '000', '010'], '/': ['001', '001', '010', '100', '100'],
+    'x': ['000', '101', '010', '101', '000']
+  };
+  function ptext(str, x, y, col, shadow) {
+    const s = String(str).replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+    let cx = x;
+    for (const ch of s) {
+      const gl = FONT[ch];
+      if (gl) {
+        for (let r0 = 0; r0 < 5; r0++) for (let c0 = 0; c0 < 3; c0++) if (gl[r0][c0] === '1') {
+          if (shadow) R(cx + c0, y + r0 + 1, 1, 1, 'rgba(0,0,0,.55)');
+          R(cx + c0, y + r0, 1, 1, col);
+        }
+        cx += 4;
+      } else if (ch === ' ') cx += 3;
+    }
+    return cx - x;
+  }
+
+  /* ---------- آسمان و منظره ---------- */
+  function drawSky(z, t) {
+    const grad = g.createLinearGradient(0, 0, 0, GY + 10);
+    grad.addColorStop(0, z.sky[0]); grad.addColorStop(0.62, z.sky[1]); grad.addColorStop(1, z.sky[2]);
+    g.fillStyle = grad; g.fillRect(0, 0, W, GY + 12);
+    // ستاره‌ها
+    for (let i = 0; i < 46; i++) {
+      const sx = (i * 71) % W, sy = (i * 37) % 78, tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 0.9 + i));
+      R(sx, sy, 1, 1, 'rgba(255,255,255,' + (0.18 + tw * 0.5).toFixed(2) + ')');
+    }
+    // ماه
+    const mx = 264, my = 34;
+    E(mx, my, 15, 15, 'rgba(255,245,220,.12)');
+    E(mx, my, 10, 10, '#f7ecc9');
+    E(mx + 4, my - 3, 9, 9, z.sky[0]);
+    E(mx - 6, my + 6, 2, 2, 'rgba(215,200,170,.6)');
+    E(mx + 2, my + 8, 1.5, 1.5, 'rgba(215,200,170,.5)');
+  }
+
+  function drawHills(z, t, layer) {
+    const base = GY + (layer === 0 ? 6 : 2), amp = layer === 0 ? 16 : 10, sp = layer === 0 ? 0.5 : 0.9;
+    R(0, base, W, H - base, layer === 3 ? z.ground : shade(z.hill, layer === 0 ? -0.45 : -0.2));
+    if (layer === 3) return;
+    g.fillStyle = shade(z.hill, layer === 0 ? -0.3 : -0.05);
+    g.beginPath(); g.moveTo(0, base);
+    for (let x = 0; x <= W; x += 4) {
+      const y = base - (Math.sin((x + t * sp * 8) * 0.019 + layer * 2.1) * amp + amp) - (Math.sin((x + 40) * 0.05 + layer) * 4);
+      g.lineTo(x, y);
+    }
+    g.lineTo(W, base); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+  }
+
+  function drawVillage(z, t) {
+    // ردیف خانه‌های دهکده با پنجره‌های روشن
+    const H0 = [[8, 42, 34], [46, 54, 26], [76, 38, 30], [110, 48, 22], [136, 36, 34], [174, 50, 28]];
+    H0.forEach(([x, w, h], i) => {
+      const base = GY + 2, top = base - h;
+      R(x, top + 8, w, h - 8, shade(z.hill, -0.22));
+      TRI([[x - 4, top + 9], [x + w + 4, top + 9], [x + w / 2, top - 6]], shade(z.hill, -0.05));
+      R(x - 4, top + 8, w + 8, 2, shade(z.hill, 0.05));
+      // پنجره
+      const lit = (i * 7 + Math.floor(t * 0.6)) % 5 !== 0;
+      const wy = top + 14;
+      R(x + w / 2 - 4, wy, 8, 7, lit ? 'rgba(255,214,130,' + (0.55 + 0.35 * Math.abs(Math.sin(t * 1.3 + i))) + ')' : '#171226');
+      R(x + w / 2 - 3, wy + 1, 3, 5, 'rgba(255,246,200,.55)');
+      R(x + w / 2 + 1, wy + 1, 2, 5, 'rgba(255,246,200,.35)');
+      // چراغ کوچک
+      if (i % 2 === 0) {
+        R(x + w + 2, top + 16, 1, 8, '#2a2138');
+        E(x + w + 2.5, top + 15, 2, 2, 'rgba(255,210,120,' + (0.7 + 0.3 * Math.sin(t * 2 + i)) + ')');
+        E(x + w + 2.5, top + 15, 5, 5, 'rgba(255,210,120,.12)');
+      }
+    });
+    // بوته و پرچین
+    for (let i = 0; i < 14; i++) E(10 + i * 24, GY + 3, 8, 3, shade(z.hill, -0.32));
+  }
+
+  function drawForest(z, t) {
+    for (let layer = 0; layer < 2; layer++) {
+      const scale = layer === 0 ? 0.8 : 1;
+      for (let i = 0; i < 8; i++) {
+        const x = 14 + i * 42 + layer * 18 + Math.sin(t * 0.25 + i) * 1.5, h = (34 + ((i * 17) % 26)) * scale;
+        R(x - 2, GY - h + 10, 4, h - 6, shade(z.hill, layer ? -0.28 : -0.12));
+        // شاخه‌ها
+        TRI([[x - 13 * scale, GY - h + 22], [x + 13 * scale, GY - h + 22], [x, GY - h - 4]], shade(z.hill, layer ? -0.18 : 0.02));
+        TRI([[x - 10 * scale, GY - h + 32], [x + 10 * scale, GY - h + 32], [x, GY - h + 12]], shade(z.hill, layer ? -0.3 : -0.08));
+      }
+    }
+    // قارچ‌های نورانی
+    for (let i = 0; i < 5; i++) {
+      const x = 22 + i * 62, y = GY + 4;
+      const pulse = 0.5 + 0.5 * Math.abs(Math.sin(t * 1.6 + i));
+      R(x, y - 5, 2, 5, '#2b4a3f');
+      E(x + 1, y - 6, 4, 2.5, '#7be0c8');
+      E(x + 1, y - 6, 7, 5, 'rgba(123,224,200,' + (0.10 + 0.12 * pulse).toFixed(2) + ')');
+    }
+    // پیچک‌های آویزان
+    for (let i = 0; i < 4; i++) {
+      const x = 40 + i * 74;
+      for (let k = 0; k < 4; k++) R(x + Math.sin(t * 0.8 + k) * 1.5, 6 + k * 7, 1, 6, 'rgba(60,110,90,.5)');
+    }
+  }
+
+  function drawTower(z, t) {
+    // ستون‌های بزرگ
+    [18, W - 30].forEach((x, i) => {
+      R(x, 12, 13, GY - 8, shade(z.hill, -0.3));
+      R(x - 3, 8, 19, 6, shade(z.hill, -0.12));
+      R(x - 2, GY - 6, 17, 6, shade(z.hill, -0.05));
+      for (let k = 0; k < 4; k++) R(x + 1 + (k % 2) * 7, 20 + k * 22, 4, 12, 'rgba(160,140,220,.12)');
+    });
+    // پنجره‌های نورانی برج
+    const x0 = W / 2 - 22;
+    R(x0 - 10, 14, 64, GY - 16, shade(z.hill, -0.16));
+    for (let i = 0; i < 4; i++) {
+      const wy = 26 + i * 26;
+      const g1 = (0.4 + 0.4 * Math.abs(Math.sin(t * 1.1 + i)));
+      R(x0, wy, 10, 12, 'rgba(243,201,121,' + g1.toFixed(2) + ')');
+      R(x0 + 34, wy, 10, 12, 'rgba(150,120,220,.4)');
+      R(x0, wy, 10, 2, 'rgba(255,255,255,.3)');
+    }
+    // پله‌ها
+    for (let i = 0; i < 4; i++) R(W / 2 - 26 + i * 2, GY - 4 - i * 5, 52 - i * 4, 4, shade(z.hill, 0.02 + i * 0.03));
+    // ستاره‌های شناور
+    for (let i = 0; i < 6; i++) {
+      const a = t * 0.6 + i * 1.05;
+      R(W / 2 + Math.cos(a) * 46, 40 + Math.sin(a * 1.4) * 18, 1, 1, 'rgba(230,220,255,.7)');
+    }
+  }
+
+  function drawForeground(z, t) {
+    // سایهٔ تیرهٔ نزدیک دوربین
+    g.fillStyle = 'rgba(4,3,12,.55)';
+    g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) {
+      const y = H - 10 - Math.abs(Math.sin(x * 0.05 + 1.4)) * 7;
+      g.lineTo(x, y);
+    }
+    g.lineTo(W, H); g.closePath(); g.fill();
+    for (let i = 0; i < 6; i++) {
+      const x = 12 + i * 58, h2 = 6 + (i % 3) * 4;
+      TRI([[x - 8, H], [x + 8, H], [x, H - h2 - 6]], 'rgba(6,4,16,.75)');
+    }
+  }
+
+  function drawGround(z, t) {
+    R(0, GY, W, H - GY, z.ground);
+    R(0, GY, W, 2, shade(z.ground, 0.2));
+    R(0, GY + 2, W, 3, shade(z.ground, 0.1));
+    for (let i = 0; i < 26; i++) {
+      const x = (i * 43 + Math.sin(t * 0.2 + i) * 3) % W, y = GY + 7 + (i % 4) * 6;
+      R(x, y, 4, 2, shade(z.ground, 0.08));
+      if (i % 3 === 0) R(x + 1, y - 2, 1, 2, shade(z.ground, 0.16));
+    }
+    for (let i = 0; i < 5; i++) {
+      const x = (i * 71 + 20) % W;
+      E(x, GY + 12 + (i % 3) * 5, 5, 2.5, shade(z.ground, -0.18));
+    }
+  }
+
+  function drawMotes(z, t, dt) {
+    if (MOTE.length < 34) MOTE.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 5, s: Math.random() < 0.3 ? 2 : 1, a: 0.15 + Math.random() * 0.35 });
+    for (let i = MOTE.length - 1; i >= 0; i--) {
+      const p = MOTE[i];
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.y < -4 || p.x < -4 || p.x > W + 4) { MOTE.splice(i, 1); continue; }
+      R(p.x, p.y, p.s, p.s, 'rgba(255,255,255,' + p.a.toFixed(2) + ')');
+    }
+  }
+
+  /* ---------- اسپرایت قهرمان: هر آواتار دقیقاً طرح خودش ---------- */
+  const OUT = 'rgba(9,6,16,.86)';
+  const HERO_ART = {
+    'moon-guardian': { kind: 'human', skin: '#f5dac2', skinDark: '#d3ab92', hair: '#d7e5ff', eye: '#2b3355',
+      cloth: '#5b6da8', cloth2: '#3d4a78', trim: '#eaf1ff', boot: '#2c3550', cape: '#38425f',
+      crest: 'crescent', weapon: 'sword', accent: '#cdd9ff' },
+    'sun-sorceress': { kind: 'human', skin: '#f7d3b1', skinDark: '#d6a789', hair: '#ff8f3c', eye: '#3a2418',
+      cloth: '#e0672f', cloth2: '#a84a22', trim: '#ffd27a', boot: '#7c3a1e', cape: '#c2542a',
+      crest: 'sunrays', weapon: 'staff', accent: '#ffd45c' },
+    'star-knight': { kind: 'human', skin: '#e9c5a8', skinDark: '#c29c80', hair: '#2e2a5e', eye: '#8fe9ff',
+      cloth: '#3b3a72', cloth2: '#26264c', trim: '#ffd36b', boot: '#1e1c3c', cape: '#241f45',
+      crest: 'starcrest', weapon: 'sword', visor: true, accent: '#8fe9ff' },
+    'crystal-sprite': { kind: 'human', skin: '#e6f5ff', skinDark: '#bcd8ee', hair: '#bff3ea', eye: '#2a7f8a',
+      cloth: '#6fa9c9', cloth2: '#457f9e', trim: '#d9fbff', boot: '#2f5d72', cape: '#8fd8e0',
+      crest: 'crystalcrown', weapon: 'staff', wings: 'crystal', accent: '#9ff5e4' },
+    'dawn-fox': { kind: 'beast', fur: '#e8894a', fur2: '#c46a34', muzzle: '#f9e3cc', ear: '#f3a9a0',
+      eye: '#7fe0c0', cloth: '#4fd1b5', cloth2: '#2f9c87', trim: '#ffffff', crest: 'foxears', weapon: 'claw', accent: '#ffc48a' },
+    'moon-cat': { kind: 'beast', fur: '#8f6bd0', fur2: '#6f4fae', muzzle: '#d9c8f5', ear: '#f3a9c8',
+      eye: '#8ff0a8', cloth: '#f8a3c8', cloth2: '#c8739b', trim: '#ffe9a8', crest: 'catears', weapon: 'claw', accent: '#f8c8ff' },
+    'ruby-dragon': { kind: 'beast', fur: '#b3354e', fur2: '#82253a', muzzle: '#e8b4a8', ear: '#ff9a9a',
+      eye: '#ffd24a', cloth: '#7a1e30', cloth2: '#571322', trim: '#ffd27a', crest: 'dragoncrown', weapon: 'claw', wings: 'dragon', accent: '#ff8e7a' },
+    'gold-phoenix': { kind: 'beast', fur: '#e8a63a', fur2: '#c07c22', muzzle: '#ffe2a8', ear: '#ffd27a',
+      eye: '#7a4a12', cloth: '#c07c22', cloth2: '#8f5a12', trim: '#fff1c4', crest: 'flame', weapon: 'staff', wings: 'phoenix', accent: '#ffd45c' }
+  };
+  const artOf = (id) => HERO_ART[id] || HERO_ART['moon-guardian'];
+
+  function crestOf(A, X, hy, t) {
+    const c = A.trim || A.accent;
+    if (A.crest === 'crescent') {
+      E(X, hy - 11, 9, 9, 'rgba(190,210,255,.10)');
+      E(X, hy - 11, 5.4, 5.4, c);
+      E(X + 2.6, hy - 12.4, 4.6, 4.6, 'rgba(20,16,32,.92)');
+      R(X - 6, hy - 16, 1, 1, '#fff6c4'); R(X + 5, hy - 6, 1, 1, '#fff6c4');
+    } else if (A.crest === 'sunrays') {
+      for (let i = 0; i < 7; i++) {
+        const a = -Math.PI / 2 + (i - 3) * 0.42;
+        R(X + Math.cos(a) * 8 - 1, hy - 8 + Math.sin(a) * 8, 2, 2, A.accent);
+      }
+      E(X, hy - 7, 3.4, 3.4, A.accent);
+    } else if (A.crest === 'starcrest') {
+      const yy = hy - 7;
+      [[0, -5], [-4, -2], [4, -2], [-2, 2], [2, 2]].forEach(([dx, dy]) => R(X + dx - 1, yy + dy, 3, 2, A.trim));
+      R(X - 1, yy - 2, 2, 6, A.trim);
+    } else if (A.crest === 'crystalcrown') {
+      TRI([[X - 7, hy - 2], [X - 4, hy - 12], [X - 1, hy - 2]], c);
+      TRI([[X - 2, hy - 2], [X + 1, hy - 15], [X + 4, hy - 2]], c);
+      TRI([[X + 3, hy - 2], [X + 6, hy - 10], [X + 8, hy - 2]], c);
+      R(X - 7, hy - 3, 15, 2, A.accent);
+    } else if (A.crest === 'foxears') {
+      TRI([[X - 8, hy + 1], [X - 9, hy - 9], [X - 1, hy - 2]], A.fur);
+      TRI([[X - 7, hy], [X - 8, hy - 7], [X - 3, hy - 2]], A.ear);
+      TRI([[X + 7, hy + 1], [X + 8, hy - 9], [X, hy - 2]], A.fur);
+      TRI([[X + 6, hy], [X + 7, hy - 7], [X + 2, hy - 2]], A.ear);
+    } else if (A.crest === 'catears') {
+      TRI([[X - 9, hy + 1], [X - 10, hy - 8], [X - 2, hy - 3]], A.fur);
+      TRI([[X - 8, hy], [X - 9, hy - 6], [X - 4, hy - 3]], A.ear);
+      TRI([[X + 8, hy + 1], [X + 9, hy - 8], [X + 1, hy - 3]], A.fur);
+      TRI([[X + 7, hy], [X + 8, hy - 6], [X + 3, hy - 3]], A.ear);
+      E(X, hy - 6, 2.6, 2.6, A.trim);
+      E(X + 0.8, hy - 6.6, 1.8, 1.8, A.fur);
+    } else if (A.crest === 'dragoncrown') {
+      [-8, -3, 2, 7].forEach((dx, i) => TRI([[X + dx - 2, hy - 3], [X + dx, hy - (i % 2 ? 12 : 9)], [X + dx + 2, hy - 3]], A.trim));
+      R(X - 9, hy - 4, 18, 2, A.trim);
+    } else if (A.crest === 'flame') {
+      const w = Math.sin(t * 6) * 1.2;
+      TRI([[X - 7, hy - 2], [X - 2 + w, hy - 13], [X + 1, hy - 2]], A.accent);
+      TRI([[X - 1, hy - 2], [X + 3 - w, hy - 16], [X + 6, hy - 2]], '#fff1c4');
+      TRI([[X + 4, hy - 2], [X + 8 + w, hy - 10], [X + 10, hy - 2]], A.accent);
+    }
+  }
+
+  function wingsOf(A, X, Y, t, backY) {
+    const flap = Math.sin(t * 2.2) * 2;
+    if (A.wings === 'dragon') {
+      TRI([[X - 8, backY], [X - 22, backY - 12 + flap], [X - 12, backY + 6]], A.fur2);
+      TRI([[X + 8, backY], [X + 22, backY - 12 + flap], [X + 12, backY + 6]], A.fur2);
+      TRI([[X - 9, backY - 2], [X - 17, backY - 10 + flap], [X - 12, backY + 2]], A.fur);
+      TRI([[X + 9, backY - 2], [X + 17, backY - 10 + flap], [X + 12, backY + 2]], A.fur);
+    } else if (A.wings === 'phoenix') {
+      for (let i = 0; i < 3; i++) {
+        const sp = i * 5;
+        TRI([[X - 7, backY + 3 + sp], [X - 19 - i * 2, backY - 3 + flap + sp], [X - 10, backY + 12 + sp]], i ? A.fur2 : A.accent);
+        TRI([[X + 7, backY + 3 + sp], [X + 19 + i * 2, backY - 3 - flap + sp], [X + 10, backY + 12 + sp]], i ? A.fur2 : A.accent);
+      }
+      E(X - 20, backY + flap, 2, 2, '#fff1c4'); E(X + 20, backY - flap, 2, 2, '#fff1c4');
+    } else if (A.wings === 'crystal') {
+      TRI([[X - 7, backY], [X - 18, backY - 10 + flap], [X - 9, backY + 8]], 'rgba(217,251,255,.55)');
+      TRI([[X + 7, backY], [X + 18, backY - 10 - flap], [X + 9, backY + 8]], 'rgba(217,251,255,.55)');
+      R(X - 14, backY - 4 + flap, 3, 3, A.accent);
+      R(X + 12, backY - 6 - flap, 3, 3, A.accent);
+    }
+  }
+
+  function drawHero(x, yb, t, st, avId, sc) {
+    sc = sc || 1;
+    const A = artOf(avId);
+    const bob = st.anim === 'idle' ? Math.round(Math.sin(t * 2.2) * 1.2) : 0;
+    const lunge = st.anim === 'lunge' ? 12 * Math.sin(Math.min(1, (st.animT || 0) / 0.34) * Math.PI) : 0;
+    const back = st.anim === 'hurt' ? -4 : 0;
+    const X = x + (lunge + back) * sc, Y = yb + bob;
+    const guard = st.anim === 'guard' || st.guard;
+    g.save(); g.translate(x, yb); g.scale(sc, sc); g.translate(-x, -yb);
+    E(X, Y + 2, 12, 3, 'rgba(0,0,0,.42)');
+    if (A.wings) wingsOf(A, X, Y, t, Y - 30);
+    // پاها / پنجه‌ها
+    const step = st.anim === 'lunge' ? Math.round(Math.sin(t * 20) * 2) : 0;
+    if (A.kind === 'human') {
+      R(X - 6, Y - 15, 4, 13 + step, OUT); R(X - 5, Y - 14, 3, 12 + step, A.cloth2);
+      R(X + 2, Y - 15, 4, 13 - step, OUT); R(X + 2, Y - 14, 3, 12 - step, A.cloth2);
+      R(X - 8, Y - 4, 6, 4, OUT); R(X - 7, Y - 4, 5, 3, A.boot);
+      R(X + 1, Y - 4, 6, 4, OUT); R(X + 2, Y - 4, 5, 3, A.boot);
+    } else {
+      R(X - 6, Y - 10, 4, 9, OUT); R(X - 5, Y - 9, 3, 8, A.fur2);
+      R(X + 2, Y - 10, 4, 9, OUT); R(X + 2, Y - 9, 3, 8, A.fur2);
+      R(X - 8, Y - 3, 6, 3, OUT); R(X - 7, Y - 3, 5, 2, A.fur);
+      R(X + 1, Y - 3, 6, 3, OUT); R(X + 2, Y - 3, 5, 2, A.fur);
+      // دم (خمیده، پشت بدن)
+      const tw = Math.round(Math.sin(t * 2.6) * 2);
+      R(X - 12, Y - 12 + tw, 5, 3, OUT); R(X - 12, Y - 12 + tw, 4, 2, A.fur2);
+      R(X - 15, Y - 19 + tw, 4, 8, OUT); R(X - 15, Y - 19 + tw, 3, 7, A.fur);
+      R(X - 15, Y - 23 + tw, 4, 5, OUT); R(X - 15, Y - 23 + tw, 3, 4, A.trim);
+    }
+    // شنل
+    if (A.cape && A.kind === 'human') {
+      const sway = Math.round(Math.sin(t * 2.4) * 2);
+      TRI([[X - 13 + sway, Y - 14], [X - 2, Y - 44], [X + 10, Y - 14]], OUT);
+      TRI([[X - 11 + sway, Y - 15], [X - 2, Y - 42], [X + 8, Y - 15]], A.cape);
+    }
+    // تن
+    const bodyTop = A.kind === 'human' ? Y - 36 : Y - 32;
+    const bodyH = A.kind === 'human' ? 21 : 20;
+    if (A.kind === 'human') {
+      // تنه با کمرِ باریک و دامنِ گشاد
+      R(X - 8, bodyTop, 16, 13, OUT); R(X - 7, bodyTop + 1, 14, 11, A.cloth);
+      R(X - 7, bodyTop + 1, 4, 11, shade(A.cloth, 0.16));
+      R(X - 1, bodyTop + 1, 2, 11, shade(A.cloth, -0.12));
+      R(X - 9, bodyTop + 11, 18, 9, OUT); R(X - 8, bodyTop + 12, 16, 7, A.cloth2);
+      R(X - 8, bodyTop + 12, 5, 7, shade(A.cloth2, 0.14));
+      R(X - 8, bodyTop + 10, 16, 3, A.trim);           // کمربند
+      R(X - 2, bodyTop + 10, 4, 3, A.accent);
+      R(X - 7, bodyTop + 1, 14, 3, A.trim);            // یقه
+      // سینه‌پوش
+      if (A.crest === 'starcrest' || A.crest === 'crescent') {
+        R(X - 7, bodyTop + 3, 14, 5, A.cloth2);
+        R(X - 7, bodyTop + 3, 14, 1, A.trim);
+      }
+      // نشان سینه
+      if (A.crest === 'crescent') { E(X + 1, bodyTop + 6, 2.4, 2.4, A.accent); E(X + 2.4, bodyTop + 5.2, 1.8, 1.8, A.cloth2); }
+      else if (A.crest === 'starcrest') { R(X, bodyTop + 4, 2, 4, A.trim); R(X - 1, bodyTop + 5, 4, 2, A.trim); }
+      else if (A.crest === 'sunrays') { E(X + 1, bodyTop + 6, 2, 2, A.accent); }
+      else if (A.crest === 'crystalcrown') { TRI([[X - 1, bodyTop + 4], [X + 2, bodyTop + 9], [X + 4, bodyTop + 4]], A.accent); }
+      // سرشانه
+      if (A.crest === 'crescent' || A.crest === 'starcrest' || A.crest === 'crystalcrown') {
+        R(X - 11, bodyTop + 1, 5, 4, OUT); R(X - 10, bodyTop + 1, 4, 3, A.trim);
+        R(X + 7, bodyTop + 1, 5, 4, OUT); R(X + 7, bodyTop + 1, 4, 3, A.trim);
+      }
+    } else {
+      R(X - 8, bodyTop, 16, bodyH, OUT);
+      R(X - 7, bodyTop + 1, 14, bodyH - 2, A.fur);
+      R(X - 7, bodyTop + 1, 4, bodyH - 2, shade(A.fur, 0.14));
+      R(X - 7, bodyTop + 2, 14, 4, A.cloth2);          // شال
+      R(X - 8, bodyTop + 9, 16, 3, A.trim);
+      R(X - 7, bodyTop + 13, 14, 5, shade(A.fur, -0.1)); // شکم
+    }
+    // بازوها
+    const armUp = st.anim === 'cast' ? -11 : st.anim === 'lunge' ? -5 : guard ? -4 : 0;
+    R(X - 12, bodyTop + 2, 4, 13, OUT); R(X - 11, bodyTop + 3, 3, 11, A.kind === 'human' ? shade(A.cloth, -0.05) : A.fur);
+    R(X + 7, bodyTop + 2 + armUp, 4, 13, OUT); R(X + 8, bodyTop + 3 + armUp, 3, 11, A.kind === 'human' ? shade(A.cloth, -0.05) : A.fur);
+    R(X - 11, bodyTop + 13, 3, 3, OUT); R(X - 11, bodyTop + 13, 3, 2, A.kind === 'human' ? A.skin : A.fur2);
+    R(X + 8, bodyTop + 13 + armUp, 3, 3, OUT); R(X + 8, bodyTop + 13 + armUp, 3, 2, A.kind === 'human' ? A.skin : A.fur2);
+    // سر
+    const hy = A.kind === 'human' ? Y - 50 : Y - 46;
+    if (A.kind === 'human' && drawHeadTex(avId, X - 10, hy - 9, 20, 20, t)) {
+      if (A.visor) { R(X - 8, hy + 3, 16, 4, 'rgba(20,16,40,.75)'); R(X - 7, hy + 4, 14, 2, A.eye); }
+    } else if (A.kind === 'human') {
+      R(X - 7, hy - 1, 14, 14, OUT); R(X - 6, hy, 12, 12, A.skin);
+      R(X - 6, hy + 9, 12, 3, A.skinDark);
+      if (A.visor) {
+        R(X - 7, hy + 3, 14, 5, '#191633');
+        R(X - 6, hy + 4, 12, 2, A.eye);
+        R(X - 7, hy - 4, 14, 7, OUT); R(X - 6, hy - 4, 12, 6, A.cloth2);
+        R(X - 6, hy - 4, 12, 2, A.trim);
+      } else {
+        R(X + 1, hy + 4, 2, 2, A.eye); R(X - 4, hy + 4, 2, 2, A.eye);
+        R(X + 1, hy + 4, 1, 1, '#fff'); R(X - 4, hy + 4, 1, 1, '#fff');
+        R(X - 2, hy + 8, 4, 1, A.skinDark);
+      }
+      // مو
+      R(X - 7, hy - 3, 14, 5, OUT); R(X - 6, hy - 3, 12, 4, A.hair);
+      R(X - 8, hy + 1, 2, 7, A.hair); R(X + 6, hy + 1, 2, 7, A.hair);
+      R(X - 6, hy + 1, 5, 1, A.hair); R(X + 2, hy + 1, 3, 1, A.hair);
+      R(X - 4, hy - 3, 3, 2, shade(A.hair, 0.25));
+      if (A.crest === 'sunrays' || A.crest === 'flame') { R(X - 3, hy - 6, 6, 4, A.hair); }
+      crestOf(A, X, hy, t);
+    } else {
+      // سر حیوانی
+      R(X - 8, hy - 1, 16, 14, OUT);
+      R(X - 7, hy, 14, 12, A.fur);
+      R(X - 7, hy + 7, 14, 5, A.muzzle);
+      R(X - 7, hy, 14, 3, A.fur2);
+      // چشم‌ها
+      if (A.crest === 'dragoncrown') {
+        R(X - 5, hy + 3, 4, 3, A.eye); R(X + 2, hy + 3, 4, 3, A.eye);
+        R(X - 4, hy + 3, 1, 3, '#3a1208'); R(X + 4, hy + 3, 1, 3, '#3a1208');
+      } else {
+        E(X - 3, hy + 4, 2.2, 2.4, A.eye); E(X + 4, hy + 4, 2.2, 2.4, A.eye);
+        R(X - 3, hy + 3, 1, 1, '#fff'); R(X + 4, hy + 3, 1, 1, '#fff');
+      }
+      // بینی/دهان
+      R(X - 1, hy + 8, 3, 2, '#2a1a24');
+      if (A.crest === 'dragoncrown') { R(X - 4, hy + 10, 2, 2, '#fff'); R(X + 3, hy + 10, 2, 2, '#fff'); }
+      if (A.crest === 'catears') { for (let i = 0; i < 3; i++) { R(X - 10, hy + 7 + i * 2, 5, 1, 'rgba(255,255,255,.65)'); R(X + 6, hy + 7 + i * 2, 5, 1, 'rgba(255,255,255,.65)'); } }
+      crestOf(A, X, hy, t);
+    }
+    // سلاح
+    if (A.weapon === 'sword') {
+      const up = st.anim === 'lunge' ? -14 : st.anim === 'cast' ? -18 : guard ? -8 : 0;
+      R(X + 9, Y - 30 + up, 4, 26, OUT);
+      R(X + 10, Y - 29 + up, 2, 24, '#dfe6f5');
+      R(X + 8, Y - 14 + up, 6, 3, A.trim);
+      R(X + 10, Y - 34 + up, 2, 5, '#ffffff');
+    } else if (A.weapon === 'staff') {
+      const up = st.anim === 'cast' ? -9 : guard ? -4 : 0;
+      R(X + 11, Y - 36 + up, 3, 28, OUT);
+      R(X + 12, Y - 35 + up, 2, 26, A.kind === 'human' ? A.hair : A.fur2);
+      E(X + 13, Y - 39 + up, 3.5, 3.5, OUT);
+      E(X + 13, Y - 39 + up, 2.6, 2.6, A.accent);
+      E(X + 13, Y - 39 + up, 7, 7, 'rgba(255,255,255,.14)');
+    } else {
+      const up = st.anim === 'lunge' ? -8 : 0;
+      for (let i = 0; i < 3; i++) {
+        R(X + 11, Y - 26 - i * 4 + up, 3, 3, OUT);
+        R(X + 11, Y - 26 - i * 4 + up, 2, 2, i === 1 ? '#ffffff' : A.trim);
+      }
+    }
+    // سپر
+    if (guard) {
+      const a = 0.5 + 0.35 * Math.sin(t * 8);
+      E(X, Y - 26, 22, 26, 'rgba(131,229,221,' + (0.10 + a * 0.10).toFixed(2) + ')');
+      g.strokeStyle = 'rgba(163,240,232,' + (0.55 + a * 0.3).toFixed(2) + ')';
+      g.lineWidth = 1.6; g.beginPath(); g.arc(X, Y - 26, 20, 0, 6.284); g.stroke();
+      for (let i = 0; i < 5; i++) {
+        const ang = t * 1.6 + i * 1.25;
+        R(X + Math.cos(ang) * 20, Y - 26 + Math.sin(ang) * 22, 2, 2, '#bff7f0');
+      }
+    }
+    g.restore();
+  }
+
+  function outlineBox(x, y, w, h, c) { R(x - 1, y - 1, w + 2, h + 2, OUT); R(x, y, w, h, c); }
+
+
+  /* ---------- چهرهٔ واقعی آواتار: SVG بازی → پیکسل ---------- */
+  const HEADS = {};          // id -> canvas 32x32 آماده
+  const HCOL = {};           // id -> میانگین رنگ (برای درخشش/حاشیه)
+  (function loadHeads() {
+    try {
+      const all = call('avatarSvgAll', []);
+      const ids = Object.keys(HERO_ART);
+      const svgs = {};
+      ids.forEach((id, i) => { svgs[id] = call('avatarSvg', '', id) || (all && all[i]) || ''; });
+      Object.keys(svgs).forEach((id) => {
+        const raw = svgs[id];
+        if (!raw) return;
+        const img = new Image();
+        img.onerror = (e) => { try { window.__HEADERR__ = (window.__HEADERR__ || []); window.__HEADERR__.push(id); } catch (_) {} };
+        img.onload = () => {
+          try {
+            // ۱) رستر بزرگ (کروم SVG را در ابعاد خیلی کوچک نمی‌کشد)
+            const TMP = document.createElement('canvas');
+            TMP.width = 128; TMP.height = 128;
+            const t2 = TMP.getContext('2d');
+            t2.imageSmoothingEnabled = true;
+            t2.drawImage(img, 42, 22, 78, 78, 0, 0, 128, 128);
+            // ۲) کاهش به ۳۲×۳۲ برای حسِ پیکسلی
+            const C = document.createElement('canvas');
+            C.width = 32; C.height = 32;
+            const cx = C.getContext('2d');
+            cx.imageSmoothingEnabled = true;
+            cx.drawImage(TMP, 0, 0, 128, 128, 0, 0, 32, 32);
+            HEADS[id] = C;
+            try {
+              const d = cx.getImageData(16, 24, 1, 1).data;
+              HCOL[id] = 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')';
+            } catch (_) {}
+          } catch (_) {}
+        };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw.replace(/<svg /, '<svg xmlns="http://www.w3.org/2000/svg" '));
+      });
+    } catch (_) {}
+  })();
+
+  function drawHeadTex(id, x, y, w, h, t) {
+    const T = HEADS[id];
+    if (!T) return false;
+    const cx = x + w / 2, cy = y + h / 2;
+    // هالهٔ نرم آواتار تا لبهٔ برش دیده نشود
+    E(cx, cy, w * 0.72, h * 0.72, 'rgba(255,255,255,.07)');
+    g.save();
+    g.beginPath();
+    g.ellipse(cx, cy + h * 0.04, w * 0.52, h * 0.52, 0, 0, 6.284);
+    g.clip();
+    g.drawImage(T, Math.round(x), Math.round(y), w, h);
+    g.restore();
+    // خطِ گردن
+    R(cx - w * 0.18, y + h * 0.92, w * 0.36, 2, 'rgba(0,0,0,.35)');
+    return true;
+  }
+
+  /* ---------- اسپرایت دشمنان ---------- */
+  function drawFoe(kind, x, yb, t, st) {
+    const FS = SPR_SC * (FOE_SC[kind] || 1);
+    g.save(); g.translate(x, yb); g.scale(FS, FS); g.translate(-x, -yb);
+    const hurt = st.flash > 0;
+    const jit = st.anim === 'hurt' ? Math.sin(t * 46) * 2 : 0;
+    const lunge = st.anim === 'lunge' ? -10 * Math.sin(Math.min(1, (st.animT || 0) / 0.34) * Math.PI) : 0;
+    const X = x + jit + lunge, Y = yb;
+    const C = (c) => (hurt ? '#ffffff' : c);
+    const bob = Math.round(Math.sin(t * 1.8 + x * 0.1) * 2);
+    E(X, Y + 2, st.size * 0.5, 3, 'rgba(0,0,0,.36)');
+
+    if (kind === 'dust') {
+      const y = Y - 26 + bob;
+      E(X, y + 6, 15, 13, 'rgba(150,140,190,.30)');
+      E(X - 7, y + 2, 10, 9, 'rgba(180,170,215,.34)');
+      E(X + 8, y, 9, 8, 'rgba(205,196,235,.30)');
+      E(X, y - 4, 11, 9, C('rgba(214,206,240,.55)'));
+      R(X - 5, y - 6, 3, 4, C('#2c2440')); R(X + 3, y - 6, 3, 4, C('#2c2440'));
+      R(X - 4, y - 5, 1, 1, C('#fff')); R(X + 4, y - 5, 1, 1, C('#fff'));
+      for (let i = 0; i < 4; i++) R(X - 12 + i * 8, y + 12 + (i % 2) * 3, 3, 2, C('rgba(190,180,220,.4)'));
+    } else if (kind === 'shade') {
+      const y = Y - 54 + bob;
+      // شنل
+      TRI([[X - 20, Y - 2], [X + 20, Y - 2], [X, y + 4]], C('#1b1530'));
+      TRI([[X - 15, Y - 2], [X + 15, Y - 2], [X, y + 10]], C('#271d42'));
+      R(X - 22, Y - 12, 44, 11, C('#1b1530'));
+      for (let i = 0; i < 5; i++) R(X - 21 + i * 9, Y - 3, 5, 3 + (i % 3), C('rgba(27,21,48,.9)'));
+      // لبه‌های روشن
+      TRI([[X - 20, Y - 2], [X + 20, Y - 2], [X, y + 4]], 'rgba(150,130,215,.22)');
+      TRI([[X - 14, Y - 3], [X + 14, Y - 3], [X, y + 14]], 'rgba(105,88,165,.30)');
+      for (let i = 0; i < 6; i++) R(X - 18 + i * 7, Y - 8 - (i % 3) * 3, 2, 2, 'rgba(170,155,230,.35)');
+      E(X, y + 16, 12, 13, 'rgba(190,175,255,.10)');
+      // کلاه و صورت
+      E(X, y + 16, 13, 14, C('#150f27'));
+      E(X, y + 18, 9, 10, C('#0a0714'));
+      R(X - 6, y + 16, 4, 3, C('#ffd77a')); R(X + 3, y + 16, 4, 3, C('#ffd77a'));
+      R(X - 5, y + 17, 2, 1, C('#fff6d0')); R(X + 4, y + 17, 2, 1, C('#fff6d0'));
+      // دست‌های شبح
+      const hb = Math.round(Math.sin(t * 2.4) * 3);
+      E(X - 18, y + 34 + hb, 4, 3, C('#3a2c5e'));
+      E(X + 18, y + 34 - hb, 4, 3, C('#3a2c5e'));
+    } else if (kind === 'moss') {
+      const y = Y - 34 + bob;
+      E(X, y, 17, 17, C('#264a38'));
+      E(X, y, 14, 14, C('#356b4f'));
+      E(X, y, 11, 11, C('#e9f2cf'));
+      R(X - 1, y - 8, 2, 6, C('#2c4a3a'));
+      R(X, y, 5, 2, C('#2c4a3a'));
+      R(X - 8, y - 8, 1, 1, C('#2c4a3a')); R(X - 5, y - 9, 1, 1, C('#2c4a3a')); R(X + 5, y - 9, 1, 1, C('#2c4a3a'));
+      R(X - 6, y - 5, 2, 2, C('#2c4a3a')); R(X + 4, y + 6, 2, 2, C('#2c4a3a'));
+      for (let i = 0; i < 6; i++) {
+        const a = i * 1.05 + t * 0.4;
+        R(X + Math.cos(a) * 16, y + Math.sin(a) * 16, 4, 3, C(i % 2 ? '#4d8a5f' : '#63a06d'));
+      }
+      E(X - 5, y + 1, 2, 2.4, C('#2b3a22')); E(X + 5, y + 1, 2, 2.4, C('#2b3a22'));
+    } else if (kind === 'worm') {
+      const y = Y - 14 + bob;
+      for (let i = 0; i < 6; i++) {
+        const px = X - 14 + i * 6, py = y - Math.sin((i / 6) * 2.4 + t * 2) * 12;
+        E(px, py, 6 - i * 0.4, 6 - i * 0.4, C(i % 2 ? '#63d7b8' : '#a8f0dc'));
+      }
+      E(X + 20, y - Math.sin(2.4 + t * 2) * 12, 5, 5, C('#e6fff8'));
+      R(X + 19, y - Math.sin(2.4 + t * 2) * 12 - 2, 2, 2, C('#123'));
+      for (let i = 0; i < 4; i++) R(X - 6 + i * 6, y - 22 - i * 2, 1, 1, C('rgba(220,255,245,.75)'));
+    } else if (kind === 'rust') {
+      const y = Y - 20 + bob;
+      // بدن
+      outlineBox(X - 14, y, 28, 20, C('#6b4230'));
+      R(X - 12, y + 2, 24, 6, C('#8a5537'));
+      for (let i = 0; i < 4; i++) R(X - 10 + i * 7, y + 12, 2, 2, C('#e0c07a'));
+      // سرِ کلیدی
+      E(X, y - 10, 11, 11, C('#7a4b32'));
+      E(X, y - 10, 8, 8, C('#9c6742'));
+      R(X - 2, y - 20, 4, 9, C('#e8cc8a'));
+      R(X - 2, y - 12, 8, 3, C('#e8cc8a'));
+      E(X - 4, y - 11, 2, 2, C('#ffd27a')); E(X + 4, y - 11, 2, 2, C('#ffd27a'));
+      // بازوها
+      R(X - 22, y - 6, 8, 18, C('#7a4b32')); R(X - 24, y - 10, 11, 5, C('#9c6742'));
+      R(X + 14, y - 6, 8, 18, C('#7a4b32')); R(X + 13, y - 10, 11, 5, C('#9c6742'));
+      // پاها
+      R(X - 11, y + 20, 7, 8, C('#5a3628')); R(X + 4, y + 20, 7, 8, C('#5a3628'));
+    } else if (kind === 'bell') {
+      const y = Y - 8 + bob;
+      R(X - 20, y - 48, 4, 48, C('#4a3b62')); R(X + 16, y - 48, 4, 48, C('#4a3b62'));
+      R(X - 24, y - 52, 48, 6, C('#5d4a7a'));
+      const sw = Math.round(Math.sin(t * 1.2) * 3);
+      TRI([[X - 22, y - 2], [X + 22, y - 2], [X, y - 44 + sw]], C('#6a4f96'));
+      TRI([[X - 16, y - 4], [X + 16, y - 4], [X, y - 40 + sw]], C('#8a6fb8'));
+      E(X, y - 22 + sw, 10, 10, C('#d9c6f5'));
+      E(X - 4, y - 24 + sw, 2, 2.4, C('#2a1f3d')); E(X + 4, y - 24 + sw, 2, 2.4, C('#2a1f3d'));
+      R(X - 4, y - 18 + sw, 8, 1.5, C('#2a1f3d'));
+      E(X, y - 4, 5, 5, C('#f3c979'));
+      R(X - 1, y - 10 + sw, 2, 6, C('#c9a3f0'));
+    } else if (kind === 'king') {
+      const ph2 = st.phase2;
+      const y = Y - 4 + bob;
+      const base = ph2 ? '#2b1b45' : '#241a38';
+      const trimC = ph2 ? '#ff8e7a' : '#c5a2ff';
+      // غبار اطراف
+      for (let i = 0; i < 8; i++) {
+        const wx = X - 34 + i * 10, wy = y - 8 - Math.abs(Math.sin(t * 0.7 + i)) * 9;
+        E(wx, wy, 11, 8, 'rgba(150,130,190,.14)');
+      }
+      // شنل
+      TRI([[X - 40, y], [X + 40, y], [X, y - 78]], OUT);
+      TRI([[X - 37, y - 1], [X + 37, y - 1], [X, y - 76]], base);
+      R(X - 34, y - 26, 68, 24, OUT); R(X - 33, y - 25, 66, 22, base);
+      R(X - 36, y - 32, 72, 8, ph2 ? '#4a2a63' : '#332748');
+      // سینه: صفحهٔ ساعت
+      E(X, y - 36, 18, 18, OUT);
+      E(X, y - 36, 16, 16, ph2 ? '#ff8e7a' : '#efe3c4');
+      E(X, y - 36, 13, 13, ph2 ? '#2a1030' : '#f8f2df');
+      R(X - 1, y - 45, 2, 9, ph2 ? '#ffd0c8' : '#2a1f3d');
+      const ang = t * (ph2 ? 3.2 : 0.8);
+      R(X, y - 36, Math.cos(ang) * 11, 1.5, ph2 ? '#ffd0c8' : '#2a1f3d');
+      R(X, y - 36, 1.5, Math.sin(ang) * 11, ph2 ? '#ffd0c8' : '#2a1f3d');
+      R(X - 13, y - 37, 1, 1, '#2a1f3d'); R(X + 12, y - 37, 1, 1, '#2a1f3d');
+      // شانه‌ها
+      E(X - 30, y - 30, 9, 7, ph2 ? '#4a2a63' : '#332748');
+      E(X + 30, y - 30, 9, 7, ph2 ? '#4a2a63' : '#332748');
+      // سر
+      const hy = y - 74;
+      E(X, hy, 13, 12, OUT);
+      E(X, hy, 11.5, 10.5, ph2 ? '#3b2456' : '#2d2142');
+      E(X - 5, hy - 1, 2.6, 3.2, ph2 ? '#ff5f5f' : '#ffd77a');
+      E(X + 5, hy - 1, 2.6, 3.2, ph2 ? '#ff5f5f' : '#ffd77a');
+      R(X - 1, hy - 1, 1, 1, '#fff');
+      R(X - 3, hy + 6, 7, 1.5, '#0f0a19');
+      // تاج
+      R(X - 13, hy - 12, 26, 5, OUT);
+      R(X - 12, hy - 11, 24, 3, trimC);
+      [-12, -4, 4, 11].forEach((dx, i) => {
+        const hh = i === 1 || i === 3 ? 12 : 8;
+        TRI([[X + dx - 3, hy - 11], [X + dx, hy - 11 - hh], [X + dx + 3, hy - 11]], trimC);
+      });
+      // شناورهای ساعت
+      for (let i = 0; i < (ph2 ? 7 : 4); i++) {
+        const a = t * (ph2 ? 1.5 : 0.7) + i * 1.9;
+        const px = X + Math.cos(a) * (30 + i * 4), py = y - 44 + Math.sin(a * 1.3) * 22;
+        E(px, py, 3.4, 3.4, OUT);
+        E(px, py, 2.6, 2.6, ph2 ? '#ff8e7a' : '#c5a2ff');
+      }
+    }
+    g.restore();
+  }
+
+  /* ---------- افکت‌ها ---------- */
+  function addFx(o) { FX.push(Object.assign({ life: 0.5, t: 0 }, o)); }
+  function slash(x, y, col) { addFx({ kind: 'slash', x, y, col, life: 0.28 }); addFx({ kind: 'ring', x, y, col, life: 0.34, r: 20 }); }
+  function boom(x, y, col, n) { for (let i = 0; i < (n || 12); i++) addFx({ kind: 'spark', x, y, col, life: 0.5 + Math.random() * 0.4, vx: (Math.random() - 0.5) * 90, vy: (Math.random() - 0.7) * 90 }); }
+  function dmgText(x, y, txt, col) { addFx({ kind: 'text', x, y, txt: String(txt), col: col || '#fff', life: 0.85, vy: -26 }); }
+  function shakeF(m) { SHAKE.t = 0.22; SHAKE.m = m || 2; }
+  function flashF(c, dur) { FLASH.t = dur || 0.18; FLASH.col = c || '#fff'; }
+
+  function drawFx(dt) {
+    for (let i = FX.length - 1; i >= 0; i--) {
+      const f = FX[i]; f.t += dt;
+      const k = f.t / f.life;
+      if (k >= 1) { FX.splice(i, 1); continue; }
+      if (f.kind === 'spark') {
+        f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 160 * dt;
+        R(f.x, f.y, 2, 2, f.col);
+      } else if (f.kind === 'slash') {
+        g.strokeStyle = f.col; g.lineWidth = 2; g.globalAlpha = 1 - k;
+        g.beginPath(); g.moveTo(f.x - 16 + k * 10, f.y - 14); g.lineTo(f.x + 12 - k * 6, f.y + 10); g.stroke();
+        g.globalAlpha = 1;
+      } else if (f.kind === 'ring') {
+        g.strokeStyle = f.col; g.lineWidth = 1.5; g.globalAlpha = 1 - k;
+        g.beginPath(); g.arc(f.x, f.y, 6 + k * (f.r || 22), 0, 6.284); g.stroke();
+        g.globalAlpha = 1;
+      } else if (f.kind === 'text') {
+        g.globalAlpha = k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;
+        ptext(f.txt, f.x - f.txt.length * 2, f.y + k * (f.vy || -20), f.col, true);
+        g.globalAlpha = 1;
+      }
+    }
+  }
+
+  /* ---------- صحنه: نبرد ---------- */
+  const POS = { hero: 74, nova: 104, foe: [240, 206, 272] };
+  const FOE_H = { dust: 46, shade: 58, moss: 48, worm: 42, rust: 58, bell: 68, king: 86 };
+  const FOE_SC = { king: 0.84, bell: 0.95 };
+  const SPR_SC = 1.25;
+  function stage(z, t, dt) {
+    g.save();
+    if (SHAKE.t > 0) { SHAKE.t -= dt; const m = SHAKE.m * (SHAKE.t / 0.22); g.translate((Math.random() - 0.5) * m * 2, (Math.random() - 0.5) * m * 2); }
+    drawSky(z, t);
+    drawHills(z, t, 0); drawHills(z, t, 1);
+    if (z.id === 'forest') drawForest(z, t);
+    if (z.id === 'tower') drawTower(z, t);
+    if (z.id === 'village') drawVillage(z, t);
+    drawHills(z, t, 3);
+    drawGround(z, t);
+    drawMotes(z, t, dt);
+    const vg = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,1,10,.5)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    g.restore();
+  }
+
+  /* ---------- صحنه: نقشه ---------- */
+  function mapStage(z, t, dt) {
+    g.save();
+    drawSky(z, t);
+    drawHills(z, t, 0); drawHills(z, t, 1);
+    if (z.id === 'tower') drawTower(z, t);
+    if (z.id === 'village') drawVillage(z, t);
+    drawHills(z, t, 3);
+    // سه جزیرهٔ مسیر
+    const pts = [[54, 128], [160, 112], [266, 128]];
+    pointsCheck();
+    g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1; g.setLineDash([2, 3]);
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); g.lineTo(pts[2][0], pts[2][1]); g.stroke(); g.setLineDash([]);
+    pts.forEach((p, i) => {
+      const zz = ZONES[i], done = i < S.zone, cur = i === S.zone;
+      E(p[0], p[1], 20, 6, 'rgba(0,0,0,.35)');
+      E(p[0], p[1], 17, 5, done ? shade(zz.accent, -0.3) : cur ? zz.accent : 'rgba(255,255,255,.18)');
+      R(p[0] - 1, p[1] - 12, 2, 12, done || cur ? zz.accent : 'rgba(255,255,255,.2)');
+      if (done) { E(p[0], p[1] - 15, 4, 4, zz.accent); E(p[0], p[1] - 15, 7, 7, 'rgba(255,240,180,.16)'); }
+      else if (cur) {
+        const pl = 0.6 + 0.4 * Math.abs(Math.sin(t * 2));
+        E(p[0], p[1] - 14, 4 + pl * 2, 4 + pl * 2, zz.accent);
+        E(p[0], p[1] - 14, 9 + pl * 4, 9 + pl * 4, 'rgba(255,240,180,.10)');
+      } else R(p[0] - 2, p[1] - 16, 4, 4, 'rgba(255,255,255,.14)');
+    });
+    // قهرمان روی جزیرهٔ فعلی
+    const cp = pts[clamp(S.zone, 0, 2)];
+    drawHero(cp[0], cp[1] - 2, t, { anim: 'idle', animT: 0, flash: 0 }, avatarId(), 1.25);
+    drawMotes(z, t, dt);
+    g.restore();
+  }
+  function pointsCheck() {}
+
+  function heroPal() {
+    const id = avatarId(), av = avOf(id);
+    const th = (window.AVATAR_THEMES && window.AVATAR_THEMES[id]) || { a: '#b06cf0', b: '#dcc9ff' };
+    return {
+      body: shade(th.a, -0.15), bodyLight: shade(th.a, 0.06), cloak: shade(th.a, -0.45), leg: shade(th.a, -0.3), trim: th.b, armor: shade(th.a, 0.12),
+      skin: '#f2cdae', skinDark: '#c99a80', hair: shade(th.a, -0.2), belt: '#2a2138',
+      blade: '#dfe6f5', boot: shade(th.a, -0.55), glow: th.b, dark: shade(th.a, -0.55), body2: th.a,
+      elem: av.el
+    };
+  }
+
+  /* ---------- حلقهٔ رندر ---------- */
+  function loop(ts) {
+    if (!mounted) return;
+    const dt = Math.min(0.05, (ts - tPrev) / 1000 || 0.016); tPrev = ts; actT += dt;
+    if (!g) { raf = requestAnimationFrame(loop); return; }
+    g.clearRect(0, 0, W, H);
+    const z = ZONES[clamp(S.zone, 0, 2)];
+    if (mode === 'map') mapStage(z, actT, dt);
+    else if (mode === 'lab') labStage(actT);
+    else battlePaintScene(z, dt);
+    if (FLASH.t > 0) {
+      FLASH.t -= dt; g.fillStyle = FLASH.col; g.globalAlpha = clamp(FLASH.t / 0.18, 0, 1) * 0.5;
+      g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    }
+    raf = requestAnimationFrame(loop);
+  }
+
+  /* ============================================================
+     13. نبرد — منطق
+     ============================================================ */
+  const ACT = { hero: null, nova: null };
+  let B = null, pendingAdvance = false, sceneLog = [], view = 'map', sceneLines = [], sceneDone = null, sceneIdx = 0, sceneText = '', typeTimer = 0, nodeInfo = null, resultInfo = null;
+  const SKIP = { fast: false };
+
+  function foeOf(key, chapter, mini) {
+    const f = FOES[key];
+    const scale = 1 + (chapter - 1) * 0.22;
+    const hp = Math.round((f.hp + (mini ? 0 : 0)) * scale);
+    return {
+      key, name: f.name, sprite: f.sprite, maxHp: hp, hp,
+      atk: Math.round(f.atk * (1 + (chapter - 1) * 0.14)),
+      el: f.el, boss: !!f.boss, mini: !!f.mini,
+      disp: hp, stagger: 0, staggerMax: f.boss ? 90 : f.mini ? 64 : 48,
+      staggered: 0, frozen: 0, burn: 0, shield: 0, phase2: false,
+      intent: null, anim: 'idle', animT: 0, flash: 0, size: f.boss ? 60 : f.mini ? 40 : 30
+    };
+  }
+
+  function pickMods(kind, chapter) {
+    const n = kind === 'boss' ? 2 : chapter > 2 ? (Math.random() < 0.45 ? 1 : 0) : (Math.random() < 0.25 ? 1 : 0);
+    const keys = Object.keys(MODS).filter((k) => MODS[k]);
+    const out = [];
+    while (out.length < n) { const k = pick(keys); if (out.indexOf(k) < 0) out.push(k); }
+    return out;
+  }
+
+  function startBattle(foeKeys, kind, opts) {
+    opts = opts || {};
+    const hs = heroStats(), ns = novaStats();
+    if (!S.maxHp) { S.maxHp = hs.maxHp; S.hp = hs.maxHp; S.novaMax = ns.maxHp; S.novaHp = ns.maxHp; }
+    S.maxHp = hs.maxHp; S.novaMax = ns.maxHp;
+    S.hp = clamp(S.hp || hs.maxHp, 1, hs.maxHp);
+    S.novaHp = clamp(S.novaHp || ns.maxHp, 0, ns.maxHp);
+    B = {
+      kind, round: 1, state: 'ready', mods: pickMods(kind, S.chapter), log: [],
+      hero: { hp: S.hp, maxHp: hs.maxHp, atk: hs.atk, charge: S.relics.indexOf('mirror') >= 0 ? 1 : 0, shield: 0, guard: false, evade: false, burn: 0, revive: S.relics.indexOf('feather') >= 0, keyUsed: false, extraTurn: false, renew: false },
+      nova: { hp: S.novaHp, maxHp: ns.maxHp, atk: ns.atk, alive: S.novaHp > 0, cd: 0 },
+      foes: foeKeys.map((k) => foeOf(k, S.chapter, FOES[k].boss || FOES[k].mini)),
+      busy: false, over: false
+    };
+    if (B.mods.indexOf('slow') >= 0) B.foes.forEach((f) => { f.hp = Math.round(f.hp * 0.8); f.maxHp = Math.round(f.maxHp * 0.8); });
+    if (S.relics.indexOf('bell') >= 0) B.foes.forEach((f) => { f.stagger = 20; });
+    B.foes.forEach((f) => { f.intent = chooseIntent(f); });
+    view = 'battle'; mode = 'battle';
+    SFX.start();
+    paint();
+  }
+
+  /* ---------- صدا (خیلی کوچک، WebAudio) ---------- */
+  const SFX = {
+    ctx: null,
+    on() { return call('sfxOn', true); },
+    beep(freq, dur, type, vol) {
+      if (!this.on()) return;
+      try {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const c = this.ctx, o = c.createOscillator(), gn = c.createGain();
+        o.type = type || 'square'; o.frequency.value = freq;
+        gn.gain.value = 0.0001;
+        gn.gain.exponentialRampToValueAtTime(vol == null ? 0.06 : vol, c.currentTime + 0.01);
+        gn.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+        o.connect(gn); gn.connect(c.destination); o.start(); o.stop(c.currentTime + dur + 0.02);
+      } catch (_) {}
+    },
+    start() { this.beep(330, 0.12, 'triangle'); setTimeout(() => this.beep(440, 0.16, 'triangle'), 120); },
+    hit() { this.beep(150, 0.09, 'square', 0.05); },
+    heavy() { this.beep(90, 0.22, 'sawtooth', 0.07); },
+    heal() { this.beep(660, 0.12, 'sine', 0.05); setTimeout(() => this.beep(880, 0.16, 'sine', 0.04), 100); },
+    power() { this.beep(520, 0.1, 'triangle', 0.06); setTimeout(() => this.beep(780, 0.18, 'triangle', 0.05), 90); },
+    win() { [523, 659, 784].forEach((f, i) => setTimeout(() => this.beep(f, 0.18, 'triangle', 0.05), i * 130)); },
+    lose() { [330, 262, 196].forEach((f, i) => setTimeout(() => this.beep(f, 0.24, 'sine', 0.05), i * 160)); }
+  };
+
+  /* ---------- نیت دشمن ---------- */
+  function chooseIntent(f) {
+    if (f.phase2) {
+      const pool = ['heavy', 'storm', 'drain', 'attack', 'shield'];
+      return { kind: pick(pool), val: 0 };
+    }
+    if (f.boss) return { kind: pick(['attack', 'heavy', 'drain', 'attack']), val: 0 };
+    if (f.mini) return { kind: pick(['attack', 'heavy', 'shield', 'attack']), val: 0 };
+    return { kind: pick(['attack', 'attack', 'heavy', 'curse']), val: 0 };
+  }
+  const INTENT_FA = {
+    attack: { t: 'حمله', i: '⚔', c: '#ffb3a1' },
+    heavy: { t: 'ضربهٔ سنگین', i: '⚠', c: '#ff8e7a' },
+    drain: { t: 'بلعِ نور', i: '◍', c: '#c5a2ff' },
+    shield: { t: 'زره', i: '❖', c: '#83e5dd' },
+    curse: { t: 'نفرین', i: '✷', c: '#f3c979' },
+    storm: { t: 'طوفانِ غبار', i: '☄', c: '#ff6b6b' },
+    stagger: { t: 'شکست!', i: '✦', c: '#8fe2b0' }
+  };
+
+  /* ---------- محاسبه آسیب ---------- */
+  function hitFoe(f, raw, col, opts) {
+    opts = opts || {};
+    const weak = opts.el && opts.el === f.el;
+    let dmg = raw * (weak ? 1.6 : 1) * (f.staggered > 0 ? 1.6 : 1);
+    if (f.shield > 0) { const absorbed = Math.min(f.shield, dmg); f.shield -= absorbed; dmg -= absorbed; }
+    dmg = Math.max(0, Math.round(dmg));
+    f.hp = Math.max(0, f.hp - dmg);
+    f.flash = 0.16; f.anim = 'hurt'; f.animT = 0;
+    if (!opts.noStagger) f.stagger = Math.min(f.staggerMax, f.stagger + dmg * (weak ? 1.5 : 0.85));
+    if (f.stagger >= f.staggerMax && f.staggered <= 0) { f.staggered = 2; f.stagger = 0; log(f.name + ' تعادلش را از دست داد!'); dmgText(fxX(f), fxY(f) - 12, 'stagger', '#8fe2b0'); }
+    const pos = foePos(f);
+    slash(pos[0], pos[1] - 18, col || '#fff');
+    boom(pos[0], pos[1] - 18, col || '#ffe9c0', weak ? 16 : 9);
+    dmgText(pos[0], pos[1] - 26, dmg, col || '#fff');
+    if (weak) {
+      dmgText(pos[0] + 6, pos[1] - 40, 'x', '#f3c979');
+      for (let i = 0; i < 8; i++) { const a = i * 0.78; addFx({ kind: 'spark', x: pos[0], y: pos[1] - 20, col: '#ffe9a8', life: 0.5, vx: Math.cos(a) * 70, vy: Math.sin(a) * 70 }); }
+      flashF('rgba(255,225,150,.5)', 0.1);
+    }
+    shakeF(weak ? 3 : 1.6); SFX.hit();
+    if (f.hp <= 0) {
+      boom(pos[0], pos[1] - 18, '#fff', 22); flashF('#fff', 0.12);
+      log(f.name + ' از هم پاشید.');
+    }
+    return dmg;
+  }
+  function foePos(f) {
+    const i = B.foes.indexOf(f);
+    const n = B.foes.length;
+    if (n === 1) return [POS.foe[0], GY];
+    return [POS.foe[i === 0 ? 1 : 2] + (n > 2 ? i * 8 : 0) - (i > 1 ? 10 : 0), GY - (i > 1 ? 6 : 0)];
+  }
+  const fxX = (f) => foePos(f)[0];
+  const fxY = (f) => foePos(f)[1] - f.size * 0.6;
+
+  function hitHero(raw, tag) {
+    const h = B.hero;
+    if (h.evade) { h.evade = false; dmgText(POS.hero, GY - 40, 'miss', '#8fe2b0'); log('گریز! ضربه به تو نخورد.'); return 0; }
+    let dmg = raw;
+    if (h.guard) { dmg = dmg * 0.45; }
+    if (h.shield > 0) { const a = Math.min(h.shield, dmg); h.shield -= a; dmg -= a; }
+    dmg = Math.max(1, Math.round(dmg));
+    h.hp = Math.max(0, h.hp - dmg);
+    if (h.guard) {
+      addFx({ kind: 'ring', x: POS.hero, y: GY - 24, col: '#a9f5ea', life: 0.4, r: 26 });
+      dmgText(POS.hero, GY - 46, 'blocked', '#83e5dd');
+      SFX.heal();
+    } else { SFX.hit(); shakeF(2.5); }
+    boom(POS.hero, GY - 18, h.guard ? '#a9f5ea' : '#ffb3a1', 10);
+    dmgText(POS.hero, GY - 34, dmg, h.guard ? '#9fe8ff' : '#ff8e7a');
+    if (B.mods.indexOf('mirror') >= 0 && Math.random() < 0.15) {
+      const self = Math.max(1, Math.round(dmg * 0.4));
+      h.hp = Math.max(0, h.hp - self); h.charge = Math.min(3, h.charge + 1);
+      dmgText(POS.hero, GY - 46, self, '#c5a2ff'); log('آینه آسیب را برگرداند.');
+    }
+    if (h.hp <= 0 && h.revive) { h.revive = false; h.hp = 25; flashF('#ffd77a', 0.3); log('پرِ ققنوس سوخت؛ با ۲۵ جان برگشتی.'); SFX.heal(); }
+    return dmg;
+  }
+
+  function hitNova(raw) {
+    const n = B.nova;
+    if (!n.alive) return 0;
+    const dmg = Math.max(1, Math.round(raw * 0.9));
+    n.hp = Math.max(0, n.hp - dmg);
+    dmgText(POS.nova, GY - 44, dmg, '#ffb3a1');
+    if (n.hp <= 0) { n.alive = false; log('نُوا خسته شد و عقب نشست.'); }
+    return dmg;
+  }
+
+  function healHero(n) { if (!B) { if (S.maxHp) S.hp = clamp(S.hp + n, 0, S.maxHp); return; } const h = B.hero; h.hp = clamp(h.hp + n, 0, h.maxHp); dmgText(POS.hero, GY - 40, '+' + n, '#8fe2b0'); SFX.heal(); }
+  function healNova(n) { if (!B) { S.novaHp = clamp(S.novaHp + n, 0, S.novaMax); return; } const v = B.nova; v.hp = clamp(v.hp + n, 0, v.maxHp); if (v.hp > 0) v.alive = true; dmgText(POS.nova, GY - 50, '+' + n, '#8fe2b0'); }
+  function addCharge(n) { if (B) B.hero.charge = clamp(B.hero.charge + n, 0, 3); }
+  function bonusAtk(n) { S.bonusAtk = clamp((S.bonusAtk || 0) + n, 0, 9); if (B) B.hero.atk += n; }
+  function learn(id) { if (S.codex.indexOf(id) < 0) { S.codex.push(id); } }
+  function gainRelic() {
+    const pool = RELICS.filter((r) => S.relics.indexOf(r.id) < 0);
+    if (!pool.length) { healHero(14); return 'یادگارها پر بود؛ جانی تازه گرفتی. (+۱۴)'; }
+    const r = pick(pool); S.relics.push(r.id);
+    if (r.id === 'lantern') { S.maxHp += 12; if (B) B.hero.maxHp += 12; }
+    return 'یادگار تازه: ' + r.name;
+  }
+  function log(t) { if (!B) return; B.log.unshift(t); if (B.log.length > 4) B.log.pop(); }
+
+  /* ---------- نوبت بازیکن ---------- */
+  function heroAction(kind) {
+    if (!B || B.busy || B.over || B.state !== 'ready') return;
+    const h = B.hero, av = avOf(avatarId());
+    if (kind === 'attack') {
+      const target = B.foes.find((f) => f.hp > 0);
+      if (!target) return endBattle(true);
+      B.busy = true; h.guard = false;
+      paint();
+      heroAnimLunge();
+      const mist = B.mods.indexOf('mist') >= 0;
+      const miss = mist && Math.random() < 0.2;
+      setTimeout(() => {
+        if (!B) return;
+        if (miss) { dmgText(foePos(target)[0], GY - 30, 'miss', '#9aa7c7'); log('مه راه را گم کرد؛ ضربه خطا رفت.'); }
+        else {
+          const base = h.atk * (S.relics.indexOf('ruby') >= 0 ? 1.15 : 1) * (mist ? 1.25 : 1);
+          hitFoe(target, base, '#ffe9c0', { el: av.el });
+        }
+        stepCharge();
+        setTimeout(novaTurn, 260);
+      }, 200);
+      return;
+    }
+    if (kind === 'guard') {
+      B.busy = true; h.guard = true; h.charge = clamp(h.charge + 1, 0, 3);
+      h.burn = 0;
+      const heal = h.hp < h.maxHp * 0.5 ? 6 : 3;
+      h.hp = Math.min(h.maxHp, h.hp + heal);
+      addFx({ kind: 'ring', x: POS.hero, y: GY - 24, col: '#83e5dd', life: 0.55, r: 34 });
+      dmgText(POS.hero, GY - 40, '+' + heal, '#8fe2b0');
+      dmgText(POS.hero, GY - 52, 'guard', '#83e5dd');
+      SFX.power();
+      log('سپر گرفتی: آسیب ۵۵٪ کم، ۱ شارژ و ' + fa(heal) + ' جان برگشت.');
+      paint();
+      setTimeout(novaTurn, 300);
+      return;
+    }
+    if (kind === 'power') {
+      const p = av.power;
+      if (h.charge < 3 && !(S.relics.indexOf('key') >= 0 && !h.keyUsed)) { flashF('#ff8e7a', 0.1); return; }
+      if (h.charge < 3 && !h.keyUsed) { h.keyUsed = true; }
+      h.charge = 0; h.guard = false;
+      B.busy = true; heroAnimCast(); SFX.power(); flashF('#fff', 0.12);
+      addFx({ kind: 'ring', x: POS.hero, y: GY - 22, col: EL_COL[av.el], life: 0.6, r: 46 });
+      setTimeout(() => { if (B) applyPower(p, av.el); setTimeout(novaTurn, 420); }, 260);
+      return;
+    }
+  }
+
+  function heroAnimLunge() { ACT.hero = { anim: 'lunge', t: 0.32 }; }
+  function heroAnimCast() { ACT.hero = { anim: 'cast', t: 0.5 }; }
+
+  function applyPower(p, el) {
+    const alive = B.foes.filter((f) => f.hp > 0);
+    log('قدرت آواتار: ' + p.name);
+    if (p.kind === 'shield') { B.hero.shield = p.val; dmgText(POS.hero, GY - 44, '+' + p.val, '#83e5dd'); SFX.heal(); }
+    else if (p.kind === 'burst') { alive.forEach((f) => hitFoe(f, B.hero.atk * 1.5 + 6, EL_COL[el], { el })); }
+    else if (p.kind === 'strike') { const t = alive[0]; if (t) hitFoe(t, B.hero.atk * p.val, '#fff', { el }); }
+    else if (p.kind === 'haste') { B.hero.extraTurn = true; B.hero.evade = true; dmgText(POS.hero, GY - 44, 'haste', '#f3c979'); }
+    else if (p.kind === 'heal') { healHero(p.val); healNova(Math.round(p.val * 0.7)); }
+    else if (p.kind === 'burn') { alive.forEach((f) => { f.burn = 3; hitFoe(f, p.val, '#ff8e7a', { el: 'ember' }); }); }
+    else if (p.kind === 'renew') { healHero(p.val); B.hero.revive = true; }
+    else if (p.kind === 'freeze') { const t = alive[0]; if (t) { t.frozen = 2; boom(foePos(t)[0], foePos(t)[1] - 20, '#a9f5ea', 14); dmgText(foePos(t)[0], foePos(t)[1] - 34, 'freeze', '#a9f5ea'); } }
+  }
+
+  function stepCharge() {
+    const slow = B.mods.indexOf('slow') >= 0;
+    const every = slow ? 2 : 1;
+    if (B.round % every === 0) B.hero.charge = clamp(B.hero.charge + 1, 0, 3);
+  }
+
+  /* ---------- نوبت نُوا ---------- */
+  function novaTurn() {
+    if (!B || B.over) return;
+    const n = B.nova, alive = B.foes.filter((f) => f.hp > 0);
+    if (!alive.length) return endBattle(true);
+    if (!n.alive) return setTimeout(foeTurn, 300);
+    const t = alive[0];
+    const dmg = n.atk * (1 + (B.mods.indexOf('echo') >= 0 ? 0.35 : 0));
+    hitFoe(t, dmg, '#c5e3ff', { noStagger: B.mods.indexOf('echo') < 0 });
+    ACT.nova = { anim: 'lunge', t: 0.3 };
+    if (B.mods.indexOf('echo') >= 0) setTimeout(() => { if (B && B.foes.some((f) => f.hp > 0)) hitFoe(B.foes.filter((f) => f.hp > 0)[0], dmg * 0.6, '#8fe2b0'); }, 220);
+    setTimeout(foeTurn, 480);
+  }
+
+  /* ---------- نوبت دشمن ---------- */
+  function foeTurn() {
+    if (!B || B.over) return;
+    if (!B.foes.some((f) => f.hp > 0)) return endBattle(true);
+    const queue = B.foes.filter((f) => f.hp > 0);
+    let i = 0;
+    const step = () => {
+      if (!B || B.over) return;
+      if (i >= queue.length) return endRound();
+      const f = queue[i++];
+      if (f.hp <= 0) return step();
+      B.foes.forEach((x) => { x.anim = x === f ? 'lunge' : 'idle'; x.animT = 0; });
+      setTimeout(() => {
+        if (!B) return;
+        if (f.frozen > 0) { f.frozen--; dmgText(foePos(f)[0], GY - 34, 'freeze', '#a9f5ea'); log(f.name + ' در کریستال است.'); return step(); }
+        if (f.staggered > 0) { f.staggered--; dmgText(foePos(f)[0], GY - 34, 'stagger', '#8fe2b0'); log(f.name + ' گیج است.'); return step(); }
+        doIntent(f);
+        setTimeout(step, 420);
+      }, 260);
+    };
+    step();
+  }
+
+
+  function doIntent(f) {
+    const k = f.intent ? f.intent.kind : 'attack';
+    const dmgBase = f.atk + rnd(3);
+    if (k === 'attack') { hitHero(dmgBase); log(f.name + ' حمله کرد.'); }
+    else if (k === 'heavy') { hitHero(dmgBase * 1.7); SFX.heavy(); shakeF(4); log(f.name + ' ضربهٔ سنگین زد.'); }
+    else if (k === 'drain') { B.hero.charge = Math.max(0, B.hero.charge - 1); hitHero(dmgBase * 0.6); log(f.name + ' نوری از تو بلعید.'); }
+    else if (k === 'shield') { f.shield += 10; dmgText(foePos(f)[0], GY - 36, '+10', '#83e5dd'); log(f.name + ' خودش را پوشاند.'); }
+    else if (k === 'curse') { bonusAtk(-1); log(f.name + ' نفرین کرد؛ قدرتت کم شد.'); dmgText(POS.hero, GY - 44, '-1', '#f3c979'); }
+    else if (k === 'storm') { hitHero(dmgBase * 1.1); hitNova(dmgBase * 0.8); flashF('#ff6b6b', 0.16); shakeF(4); log('طوفانِ غبار همه را گرفت.'); }
+    // آتش سوزان
+    if (f.burn > 0) { f.burn--; const bd = Math.round(8 + S.chapter * 2); f.hp = Math.max(0, f.hp - bd); dmgText(foePos(f)[0], GY - 40, bd, '#ff8e7a'); }
+    if (f.hp <= 0) { boom(foePos(f)[0], GY - 18, '#fff', 18); log(f.name + ' از هم پاشید.'); }
+    // فاز دوم باس
+    if (f.boss && !f.phase2 && f.hp > 0 && f.hp <= f.maxHp * 0.5) {
+      f.phase2 = true; f.atk = Math.round(f.atk * 1.15) + 1; f.intent = { kind: 'storm', val: 0 };
+      flashF('#ff6b6b', 0.4); shakeF(6); SFX.heavy();
+      log('پادشاهِ غبار شکل عوض کرد!');
+      B.phaseTalk = true;
+      dmgText(foePos(f)[0], GY - 60, 'phase 2', '#ff8e7a');
+      return;
+    }
+    // لغزش زمان: گاهی دو ضربه
+    if (B.mods.indexOf('slip') >= 0 && Math.random() < 0.3 && f.hp > 0) { hitHero(Math.round(dmgBase * 0.7)); log(f.name + ' دوباره زد (لغزش زمان).'); }
+    if (f.hp > 0) f.intent = chooseIntent(f);
+  }
+
+  function endRound() {
+    if (!B || B.over) return;
+    // پایان نبرد؟
+    if (!B.foes.some((f) => f.hp > 0)) return endBattle(true);
+    if (B.hero.hp <= 0) return endBattle(false);
+    // سکهٔ کهنه
+    if (S.relics.indexOf('coin') >= 0 && B.hero.hp < B.hero.maxHp) { B.hero.hp = Math.min(B.hero.maxHp, B.hero.hp + 2); }
+    B.round++;
+    B.hero.guard = false; B.busy = false;
+    if (B.hero.extraTurn) { B.hero.extraTurn = false; log('نوبتِ اضافه!'); }
+    paint();
+    if (B.foes.some((f) => f.boss && f.phase2) && B.phaseTalk) { B.phaseTalk = false; showBossPhase(); }
+  }
+
+  function endBattle(win) {
+    if (!B || B.over) return;
+    B.over = true; B.state = win ? 'win' : 'lose';
+    S.hp = win ? Math.max(0, B.hero.hp) : Math.max(1, Math.round(heroStats().maxHp * 0.6)); S.novaHp = win ? Math.max(0, B.nova.hp) : novaStats().maxHp; saveJ();
+    if (win) { SFX.win(); flashF('#fff7d0', 0.3); }
+    else { SFX.lose(); flashF('#ff6b6b', 0.35); }
+    const xp = win ? 10 + S.chapter * 3 + (B.kind === 'boss' ? 25 : 0) : 3;
+    const coins = win ? 6 + Math.floor(S.chapter * 1.5) + (B.kind === 'boss' ? 15 : 0) : 0;
+    if (win) { call('grantXp', 0, xp); call('grantCoins', 0, coins); S.battles++; learn('dust'); if (S.battles > 2) learn('nova'); }
+    resultInfo = { win, xp, coins, kind: B.kind, relics: [] };
+    if (win && (B.kind === 'boss' || Math.random() < 0.3)) { const msg = gainRelic(); resultInfo.relics.push(msg); }
+    saveJ();
+    setTimeout(() => { view = 'result'; paint(); }, 620);
+  }
+
+  /* ---------- پیشرفت ---------- */
+  function nextNode() {
+    const nodes = zoneNodes(S.zone, S.chapter);
+    S.node = clamp(S.node + 1, 0, nodes.length);
+    let chapterUp = false;
+    if (S.node >= nodes.length) {
+      S.zone++;
+      S.node = 0;
+      if (S.zone > 2) {
+        S.zone = 0; S.chapter++; chapterUp = true;
+        S.best = Math.max(S.best, S.chapter);
+        S.hp = heroStats().maxHp; S.novaHp = novaStats().maxHp;
+        S.relics = []; S.bonusAtk = 0;
+      } else { S.hp = heroStats().maxHp; S.novaHp = novaStats().maxHp; }
+    }
+    saveJ();
+    return chapterUp;
+  }
+
+  /* ============================================================
+     14. صحنهٔ نبرد — نقاشی
+     ============================================================ */
+  const HS = { anim: 'idle', animT: 0, flash: 0 };
+  function drawNova(x, y, t) {
+    const form = novaFormId();
+    const col = form === 'casual' ? '#8fe2b0' : form === 'competitive' ? '#c5a2ff' : '#83e5dd';
+    const bob = Math.sin(t * 2.2) * 2;
+    E(x, y + 4, 6, 2.5, 'rgba(0,0,0,.3)');
+    E(x, y - 16 + bob, 14, 14, 'rgba(255,255,255,.07)');
+    E(x, y - 16 + bob, 9, 9, col);
+    E(x, y - 17 + bob, 6, 6, shade(col, 0.45));
+    E(x - 2, y - 19 + bob, 2, 2, '#ffffff');
+    R(x - 3, y - 15 + bob, 2, 3, '#211a33'); R(x + 2, y - 15 + bob, 2, 3, '#211a33');
+    R(x - 3, y - 14 + bob, 1, 1, '#fff'); R(x + 2, y - 14 + bob, 1, 1, '#fff');
+    for (let i = 0; i < 3; i++) {
+      const a = t * 1.6 + i * 2.1;
+      R(x + Math.cos(a) * 8, y - 12 + bob + Math.sin(a) * 8, 1, 1, 'rgba(255,255,255,.6)');
+    }
+  }
+
+  function decayAnim(st, dt) {
+    if (!st) return;
+    if (st.anim && st.anim !== 'idle') { st.animT = (st.animT || 0) + dt; if (st.animT > 0.34) { st.anim = 'idle'; st.animT = 0; } }
+    if (st.flash > 0) st.flash = Math.max(0, st.flash - dt);
+  }
+
+  function battlePaintScene(z, dt) {
+    const t = actT;
+    stage(z, t, dt);
+    if (B && B.foes.some((f) => f.boss && f.hp > 0)) {
+      const b0 = B.foes.find((f) => f.boss && f.hp > 0);
+      const p0 = foePos(b0);
+      const pulse = 0.45 + 0.25 * Math.sin(t * 2);
+      const grd = g.createRadialGradient(p0[0], GY - 40, 8, p0[0], GY - 40, 74);
+      grd.addColorStop(0, b0.phase2 ? 'rgba(255,110,110,' + (0.24 * pulse).toFixed(2) + ')' : 'rgba(170,130,255,' + (0.18 * pulse).toFixed(2) + ')');
+      grd.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grd; g.fillRect(p0[0] - 80, GY - 120, 160, 130);
+    }
+    if (B && !B.over) {
+      const heroTurn = !B.busy;
+      const tf = B.foes.find((f) => f.hp > 0);
+      const rx = heroTurn ? POS.hero : (tf ? foePos(tf)[0] : POS.hero);
+      const col = heroTurn ? 'rgba(255,225,150,' : 'rgba(255,140,140,';
+      g.strokeStyle = col + (0.35 + 0.25 * Math.sin(t * 5)).toFixed(2) + ')';
+      g.lineWidth = 1.5;
+      g.beginPath(); g.ellipse(rx, GY + 1, 17, 5, 0, 0, 6.284); g.stroke();
+    }
+    if (!B) { drawFx(dt); return; }
+    // قهرمان
+    if (ACT.hero) {
+      HS.anim = ACT.hero.anim; HS.animT = 0; ACT.hero.t -= dt; if (ACT.hero.t <= 0) ACT.hero = null;
+    }
+    decayAnim(HS, dt);
+    const hv = HS.flash > 0 ? '#ffffff' : null;
+    drawHero(POS.hero, GY, t, HS, avatarId(), 1.2);
+    // نُوا
+    if (B.nova.alive) drawNova(POS.nova, GY - 4, t);
+    // دشمنان
+    B.foes.forEach((f) => {
+      if (f.hp <= 0) return;
+      const p = foePos(f);
+      decayAnim(f, dt);
+      drawFoe(f.sprite, p[0], p[1], t, f);
+      // نوار جان
+      const bw = 34, bx = p[0] - bw / 2, by = GY - (FOE_H[f.sprite] || 40) * SPR_SC - 8;
+      R(bx - 1, by - 1, bw + 2, 5, 'rgba(6,5,14,.85)');
+      R(bx, by, bw, 3, '#2a2740');
+      if (f.disp == null) f.disp = f.hp;
+      f.disp += (f.hp - f.disp) * Math.min(1, dt * 9);
+      R(bx, by, Math.max(0, bw * (f.disp / f.maxHp)), 3, 'rgba(255,255,255,.28)');
+      R(bx, by, Math.max(0, bw * (f.hp / f.maxHp)), 3, f.phase2 ? '#ff6b6b' : f.mini ? '#f3c979' : '#8fe2b0');
+      if (f.shield > 0) R(bx, by - 3, bw * clamp(f.shield / 20, 0, 1), 2, '#83e5dd');
+    });
+    drawFx(dt);
+  }
+
+  /* ---------- آزمایشگاه اسپرایت (فقط برای تست بصری) ---------- */
+  let labHero = -1;
+  function labStage(t) {
+    R(0, 0, W, H, '#141024');
+    for (let i = 0; i < 6; i++) R(0, 30 * i, W, 1, 'rgba(255,255,255,.06)');
+    if (labHero >= 0) {
+      const ids = Object.keys(HERO_ART);
+      drawHero(W / 2, 172, t, { anim: 'idle', animT: 0, flash: 0 }, ids[labHero % 8], 2.2);
+      return;
+    }
+    const ids = Object.keys(HERO_ART);
+    ids.forEach((id, i) => {
+      const col = i % 4, row = Math.floor(i / 4);
+      drawHero(38 + col * 58, 78 + row * 84, t, { anim: 'idle', animT: 0, flash: 0 }, id, 1.1);
+    });
+  }
+
+  /* ============================================================
+     15. رابط کاربری
+     ============================================================ */
+  const NODES_FA = { battle: 'نبرد', event: 'رویداد', rest: 'کمپ', boss: 'باس' };
+  const relGlyphs = () => S.relics.map((id) => { const r = relicById(id); return r ? `<span class="j-relic" title="${esc(r.name)} — ${esc(r.text)}">${r.glyph}</span>` : ''; }).join('');
+
+  function hpBar(cur, max, cls) {
+    const p = clamp(Math.round((cur / Math.max(1, max)) * 100), 0, 100);
+    return `<div class="j-bar ${cls || ''}"><i style="width:${p}%"></i><span>${fa(Math.max(0, Math.round(cur)))}/${fa(max)}</span></div>`;
+  }
+
+  function hudHTML() {
+    if (view === 'battle' && B) {
+      const h = B.hero;
+      const pips = [0, 1, 2].map((i) => `<i class="${i < h.charge ? 'on' : ''}"></i>`).join('');
+      const intent = B.foes.filter((f) => f.hp > 0).map((f) => {
+        const it = INTENT_FA[f.staggered > 0 ? 'stagger' : f.intent ? f.intent.kind : 'attack'] || INTENT_FA.attack;
+        return `<span class="j-intent" style="--c:${it.c}"><b>${it.i}</b>${esc(f.name)}: ${esc(it.t)}</span>`;
+      }).join('');
+      return `<div class="j-hud-row"><span class="j-hp"><small>${esc(call('avatarName', 'تو'))}</small>${hpBar(h.hp, h.maxHp)}</span>
+        <span class="j-charge" title="شارژ قدرت آواتار">${pips}<em>${fa(h.charge)}/۳</em></span>
+        <span class="j-hp nova"><small>نُوا</small>${hpBar(B.nova.hp, B.nova.maxHp, 'alt')}</span></div>
+        <div class="j-intents">${intent}</div>`;
+    }
+    return `<div class="j-hud-row"><span class="j-chip">فصل ${fa(S.chapter)}</span><span class="j-chip">${esc(ZONES[clamp(S.zone, 0, 2)].name)}</span><span class="j-chip">جان ${fa(Math.round(S.hp || heroStats().maxHp))}/${fa(S.maxHp || heroStats().maxHp)}</span><span class="j-relics">${relGlyphs() || '<em class="j-dim">یادگاری نیست</em>'}</span></div>`;
+  }
+
+  function uiMap() {
+    const z = ZONES[clamp(S.zone, 0, 2)];
+    const nodes = zoneNodes(S.zone, S.chapter);
+    const cur = clamp(S.node, 0, nodes.length - 1);
+    const desc = { battle: 'نبرد با غبار', event: 'انتخاب و رویداد', rest: 'کمپ و استراحت', boss: 'نگهبانِ منطقه' };
+    const steps = nodes.map((n, i) => {
+      const state = i < S.node ? 'done' : i === cur ? 'now' : 'next';
+      const g = n.kind === 'battle' ? '⚔' : n.kind === 'event' ? '✦' : n.kind === 'rest' ? '⌂' : '☠';
+      return `<div class="j-row ${state}"><i>${g}</i><span><b>${NODES_FA[n.kind]}</b><small>${desc[n.kind]}</small></span><em>${i < S.node ? 'گذشت' : i === cur ? 'الان' : fa(i + 1)}</em></div>`;
+    }).join('');
+    const relics = S.relics.length
+      ? S.relics.map((id) => { const r = relicById(id); return `<span class="j-relic-big" title="${esc(r.text)}">${r.glyph} ${esc(r.name)}</span>`; }).join('')
+      : '<span class="j-dim">هنوز یادگاری نداری؛ از کمپ و رویدادها بگیر.</span>';
+    return `<div class="j-copy">
+        <span class="eyebrow">منطقهٔ ${fa(S.zone + 1)} از ۳ · ${esc(z.sub)}</span>
+        <h2>${esc(z.name)}</h2>
+        <p class="muted">${esc(z.intro)}</p>
+        <div class="j-rows">${steps}</div>
+        <div class="j-relic-row">${relics}</div>
+        <div class="j-actions">
+          <button class="btn btn-primary" data-action="j-go">${S.started ? 'ادامهٔ سفر' : 'آغاز سفر'} ←</button>
+          <button class="btn btn-quiet" data-action="j-codex">دفتر قصه (${fa(S.codex.length)}/${fa(CODEX.length)})</button>
+        </div>
+        <div class="j-stats"><span><b>${fa(S.chapter)}</b>فصل</span><span><b>${fa(S.best)}</b>بهترین</span><span><b>${fa(S.battles)}</b>نبرد</span><span><b>${fa(S.relics.length)}</b>یادگار</span></div>
+      </div>`;
+  }
+
+  function uiScene() {
+    const l = sceneLines[sceneIdx] || { who: 'راوی', text: '' };
+    const who = l.who === 'hero' ? heroName() : l.who === 'nova' ? 'نُوا' : l.who === 'foe' ? (B ? B.foes[0].name : 'دشمن') : 'راوی';
+    const avId = avatarId();
+    const portrait = l.who === 'hero' ? call('heroSvg', '') : l.who === 'nova' ? call('novaSvg', '') : '';
+    const hist = sceneLog.map((h) => `<p class="j-hist"><b>${esc(h.who === 'hero' ? heroName() : h.who === 'nova' ? 'نُوا' : h.who === 'foe' ? (B ? B.foes[0].name : 'دشمن') : 'راوی')}</b> ${esc(h.text)}</p>`).join('');
+    return `<div class="j-scene ${l.who}">
+      ${hist ? `<div class="j-histwrap">${hist}</div>` : ''}
+      ${portrait ? `<div class="j-portrait">${portrait}</div>` : `<div class="j-portrait ghost">${l.who === 'foe' ? '☠' : '✧'}</div>`}
+      <div class="j-say">
+        <span class="j-who">${esc(who)}</span>
+        <p class="j-line" id="j-line">${esc(sceneText)}</p>
+        <div class="j-actions"><button class="btn btn-primary btn-small" data-action="j-next">${sceneIdx >= sceneLines.length - 1 ? 'ادامه' : 'بعدی'} ←</button>
+        <button class="btn btn-quiet btn-small" data-action="j-skip">همه را نشان بده</button></div>
+      </div></div>`;
+  }
+
+  function uiBattle() {
+    if (!B) return '';
+    const av = avOf(avatarId()), p = av.power, h = B.hero;
+    const canPower = h.charge >= 3 || (S.relics.indexOf('key') >= 0 && !h.keyUsed);
+    const mods = B.mods.map((m) => `<span class="j-mod" style="--c:${MODS[m].col}" title="${esc(MODS[m].text)}">${esc(MODS[m].name)}</span>`).join('');
+    const pips = [0, 1, 2].map((i) => `<i class="${i < h.charge ? 'on' : ''}"></i>`).join('');
+    const guardCard = h.guard
+      ? `<div class="jb-guard on"><span class="jb-guard-ic">🛡</span><span><b>سپر فعال است</b><small>این نوبت ${fa(45)}٪ آسیب کمتر می‌خوری · دشمن باید از سپر بگذرد</small></span></div>`
+      : `<div class="jb-guard"><span class="jb-guard-ic">🛡</span><span><b>سپر آماده</b><small>۱ شارژ سپر · ${fa(3)} جان تازه و ${fa(55)}٪ آسیب کمتر برای یک نوبت</small></span><span class="jb-guard-pips">${pips}</span></div>`;
+    const lines = (B.log || []).slice(0, 3).map((l, i) => `<p class="jb-line ${i ? 'old' : 'new'}">${esc(l)}</p>`).join('');
+    return `<div class="j-battle">
+      <div class="jb-head">
+        <span class="jb-round">دور ${fa(B.round)}</span>
+        <span class="jb-turn ${B.busy ? 'foe' : 'me'}">${B.busy ? 'نوبت دشمن…' : 'نوبت تو'}</span>
+        <span class="jb-mods">${mods || '<em class="j-dim">آسمان صاف است</em>'}</span>
+      </div>
+      ${guardCard}
+      <div class="jb-foes">${B.foes.filter((f) => f.hp > 0).map((f) => {
+        const it = INTENT_FA[f.staggered > 0 ? 'stagger' : f.intent ? f.intent.kind : 'attack'] || INTENT_FA.attack;
+        const pw = f.intent && f.intent.value ? ` · ${fa(f.intent.value)}` : '';
+        return `<div class="jb-foe" style="--c:${it.c}"><span class="jb-foe-name">${it.i} ${esc(f.name)}</span><span class="jb-foe-intent">${esc(it.t)}${pw}</span><span class="jb-foe-hp"><i style="width:${Math.max(0, Math.round((f.hp / f.maxHp) * 100))}%"></i><em>${fa(f.hp)}/${fa(f.maxHp)}</em></span></div>`;
+      }).join('')}</div>
+      <div class="j-btnrow jb-3">
+        <button class="btn btn-primary j-cmd" data-action="j-attack" ${B.busy ? 'disabled' : ''}><b>⚔ حمله</b><small>ضربهٔ سبک</small></button>
+        <button class="btn j-cmd j-power ${canPower ? 'ready' : ''}" data-action="j-power" ${B.busy || !canPower ? 'disabled' : ''}><b>✦ ${esc(p.name)}</b><small>${canPower ? 'آماده' : 'شارژ ' + fa(h.charge) + '/۳'}</small></button>
+        <button class="btn btn-quiet j-cmd j-guardbtn" data-action="j-guard" ${B.busy || h.guard ? 'disabled' : ''}><b>🛡 سپر</b><small>${h.guard ? 'فعال' : 'کاهش آسیب'}</small></button>
+      </div>
+      <div class="jb-log">${lines || '<p class="jb-line new">نوبتِ توست؛ نیت دشمن را ببین و انتخاب کن.</p>'}</div>
+    </div>`;
+  }
+
+  function uiResult() {
+    const r = resultInfo || { win: false, xp: 0, coins: 0 };
+    return `<div class="j-result ${r.win ? 'win' : 'lose'}">
+      <span class="j-badge">${r.win ? '✦' : '☾'}</span>
+      <h2>${r.win ? 'پیروزی' : 'این بار نشد'}</h2>
+      <p class="muted">${r.win ? 'غبار عقب نشست و چراغ کمی روشن‌تر شد.' : 'نُوا می‌گوید: برگرد، نفس بگیر، دوباره. قهرمان‌ها با باختن ساخته می‌شوند.'}</p>
+      <div class="j-rewards"><span>+${fa(r.xp)} تجربه</span>${r.coins ? `<span>+${fa(r.coins)} سکه</span>` : ''}${r.relics && r.relics[0] ? `<span>${esc(r.relics[0])}</span>` : ''}</div>
+      <div class="j-actions">${r.win ? `<button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button>` : `<button class="btn btn-primary" data-action="j-retry">تلاش دوباره</button>`}<button class="btn btn-quiet" data-action="j-map">نقشه</button></div>
+    </div>`;
+  }
+
+  function uiEvent() {
+    const e = nodeInfo.ev;
+    return `<div class="j-event">
+      <span class="eyebrow">رویدادِ بین راه</span>
+      <h2>${esc(e.title)}</h2>
+      <p class="muted">${esc(e.text)}</p>
+      ${nodeInfo.picked == null ? `<div class="j-options">${e.options.map((o, i) => `<button class="btn btn-quiet j-opt" data-action="j-choose" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`
+        : `<div class="j-event-out">${esc(nodeInfo.result || '')}</div><div class="j-actions"><button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button></div>`}
+    </div>`;
+  }
+
+  function uiCamp() {
+    return `<div class="j-event">
+      <span class="eyebrow">کمپ · آتشِ کوچک</span>
+      <h2>نفس بگیر</h2>
+      <p class="muted">آتش کوچکی روشن است. یکی را انتخاب کن و بعد راه بیفت.</p>
+      ${nodeInfo && nodeInfo.done ? `<div class="j-event-out">${esc(nodeInfo.result || '')}</div><div class="j-actions"><button class="btn btn-primary" data-action="j-nextnode">ادامه ←</button></div>` :
+        `<div class="j-options">
+          <button class="btn btn-quiet j-opt" data-action="j-camp" data-k="heal">جان را کامل کن (+${fa(heroStats().maxHp)} جان)</button>
+          <button class="btn btn-quiet j-opt" data-action="j-camp" data-k="relic">یک یادگار تازه بردار</button>
+          <button class="btn btn-quiet j-opt" data-action="j-camp" data-k="power">قدرتت را +۲ کن</button>
+        </div>`}
+    </div>`;
+  }
+
+  function uiCodex() {
+    return `<div class="j-codex">
+      <span class="eyebrow">دفتر قصه</span>
+      <h2>آن‌چه تا حالا فهمیدی</h2>
+      <div class="j-codex-list">${CODEX.map((c) => S.codex.indexOf(c.id) >= 0
+        ? `<article class="j-codex-item"><b>${esc(c.title)}</b><p>${esc(c.text)}</p></article>`
+        : `<article class="j-codex-item locked"><b>؟؟؟</b><p>هنوز پیدا نشده.</p></article>`).join('')}</div>
+      <div class="j-actions"><button class="btn btn-primary" data-action="j-map">بازگشت ←</button></div>
+      <p class="j-note">بهترین سفر: فصل ${fa(S.best)} · نبردها: ${fa(S.battles)}</p>
+    </div>`;
+  }
+
+  function paint() {
+    const hud = document.getElementById('j-hud');
+    const ui = document.getElementById('j-ui');
+    if (!hud || !ui) return;
+    hud.innerHTML = hudHTML();
+    ui.classList.toggle('is-list', view === 'map');
+    ui.classList.toggle('is-battle', view === 'battle');
+    ui.dataset.glyph = { map: '✦', scene: '✧', battle: '⚔', event: '✦', camp: '⌂', result: '✧' }[view] || '';
+    if (view === 'map') ui.innerHTML = uiMap();
+    else if (view === 'scene') ui.innerHTML = uiScene();
+    else if (view === 'battle') ui.innerHTML = uiBattle();
+    else if (view === 'result') ui.innerHTML = uiResult();
+    else if (view === 'event') ui.innerHTML = uiEvent();
+    else if (view === 'camp') ui.innerHTML = uiCamp();
+    else if (view === 'codex') ui.innerHTML = uiCodex();
+    if (view === 'scene') typeLine();
+  }
+
+  /* ---------- افکت ماشین‌تحریر ---------- */
+  function typeLine() {
+    clearInterval(typeTimer);
+    const el = document.getElementById('j-line');
+    if (!el) return;
+    const full = sceneText;
+    if (SKIP.fast) { el.textContent = full; SKIP.fast = false; return; }
+    el.textContent = '';
+    let i = 0;
+    typeTimer = setInterval(() => {
+      i += 2;
+      el.textContent = full.slice(0, i);
+      if (i >= full.length) clearInterval(typeTimer);
+    }, 22);
+  }
+
+  /* ---------- جریان قصه ---------- */
+  function playScene(lines, cb) {
+    sceneLog = [];
+    sceneLines = lines.slice();
+    sceneIdx = 0; sceneDone = cb || null;
+    sceneText = fill(sceneLines[0].text);
+    view = 'scene'; mode = 'map';
+    paint();
+  }
+  function fill(t) {
+    const avId = avatarId();
+    return String(t).replace('{intro}', NARR.intro[avatarId()] || 'نامم را از یاد نبرده‌ام؛ همین کافی است که برگردم.')
+      .replace('{name}', heroName())
+      .replace('{short}', avOf(avId).short);
+  }
+  function nextSceneLine() {
+    if (sceneIdx < sceneLines.length - 1) {
+      sceneLog.push({ who: sceneLines[sceneIdx].who, text: sceneText });
+      if (sceneLog.length > 3) sceneLog.shift();
+      sceneIdx++; sceneText = fill(sceneLines[sceneIdx].text); paint(); return;
+    }
+    const cb = sceneDone; sceneDone = null;
+    if (cb) cb(); else { view = 'map'; paint(); }
+  }
+
+  function enterNode() {
+    const nodes = zoneNodes(S.zone, S.chapter);
+    if (S.node >= nodes.length) { nextNode(); return enterNode(); }
+    const n = nodes[clamp(S.node, 0, nodes.length - 1)];
+    if (n.kind === 'battle') {
+      if (S.node === 0) {
+        const zone = ZONES[S.zone];
+        playScene(NARR.zoneIn[zone.id].concat([{ who: 'nova', text: 'اولین غبار نزدیک است. با «حمله» شروع کن و شارژ آواتار را برای باس نگه دار.' }]), () => startBattle(n.foes, 'battle'));
+      } else startBattle(n.foes, 'battle');
+    } else if (n.kind === 'boss') {
+      const key = ZONES[S.zone].mini;
+      playScene(NARR.miniBefore[key] || [], () => startBattle([key], 'boss'));
+    } else if (n.kind === 'event') {
+      nodeInfo = { ev: pick(EVENTS), picked: null, result: '' }; view = 'event'; paint();
+    } else if (n.kind === 'rest') {
+      nodeInfo = { done: false, result: '' }; view = 'camp'; paint();
+    }
+  }
+
+  function startJourney() {
+    S.started = true; S.chapter = S.chapter || 1; S.zone = clamp(S.zone, 0, 2); S.node = clamp(S.node, 0, 4);
+    S.hp = heroStats().maxHp; S.novaHp = novaStats().maxHp; S.maxHp = heroStats().maxHp; S.novaMax = novaStats().maxHp;
+    saveJ(); learn('nova');
+    playScene(NARR.prologue, () => { view = 'map'; paint(); });
+  }
+
+  function showBossPhase() {
+    playScene(NARR.kingPhase2, () => { view = 'battle'; paint(); });
+  }
+
+  /* ---------- اکشن‌ها ---------- */
+  function act(name, ds) {
+    if (!name) return;
+    if (name === 'attack') return heroAction('attack');
+    if (name === 'guard') return heroAction('guard');
+    if (name === 'power') return heroAction('power');
+    if (name === 'go') {
+      if (!S.started) return startJourney();
+      enterNode();
+      return;
+    }
+    if (name === 'next') return nextSceneLine();
+    if (name === 'skip') { SKIP.fast = true; nextSceneLine(); return; }
+    if (name === 'map') { view = 'map'; mode = 'map'; paint(); return; }
+    if (name === 'exit') { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (_) {} call('nav', null, 'home'); return; }
+    if (name === 'codex') { learn('clock'); view = 'codex'; paint(); return; }
+    if (name === 'choose') {
+      const i = Number(ds && ds.i) || 0;
+      const e = nodeInfo && nodeInfo.ev;
+      if (!e || nodeInfo.picked != null) return;
+      nodeInfo.picked = i;
+      nodeInfo.result = '…';
+      learn('lantern');
+      const msg = e.options[i].run({});
+      nodeInfo.result = msg || 'انجام شد.';
+      pendingAdvance = true;
+      SFX.power(); saveJ(); paint(); return;
+    }
+    if (name === 'camp') {
+      const k = ds && ds.k;
+      let msg = '';
+      if (k === 'heal') { S.hp = heroStats().maxHp; msg = 'جان کامل شد؛ آتش گرمت کرد.'; }
+      else if (k === 'relic') msg = gainRelic();
+      else { bonusAtk(2); msg = 'دستت قوی‌تر شد. (+۲ قدرت)'; }
+      nodeInfo.done = true; nodeInfo.result = msg; pendingAdvance = true; SFX.heal(); saveJ(); paint(); return;
+    }
+    if (name === 'nextnode') {
+      let up = false;
+      if (resultInfo && resultInfo.win) {
+        if (resultInfo.kind === 'boss') { learn('king'); learn('tower'); }
+        up = nextNode();
+      } else if (pendingAdvance) {
+        up = nextNode();
+      } else { S.hp = heroStats().maxHp; S.novaHp = novaStats().maxHp; }
+      pendingAdvance = false;
+      resultInfo = null;
+      if (!S.started) { view = 'map'; paint(); return; }
+      if (up) {
+        playScene(NARR.epilogue.concat([{ who: 'nova', text: 'فصلِ ' + fa(S.chapter) + ' آغاز شد؛ غبار سنگین‌تر، ولی تو هم بزرگ‌تر.' }]), () => { view = 'map'; paint(); });
+      } else enterNode();
+      return;
+    }
+    if (name === 'retry') { resultInfo = null; enterNode(); return; }
+  }
+
+  /* ---------- نصب در صفحه ---------- */
+  function unmount() {
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (_) {}
+    mounted = false;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0; cv = null; g = null;
+    clearInterval(typeTimer);
+    FX.length = 0; MOTE.length = 0;
+  }
+  function mount() {
+    const c = document.getElementById('j-canvas');
+    if (!c) return;
+    if (mounted && cv === c) { paint(); return; }
+    unmount();
+    cv = c; g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    mounted = true; tPrev = 0;
+    try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) { const pr = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (pr && pr.catch) pr.catch(() => {}); } } catch (_) {}
+    if (view === 'battle' && !B) { view = 'map'; }
+    mode = view === 'battle' ? 'battle' : 'map';
+    if (S.started && view === 'map') { S.maxHp = S.maxHp || heroStats().maxHp; S.hp = clamp(S.hp || S.maxHp, 1, heroStats().maxHp); }
+    paint();
+    raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------- API تست ---------- */
+  window.__NOVA_JOURNEY__ = {
+    _ready: true, rev: '4.0',
+    state: () => JSON.parse(JSON.stringify(S)),
+    battle: () => (B ? JSON.parse(JSON.stringify({ hero: B.hero, nova: B.nova, foes: B.foes.map((f) => ({ name: f.name, hp: f.hp, maxHp: f.maxHp, phase2: f.phase2, staggered: f.staggered, intent: f.intent })), round: B.round, state: B.state, busy: B.busy, over: B.over, mods: B.mods })) : null),
+    view: () => view,
+    act: (n, ds) => act(n, ds || {}),
+    heads: () => Object.keys(HEADS),
+    headShot: (id) => (HEADS[id] ? HEADS[id].toDataURL() : null),
+    mount, unmount, paint, lab: (i) => { labHero = (i == null ? -1 : Number(i)); view = 'map'; mode = 'lab'; paint(); },
+    jump: (z, n) => { S.zone = clamp(Number(z) || 0, 0, 2); S.node = clamp(Number(n) || 0, 0, 4); S.started = true; S.maxHp = heroStats().maxHp; S.hp = S.maxHp; S.novaHp = novaStats().maxHp; saveJ(); view = 'map'; paint(); },
+    reset: () => { S = defaults(); saveJ(); B = null; resultInfo = null; view = 'map'; paint(); },
+    __toMap: () => { view = 'map'; paint(); }
+  };
+
+  /* ---------- یکپارچگی با برنامه ---------- */
+  window.addEventListener('nova-render', () => {
+    if (document.getElementById('j-canvas')) mount(); else unmount();
+  });
+  if (document.getElementById('j-canvas')) mount();
+})();
+
 </script>
 </body>
 </html>
